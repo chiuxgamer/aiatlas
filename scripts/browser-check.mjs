@@ -91,6 +91,11 @@ try {
 
     await page.goto(base + "/rankings/trabajo");
     await page.getByRole("link", { name: "n8n", exact: true }).click();
+    if (width < 640) {
+      const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
+      const officialLink = await page.getByRole("link", { name: "Web oficial de n8n" }).boundingBox();
+      assert.ok(heading && officialLink && officialLink.y >= heading.y + heading.height, "La acción debe quedar debajo del titular en móvil");
+    }
     const tutorial = page.getByRole("navigation", { name: "En este artículo" }).getByText("Tutorial: separa pedidos que necesitan revisión");
     await tutorial.click();
     assert.equal(new URL(page.url()).hash, "#primer-flujo");

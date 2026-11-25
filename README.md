@@ -41,7 +41,7 @@ En otra terminal ejecuta `node scripts/browser-check.mjs` con ambas variables de
 | Guía o tutorial | `data/guides/`, incluida su entrada en `data/blog.ts` |
 | Comparativa | `data/comparisons.ts`, con artículo editorial completo cuando corresponda |
 | Foto editorial | `public/editorial/`, `data/editorial-images.ts` y [registro de licencias](docs/FUENTES-Y-PRUEBAS.md) |
-| Ficha de una herramienta | `data/tools.ts`, con comprobaciones de planes en `data/tool-reviews.ts` |
+| Ficha de una herramienta | `data/tools.ts`, con comprobaciones de planes en `data/tool-reviews.ts` y guías extensas en `data/tool-guides/` |
 | Tarifas de la calculadora | `data/token-rates.ts`, con fecha, alcance y fuente |
 | Metadatos y rastreo | `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts` |
 

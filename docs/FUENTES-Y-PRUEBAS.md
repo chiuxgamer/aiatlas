@@ -28,7 +28,7 @@ Cinco fotografías reales verificadas individualmente como gratuitas bajo la [li
 | `escritorio-portatil-herramientas-ia.webp` | [Jakub Żerdzicki](https://unsplash.com/photos/a-desk-with-a-laptop-keyboard-mouse-and-a-plant-drgAjPfOXdE) | Guía de IA gratuita |
 | `revision-documentos-portatil.webp` | [Jodie Cook](https://unsplash.com/photos/a-person-typing-on-a-laptop-on-a-desk-O5CN3J3r_L8) | Comparativa de documentos |
 
-El favicon, la marca AIAtlas y su carátula social se generaron a partir de diseño tipográfico propio, sin IA. Las fichas del directorio usan iniciales tipográficas para evitar reutilizar logotipos de terceros sin procedencia y permiso verificados. Los archivos de logos heredados conservan sus rutas públicas.
+El favicon, la marca AIAtlas y su carátula social se generaron a partir de diseño tipográfico propio, sin IA. El directorio usa iniciales para las marcas pendientes de verificación. El símbolo de n8n tiene procedencia y condiciones registradas al final de este documento. Los archivos de logos heredados conservan sus rutas públicas.
 
 ## Fuentes primarias y pruebas de producto
 
@@ -52,3 +52,19 @@ Al registrar un nuevo ensayo, añade fecha, servicio, modelo o plan, superficie,
 - Se comprobó también con JavaScript desactivado que ambos formularios quedan bloqueados y muestran instrucciones, para evitar el envío de campos durante la carga.
 - Caso de la calculadora: 2 000 tokens de entrada, 300 de salida y 10 000 solicitudes dan 35 y 70 USD al mes para las dos tarifas iniciales. También se comprobó un coste cero y el rechazo de solicitudes negativas.
 - La consulta pública de `ads.txt` coincidió con `public/ads.txt`. La auditoría del lockfile informó de cero vulnerabilidades. La primera comprobación de 17 fuentes nuevas encontró un 403 en el editor de Science. El enlace ahora usa la copia del mismo artículo en Marshall University, comprobada con HTTP 200.
+
+## n8n y ranking de trabajo · 25 de noviembre de 2026
+
+- `n8n-escritorio-pedidos.webp` es una fotografía de Chu CHU tomada con Canon EOS RP, con crédito visible en la ficha. Copia local recortada a 1280 × 720, aproximadamente 57 KiB. [Foto original](https://unsplash.com/photos/a-cluttered-desk-with-laptop-phone-and-papers-EiKKUU7FR4o) · [Licencia Unsplash](https://unsplash.com/license)
+- `public/brands/n8n-symbol.svg` es el símbolo rosa oficial sin modificar, en un recuadro del directorio. n8n invita a usar su material de prensa en publicaciones y contempla el símbolo para formatos pequeños. [Página de prensa](https://n8n.io/press/) · [Guía de marca](https://guidelines.n8n.design/logo) · [Archivo original](https://guidelines.n8n.design/downloads/logo/symbol/n8n-symbol-accent.svg)
+- Precios contrastados en euros con facturación anual. Community Edition sujeta a Sustainable Use License. Se revisaron las unidades comerciales de Make y Zapier. [n8n](https://n8n.io/pricing/) · [Licencia](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case) · [Make](https://www.make.com/pricing) · [Zapier](https://zapier.com/pricing)
+- Prueba práctica en n8n Community 2.49.6, ejecutada en local desde CLI con Node 26.13.1 y datos ficticios. Flujo Manual Trigger → Edit Fields (pedido PED-001, importe numérico) → If (importe ≥ 100). Los valores 120 y 100 salieron por la rama verdadera y 99 por la falsa. Cada salida conservó los dos campos y la rama opuesta quedó vacía. El ensayo no usó credenciales, IA, servicios conectados ni envíos.
+- El ranking enlaza Gemini, NotebookLM, Gamma y n8n como candidatos a probar por tarea. Los criterios describen cómo verificar la salida. Solo se reporta un resultado de producto cuando existe una prueba identificada.
+- Las ocho fuentes del artículo devolvieron HTTP 200. La página de la fotografía se contrastó en el índice web y mediante descarga directa. El servidor de fotos aplica controles distintos a algunos clientes HTTP automatizados.
+
+## Verificación de la continuación
+
+- Build de producción con Webpack, ESLint, TypeScript y `npm audit` completos. La auditoría devolvió cero avisos y el lockfile quedó intacto.
+- El sitemap local tiene 124 URL y coincide con el de `fdc80f4`. Conserva las 85 rutas del sitemap público recuperado durante la sesión. El rastreo comprueba canónicas, títulos y descripciones únicos, 18 recursos visuales, el RSS, el 308 histórico y nueve respuestas 404.
+- Brave y axe comprobaron 24 rutas a 320 y 1440 px. La prueba recorre búsqueda, filtros, navegación por teclado, el flujo de ranking a n8n, índice, progreso de lectura, preguntas frecuentes, calculadora, generador y consentimiento. Las peticiones de Google fueron interceptadas con un ID ficticio.
+- Recuento en el cuerpo renderizado en Brave: n8n, 1.500 palabras; Gemini, 1.608; tutorial de estudio, 1.313; guía de IA gratuita, 1.330; ChatGPT vs Claude, 1.352. El recuento por sí solo no acredita el ensayo editorial. La comparativa de documentos sigue pendiente de ejecución.

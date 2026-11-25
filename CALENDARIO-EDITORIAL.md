@@ -4,17 +4,17 @@ El día 1 empieza cuando el titular revise la edición y autorice su publicació
 
 | Día | Trabajo | Evidencia o resultado |
 | --- | --- | --- |
-| 1 | Exportar la línea base de Search Console | CSV de consultas, páginas y fechas. Confirmar el intervalo de las 600 impresiones diarias comunicadas. |
+| 1 | Confirmar la línea base de Search Console | Contrastar el resumen de SEO.md con filtros y fechas. Conservar los CSV originales fuera del repositorio. |
 | 2 | Revisar las dos noticias de lanzamiento | Fuente primaria, alcance, fecha y fotografía. Publicar solo si conservan utilidad editorial. |
 | 3 | Revisar guía de estudio | Ejecutar el ejercicio con un fragmento permitido. Validar enlaces al tutorial, la selección y la comparativa. |
 | 4 | Revisar guía de IA gratis | Probar la muestra de correo y reconfirmar condiciones de acceso en España. |
 | 5 | Ejecutar ChatGPT vs Claude | Guardar texto, versión o plan, respuestas y correcciones. Adjuntar resultados si son reproducibles. |
 | 6 | Revisión de cambios públicos | Inspección de portada, herramientas y sitemap en Search Console, si hay publicación autorizada. |
-| 7 | Editar y corregir | Verificar uso móvil, resolver correcciones y contrastar fichas con impresiones. |
+| 7 | Revisar Kling y CapCut AI | Comparar fichas públicas y locales. Documentar precios, restricciones y un ejercicio con material autorizado. |
 | 8 | Diseñar ensayo de NotebookLM con PDF | Preparar fuente con párrafos y tabla. Definir citas correctas e incompletas. |
 | 9 | Ejecutar el ensayo | Guardar versión del PDF, encargo, fecha y límites de la cuenta usada. |
 | 10 | Redactar tutorial de citas con NotebookLM | Aplicación paso a paso, ejemplos y enlaces a estudio y documentos. |
-| 11 | Contrastar fichas de asistentes | Revisar nombres, enlaces, acceso, planes y afirmaciones con documentación oficial. |
+| 11 | Revisar Adobe Firefly, Poe y Gamma | Fijar intención y alcance por ficha. Buscar documentación, licencias y casos prácticos antes de redactar. |
 | 12 | Verificar tarifas y calculadora | Comprobar precios de referencia y tres cargas conocidas con cálculo manual. |
 | 13 | Investigar coste por tarea | Preparar caso que incluya reintentos y tokens de razonamiento cuando se facturen. |
 | 14 | Comparar semana 1 y 2 | Desglosar consultas de marca, búsquedas informativas y URLs con posiciones próximas a primera página. |
@@ -26,7 +26,7 @@ El día 1 empieza cuando el titular revise la edición y autorice su publicació
 | 20 | Completar fuentes y licencias | Revisar créditos, textos alternativos y recortes en móvil. Sustituir assets sin permiso comprobable. |
 | 21 | Triar actualidad | Revisar fuentes oficiales de OpenAI, Anthropic, Google, Microsoft, Meta y NVIDIA. Elegir solo anuncios con impacto demostrable. |
 | 22 | Ampliar ChatGPT vs Gemini | Probar una tabla con filas ambiguas y validar los totales con un cálculo independiente. |
-| 23 | Revisar temas de robótica y automatización | Buscar anuncios, papers o repositorios oficiales. Abrir cobertura con una noticia que aporte contexto. |
+| 23 | Revisar temas de robótica y automatización | Buscar anuncios y repositorios oficiales. Usar n8n como enlace de contexto cuando el tema lo justifique. |
 | 24 | Revisar comparativas de imagen y audio | Confirmar licencias comerciales por plan y preparar un encargo común. |
 | 25 | Ejecutar prueba de imagen o audio | Guardar originales, ajustes y condiciones. Publicar resultados solo si hay permisos y evidencia suficientes. |
 | 26 | Revisar titulares y enlaces internos | Ajustar según consultas reales e intención. Mantener URL y canónicas. |

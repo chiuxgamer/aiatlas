@@ -19,9 +19,64 @@
 
 La prioridad P1 refleja encaje con el producto y capacidad de publicar una respuesta útil. P2 exige una prueba o contraste pendiente. P3 queda para cuando haya capacidad editorial. Reordenar con impresiones, posición y relevancia de los 28 días más recientes.
 
-## Importar datos de Search Console
+## Línea base facilitada por el titular
 
-La cifra aproximada de 600 impresiones diarias procede del propietario. Las 10 000 son un objetivo. Esta sesión carece de acceso autenticado a la propiedad y las columnas de métricas quedan vacías.
+| Medición | Ventana comunicada | Valor |
+| --- | --- | --- |
+| Search Console, propiedad sin filtros confirmados | Tres meses, fechas exactas pendientes | 10.900 impresiones, 13 clics, CTR medio del 0,1 % y posición media de 29,6 |
+| Search Console, ritmo reciente | Días recientes, intervalo pendiente | Aproximadamente 600 impresiones diarias |
+| Analytics | 28 días, fechas exactas pendientes | 27 usuarios activos y 2 s de interacción media |
+| Objetivo | Horizonte progresivo | 10.000 impresiones diarias |
+
+Son datos agregados facilitados por el titular. Las impresiones y clics de las siguientes URL se conservan tal como se facilitaron. Falta confirmar el intervalo exacto del desglose y sus filtros. Las cifras de Analytics necesitan verificación de consentimiento, flujo web y eventos antes de interpretar la retención. Comprueba en un recorrido autorizado la navegación interna, la emisión de `page_view` y la medición de `user_engagement`, con tiempo en primer plano. [Definición de interacción de GA4](https://support.google.com/analytics/answer/13391283?hl=es)
+
+| URL | Impresiones | Clics |
+| --- | ---: | ---: |
+| /herramienta/gemini | 6.097 | 3 |
+| /rankings/trabajo | 198 | 0 |
+| /herramienta/kling | 107 | 0 |
+| /herramienta/capcut-ai | 86 | 1 |
+| /herramienta/n8n | 86 | 0 |
+| /herramienta/adobe-firefly | 71 | 0 |
+| /herramienta/poe | 41 | 0 |
+| /herramienta/gamma | 39 | 0 |
+| /herramienta/higgsfield | 36 | 1 |
+| /herramienta/comfyui | 31 | 0 |
+| /herramienta/runway | 28 | 0 |
+| /herramienta/invideo-ai | 27 | 0 |
+| /herramienta/veo | 24 | 0 |
+| /herramienta/continue | 23 | 0 |
+| /herramienta/cursor | 19 | 0 |
+
+Consultas e impresiones del desglose facilitado, con intervalo exacto y cruce consulta–URL pendientes.
+
+| Consulta | Impresiones |
+| --- | ---: |
+| gemini | 3.065 |
+| gemini ai | 2.608 |
+| capcut | 47 |
+| kingia | 43 |
+| n8n | 37 |
+| adobe firefly | 24 |
+| comfyui | 20 |
+| mejores ias | 20 |
+| n8n españa | 19 |
+| mejores ia | 17 |
+| n8n que es | 14 |
+| canva ai | 13 |
+| higgsfield | 12 |
+
+«kingia» sirve como observación de demanda. Se reserva la ficha existente de Kling para la intención de producto y se deja el cruce pendiente de confirmación.
+
+## Contraste con producción · 25 de noviembre de 2026
+
+Las 15 rutas prioritarias respondieron y publicaban la canónica `https://aiatlas.es` en el HTML. Las fichas públicas usaban títulos con doble marca y el ranking de trabajo tenía título y descripción generales del sitio. La rama ya corrige esos metadatos de base y emite una canónica por ruta en `www`. Gemini conserva en local la revisión de `fdc80f4`, que mantiene la intención de producto de producción. El ranking incorpora una selección por tarea. n8n mejora la respuesta sobre acceso, precio y primer flujo dentro de la ficha existente.
+
+En la muestra de resultados de búsqueda aparecieron definiciones, tablas de planes y tutoriales con integraciones de correo. La ficha de n8n se centra en una práctica sin cuentas externas, con una regla verificable en el límite, y explica cómo presupuestar ejecuciones. Para trabajo, los resultados combinaban asistentes y selecciones por categoría. El ranking ofrece criterios concretos junto a cada ficha y dirige las búsquedas de acceso gratuito a la guía existente. La muestra no equivale a un informe de posiciones de Google. [Referencia n8n](https://www.automatizapyme.com/herramientas-automatizacion/n8n/que-es) · [Referencia de productividad](https://www.novedadia.com/guias/mejores-herramientas-ia-trabajo-2026)
+
+## Validación e importación de Search Console
+
+La propiedad autenticada queda pendiente. Las métricas por consulta–URL de `KEYWORDS.csv` se completan cuando exista un desglose con filtros y fechas.
 
 1. En *Rendimiento → Resultados de búsqueda*, selecciona la propiedad del dominio, tipo Web y últimos 28 días. Exporta CSV con consultas, páginas y fechas. Mantén la exportación sin modificar y fuera del repositorio.
 2. Exporta el periodo anterior con los mismos filtros. Para un clúster prioritario, filtra la consulta exacta antes de exportar la pestaña Páginas, o filtra primero la URL y exporta Consultas. Esto permite identificar la URL real de cada búsqueda. Los CSV generales de consultas y páginas no deben cruzarse por orden de fila.
@@ -32,4 +87,4 @@ La cifra aproximada de 600 impresiones diarias procede del propietario. Las 10 0
 
 El rastreo local valida HTML, URLs, imágenes y metadatos. Los datos de campo de Core Web Vitals se revisan después de un despliegue autorizado, con prioridad en portada, noticias, guías y directorio. La rama mantiene la etiqueta de verificación existente de Search Console, sin confirmar acceso a la cuenta.
 
-El `ads.txt` del dominio raíz redirige al host final. El archivo de producción se comparó con la copia local. AdSense sigue sin cargador y no se solicitó una revisión. Ver [ROADMAP.md](ROADMAP.md) para el estado de privacidad, CMP y afiliación.
+El `ads.txt` de producción en `www` coincide con la copia local. El 25 de noviembre de 2026, Brave interceptó intentos de carga de Google Analytics y AdSense al abrir Gemini en producción con una sesión limpia, antes de interactuar. Se abortaron ambas peticiones durante la prueba. La edición local omite AdSense y el build normal funciona sin ID de Analytics. Esta comprobación valida el comportamiento del navegador, con la medición real de la propiedad aún pendiente. Ver [ROADMAP.md](ROADMAP.md) para el estado de privacidad, CMP y afiliación.

@@ -28,3 +28,13 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - Fotografía de [Kevin Bhagat](https://unsplash.com/photos/laptop-on-desk-edMu3cQKrho) bajo [licencia Unsplash](https://unsplash.com/license). Captura propia de un ejercicio y captura informativa de Gemini sin sesión, con el menú lateral cerrado y sin datos personales. Se mantiene la marca en texto y se enlaza al icono oficial de Google Design. El uso del icono como marca independiente requiere permiso. [Directrices de Google](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/)
 - `ads.txt` se conserva y la publicidad sigue desactivada. Los cambios permanecen en local.
 - Verificación acotada: build con Webpack, TypeScript, ESLint de los archivos modificados y Brave con axe a 320 y 1440 px. Comprobados los tres recursos visuales, el índice, las preguntas frecuentes, los precios, la canónica y los enlaces afectados.
+
+## Continuación editorial y de rastreo · 25 de noviembre de 2026
+
+- La rama partió de `fdc80f4`. Se consultó el remoto y solo apareció la referencia `main` en `ddd9e53`. `fdc80f4` conserva la versión local anterior recuperable.
+- Comparadas las 15 rutas prioritarias de producción. Se registraron los periodos comunicados de Search Console y Analytics en [SEO.md](SEO.md). Quedan por confirmar filtros, fechas y medición de Analytics.
+- Nueva guía en `/herramienta/n8n`: precios, licencia, alternativas, preguntas frecuentes y flujo de revisión de pedidos ejecutado con Community Edition. Se añadió al filtro de acceso gratuito y usa el símbolo oficial del proveedor.
+- `/rankings/trabajo` orienta la elección por tareas y conserva su directorio. La portada enlaza ese ranking y destaca tres fichas con acceso gratuito contrastado. El progreso de lectura se añade a artículos y fichas extensas.
+- La revisión visual detectó que el botón de la web oficial estrechaba el texto de la ficha ampliada en móvil. Se colocó debajo del texto y se añadió una comprobación en Brave.
+- Verificado `ads.txt` en producción. En Brave, la ficha pública de Gemini intentó cargar Analytics y AdSense antes de interactuar. Las peticiones se bloquearon durante la prueba. Anuncios desactivados en la rama. Siguen pendientes los datos legales imprescindibles y la CMP publicitaria.
+- Implementación en `165316d`. Build, ESLint, TypeScript y auditoría npm correctos. El sitemap local coincide con el de la revisión anterior y contiene las 85 rutas públicas. Se verificaron 24 rutas a 320 y 1440 px con axe y pruebas interactivas. Cinco textos largos superan 1.300 palabras. Las pruebas y su alcance constan en el registro de evidencias.
