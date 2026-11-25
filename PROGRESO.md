@@ -38,3 +38,12 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - La revisión visual detectó que el botón de la web oficial estrechaba el texto de la ficha ampliada en móvil. Se colocó debajo del texto y se añadió una comprobación en Brave.
 - Verificado `ads.txt` en producción. En Brave, la ficha pública de Gemini intentó cargar Analytics y AdSense antes de interactuar. Las peticiones se bloquearon durante la prueba. Anuncios desactivados en la rama. Siguen pendientes los datos legales imprescindibles y la CMP publicitaria.
 - Implementación en `165316d`. Build, ESLint, TypeScript y auditoría npm correctos. El sitemap local coincide con el de la revisión anterior y contiene las 85 rutas públicas. Se verificaron 24 rutas a 320 y 1440 px con axe y pruebas interactivas. Cinco textos largos superan 1.300 palabras. Las pruebas y su alcance constan en el registro de evidencias.
+
+## Siete fichas y edición de actualidad · 25 de noviembre de 2026
+
+- Completadas Kling AI, CapCut AI, Adobe Firefly, Poe, Gamma, Higgsfield y ComfyUI en sus rutas históricas. Cada ficha supera 1.300 palabras e incluye ejercicio, fotografías, fuentes, información comercial y enlaces relacionados. ComfyUI cuenta con prueba local ejecutada. Las otras seis describen ejercicios reproducibles documentales. Kling y Gamma conservan el enlace de contratación para el importe final que muestra el proveedor.
+- Siete noticias en la edición local, cinco nuevas sobre Gemini 4 Neon, Anthropic Fable y Mythos 5.2, los resultados de NVIDIA, Microsoft Ignite y GPT-6.2 Astra y Sol. Fechas de anuncio registradas por separado. La fecha de cada primera publicación pública se confirma antes del despliegue.
+- Incorporadas doce fotografías reales WebP y el logotipo oficial de ComfyUI. La portada separa noticias, guías y comparativas, herramientas y recursos. Paleta azul e índigo, jerarquía tipográfica más compacta, índice existente y ejemplos interactivos de presupuesto en Kling e Higgsfield.
+- Páginas de presentación y Redacción, metodología y correcciones visibles. La presentación personal del fundador queda a su aprobación.
+- Las visitas de Analytics se preparan por ruta y tras aceptar. La propiedad real, el aviso legal completo y la CMP publicitaria quedan pendientes. Publicidad sin cargador y `ads.txt` intacto.
+- Verificación final: 135 canónicas, 124 rutas preservadas, doce piezas largas y siete noticias. Build, lint, TypeScript, rastreo y 39 rutas de Brave con axe en móvil y escritorio superados. Detalle en [fuentes y pruebas](docs/FUENTES-Y-PRUEBAS.md).

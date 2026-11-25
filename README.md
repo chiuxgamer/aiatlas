@@ -58,3 +58,13 @@ Las guías, comparativas, análisis y tutoriales deben aportar al menos 1 300 pa
 - [docs/FUENTES-Y-PRUEBAS.md](docs/FUENTES-Y-PRUEBAS.md) contiene referencias, licencias y evidencias. Añade solo verificaciones nuevas.
 
 La rama de trabajo es `desarrollo/aiatlas-2`. Publicar o hacer push requiere autorización expresa.
+
+### Analytics en una edición autorizada
+
+El tag se carga únicamente tras aceptar analítica y si la compilación recibe un ID de GA4 válido. La aplicación encola una vista inicial y una vista por cambio de ruta. La ubicación que envía incluye origen y ruta, con parámetros de búsqueda y fragmentos excluidos. Las sesiones, los usuarios y el tiempo de interacción los calcula GA4 usando su medición del sitio.
+
+Antes de configurar un ID real, desactiva en el flujo de datos los cambios de página basados en el historial y la medición de búsquedas del sitio en las opciones de medición mejorada. Así se evita duplicar las vistas que envía la aplicación y enviar términos de búsqueda de `/buscar`. En un entorno autorizado, usa DebugView para comprobar la primera vista, las transiciones, la sesión y `user_engagement` con tiempo en primer plano. Comprueba también una sesión que rechaza y otra que retira el permiso. [Google Analytics para aplicaciones de una sola página](https://developers.google.com/analytics/devguides/collection/ga4/single-page-applications) · [Eventos de medición mejorada](https://support.google.com/analytics/answer/9216061)
+
+### Preparar y revisar una noticia
+
+Añade la pieza a `data/news.ts`. Registra el anuncio en `announcedAt` y confirma `publishedAt` con la fecha de la primera publicación efectiva. Antes de autorizar una edición pública, revisa actualidad del tema, alcance por país o plan, fuente primaria, fotografía y licencia. El canal RSS, los archivos de temas y el sitemap se actualizan a partir de ese registro.

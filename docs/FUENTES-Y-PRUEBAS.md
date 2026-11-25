@@ -68,3 +68,41 @@ Al registrar un nuevo ensayo, añade fecha, servicio, modelo o plan, superficie,
 - El sitemap local tiene 124 URL y coincide con el de `fdc80f4`. Conserva las 85 rutas del sitemap público recuperado durante la sesión. El rastreo comprueba canónicas, títulos y descripciones únicos, 18 recursos visuales, el RSS, el 308 histórico y nueve respuestas 404.
 - Brave y axe comprobaron 24 rutas a 320 y 1440 px. La prueba recorre búsqueda, filtros, navegación por teclado, el flujo de ranking a n8n, índice, progreso de lectura, preguntas frecuentes, calculadora, generador y consentimiento. Las peticiones de Google fueron interceptadas con un ID ficticio.
 - Recuento en el cuerpo renderizado en Brave: n8n, 1.500 palabras; Gemini, 1.608; tutorial de estudio, 1.313; guía de IA gratuita, 1.330; ChatGPT vs Claude, 1.352. El recuento por sí solo no acredita el ensayo editorial. La comparativa de documentos sigue pendiente de ejecución.
+
+## Fichas y actualidad · 25 de noviembre de 2026
+
+Los recursos son fotografías reales servidas localmente en WebP de 1280 × 720. Cada ficha enlaza el original y muestra el crédito. Las fotos se consultaron el 25 de noviembre de 2026 bajo la [licencia Unsplash](https://unsplash.com/license). Son ilustrativas. No corresponden a resultados de los generadores ni a instalaciones de las empresas mencionadas.
+
+| Archivo | Autor y fuente | Uso |
+| --- | --- | --- |
+| `kling-reportaje.webp` | [Jakub Żerdzicki](https://unsplash.com/photos/professional-camera-rig-with-monitor-and-lenses-feySQdnLQv0) | Kling |
+| `capcut-reportaje.webp` | [Rohit Kumar](https://unsplash.com/photos/computer-monitor-displaying-video-editing-timeline-at-night-MEPpAPCXUL8) | CapCut. Pantalla ilustrativa de edición |
+| `firefly-reportaje.webp` | [Jakub Żerdzicki](https://unsplash.com/photos/a-woman-is-drawing-on-a-tablet-with-a-pencil-68ITkIiVOHs) | Adobe Firefly |
+| `poe-reportaje.webp` | [Jakub Żerdzicki](https://unsplash.com/photos/laptop-phone-and-notebook-on-a-wooden-desk-Qw_WS6EFY00) | Poe |
+| `gamma-reportaje.webp` | [Product School](https://unsplash.com/photos/people-in-conference-with-projector-screen-in-front-xeEukPZjZi0) | Gamma |
+| `higgsfield-reportaje.webp` | [Jakub Żerdzicki](https://unsplash.com/photos/filmmakers-setup-with-cameras-lenses-and-monitors-na8R4tWL73I) | Higgsfield |
+| `comfyui-reportaje.webp` | [Andrey Matveev](https://unsplash.com/photos/inside-a-computer-case-with-graphics-card-and-fans-wdbXQaD6m_Y) | ComfyUI y entrada de la prueba local |
+| `neon-reportaje.webp` | [Bayu Syaits](https://unsplash.com/photos/laptop-and-phone-on-a-desk-with-coding-software-open-oYzjGQ7LCVE) | Gemini 4 Neon |
+| `fable-reportaje.webp` | [Daniil Komov](https://unsplash.com/photos/laptop-with-code-headphones-phone-and-mouse-on-desk-41cG8-U74lc) | Fable y Mythos |
+| `nvidia-reportaje.webp` | [imgix](https://unsplash.com/photos/server-racks-in-data-center-klWUhr-wPJ8) | Resultados de NVIDIA |
+| `ignite-reportaje.webp` | [Compagnons](https://unsplash.com/photos/people-working-on-laptops-at-a-table-Uywp-JHgVP4) | Microsoft Ignite |
+| `astra-reportaje.webp` | [Sora Sagano](https://unsplash.com/photos/a-desk-with-a-monitor-keyboard-mouse-and-a-camera-kNqeQAtQafE) | GPT-6.2 Astra y Sol |
+
+El archivo `public/brands/comfyui-logomark.svg` es «Logomark Ink» del [paquete oficial de Comfy](https://media.comfy.org/website/comfy-org-brand-assets.zip). Se conserva intacto. La [guía oficial de marca](https://comfy.org/brand/) permite el uso en referencias que describan el producto, como tutoriales y reseñas, sin sugerir patrocinio o aval.
+
+| Trabajo | Modalidad y evidencia |
+| --- | --- |
+| Kling, CapCut y Firefly | Documentación primaria y protocolo propio de continuidad, revisión de subtítulos o máscara. El ejemplo de créditos de Kling usa valores hipotéticos. No se inició generación de material. |
+| Poe, Gamma e Higgsfield | Documentación primaria y protocolo propio con clave de clasificación, revisión de exportación o aceptación de un movimiento de cámara. El ejemplo de créditos de Higgsfield usa valores hipotéticos. Ejecución de producto pendiente. |
+| ComfyUI | Prueba local el 25 de noviembre en ComfyUI v0.46.3, CPU, API local con extensiones y nodos remotos deshabilitados. Se cargó el WebP de 1.280 × 720 y se ejecutó LoadImage → ImageScaleBy con Lanczos → SaveImage. Factores 0,5 y 0,75. Se verificaron con Pillow los PNG de 640 × 360 y 960 × 540. Sin modelo, generación de imagen, cuenta ni pago. |
+| Noticias | Anuncios primarios confirmados. El cálculo del peso de centros de datos de NVIDIA se hizo sobre las cifras publicadas. Las propuestas de evaluación son análisis editorial. |
+| Precios | CapCut en la vista mensual española, Firefly con IVA y sin restar promociones, Poe en dólares con facturación anual, Higgsfield y Comfy Cloud en dólares. Kling y Gamma remiten a la compra para confirmar la cuota de la cuenta. Su acceso inicial está documentado. |
+
+La descarga HTTP directa respondió para 27 de las 30 referencias oficiales nuevas. Gamma Precios y dos páginas de ayuda de Poe bloquearon curl con HTTP 403. Los tres documentos pudieron consultarse mediante el índice web, con los enlaces oficiales conservados.
+
+### Verificación local de esta edición
+
+- Build de producción, ESLint y TypeScript superados. El rastreo compara la versión contra las 124 canónicas de partida y valida 135 canónicas, 43 recursos de imagen, 19 piezas con portadas distintas, el RSS, el 308 histórico y nueve rutas con 404.
+- Brave con axe en 39 rutas a 320 y 1440 px. Se probaron buscador, filtros, dos símbolos oficiales, índices, progreso, formularios, calculadoras, teclado y las siete fichas nuevas. Revisión visual de portada, noticias, catálogo y ficha a 390 y 1440 px.
+- La prueba del presupuesto cubre margen, coste superior al saldo e importe inválido. La prueba de analítica usa un ID ficticio e intercepta Google. Comprueba que el tag espera al permiso, que hay una vista inicial y otra por navegación interna, que la URL de búsqueda omite parámetros y fragmentos y que la retirada elimina la cookie entre pestañas.
+- Recuento del contenido renderizado: nueve fichas, dos guías del blog y una comparativa superan las 1.300 palabras. Las siete fichas nuevas tienen entre 1.371 y 1.442 palabras en el cuerpo principal, incluyendo preguntas y ejemplos. Las noticias se evalúan por hechos, contexto y fuentes.
