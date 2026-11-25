@@ -1,5 +1,6 @@
 import { EditorialPage, articleMetadata } from "@/components/blog/editorial-page";
 import { compareDocuments } from "@/data/guides/compare-documents";
+import { newsroom } from "@/data/editorial";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { canonicalComparisonSlug, getComparison, publishedComparisons } from "@/lib/comparisons";
@@ -33,6 +34,10 @@ export default async function ComparativaPage({ params }: Props) {
       <p className="kicker mt-4">Ficha comparativa</p>
       <h1 className="display-title mt-3 text-4xl sm:text-6xl">{title}</h1>
       <p className="mt-4 text-lg text-secondary">{description}</p>
+      <p className="mt-3 flex flex-wrap gap-x-4 text-sm">
+        <Link href={newsroom.href} className="text-link">{newsroom.name}</Link>
+        <Link href="/politica-editorial#metodologia" className="text-link">Metodología editorial</Link>
+      </p>
       {editorial ? (
         <section className="mt-8 rounded-2xl border border-rule bg-surface p-5 sm:p-7">
           <h2 className="text-xl font-bold">Prueba con el mismo encargo</h2>

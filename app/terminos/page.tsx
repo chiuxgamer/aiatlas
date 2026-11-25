@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getLegalNotice } from "@/lib/legal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -8,6 +9,7 @@ export const metadata = pageMetadata({
 });
 
 export default function TerminosPage() {
+  const operator = getLegalNotice()?.operator;
   return (
     <section className="mx-auto max-w-4xl px-6 py-20 text-ink">
       <h1 className="text-4xl font-bold">Términos de uso y aviso legal</h1>
@@ -17,6 +19,19 @@ export default function TerminosPage() {
         {" "}<Link className="text-link" href="/contacto">página de contacto</Link>{" "}
         para consultas sobre el sitio, sus contenidos o el uso de materiales.
       </p>
+
+      {operator && (
+        <section aria-labelledby="titularidad" className="mt-10">
+          <h2 id="titularidad" className="text-2xl font-semibold">Titular del sitio</h2>
+          <dl className="mt-4 space-y-2 text-secondary">
+            <div><dt className="inline font-semibold">Nombre o razón social</dt>{" "}<dd className="inline">{operator.name}</dd></div>
+            <div><dt className="inline font-semibold">NIF</dt>{" "}<dd className="inline">{operator.nif}</dd></div>
+            <div><dt className="inline font-semibold">Domicilio</dt>{" "}<dd className="inline">{operator.address}</dd></div>
+            <div><dt className="inline font-semibold">Correo</dt>{" "}<dd className="inline"><a className="text-link break-all" href={`mailto:${operator.email}`}>{operator.email}</a></dd></div>
+            {operator.registration && <div><dt className="inline font-semibold">Registro</dt>{" "}<dd className="inline">{operator.registration}</dd></div>}
+          </dl>
+        </section>
+      )}
 
       <h2 className="mt-12 text-2xl font-semibold">
         Uso del sitio

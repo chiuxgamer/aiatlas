@@ -151,9 +151,14 @@ def main():
         if not path.startswith("/herramienta/"):
             assert schema["datePublished"] <= schema["dateModified"]
         assert schema["citation"] and schema["author"]["name"]
+        assert "/autores/redaccion" in page.links and "/politica-editorial#metodologia" in page.links, path
         assert page.meta["og:image"] == image and int(page.meta["og:image:width"]) >= 1200
         assert any(item["@type"] == "BreadcrumbList" for item in page.ld)
         news_articles += schema["@type"] == "NewsArticle"
+
+    for path, page in pages.items():
+        if path.startswith(("/herramienta/", "/comparativas/")):
+            assert "/autores/redaccion" in page.links and "/politica-editorial#metodologia" in page.links, path
 
     feed = XML.fromstring(get("/noticias/rss.xml")[0])
     assert len(feed.findall("channel/item")) == min(news_articles, 25)

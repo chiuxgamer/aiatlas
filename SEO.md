@@ -118,3 +118,7 @@ El perfil de Jaime Gamito Rivas incorpora `ProfilePage` y `Person`, enlazado des
 Las noticias sobre GPT-6.2 separan la pestaña Chat del anuncio anterior sobre la API. Los artículos de actualidad documentan fecha de anuncio y pieza de contexto. Las cinco portadas WebP de 1280 × 720 se enlazan desde sitemap y metadatos sociales. [Perfil de autor en Google Search](https://developers.google.com/search/docs/appearance/structured-data/profile-page) · [Guía de Google Discover](https://developers.google.com/search/docs/appearance/google-discover)
 
 Se consultó la documentación vigente de AdSense sobre contenido original y relevante, navegación y experiencia de lectura. Esta edición añade material propio comprobable y enlaces hacia las piezas relacionadas. La aprobación corresponde a Google. [Cuenta no aprobada](https://support.google.com/adsense/answer/81904?hl=es) · [Preparación del sitio](https://support.google.com/adsense/answer/7299563?hl=es)
+
+## Cierre del candidato
+
+El enlace a la metodología y la firma colectiva están disponibles desde artículos, guías de ficha, fichas breves y comparativas. Las correcciones de fecha de Terra e Hydrogen afectan a sus noticias y conservan sus URL. La ficha de Gemini conserva texto y metadatos. Las fechas de publicación efectiva aún deben indicarse antes de estrenar la edición. [Cierre de publicación](docs/CIERRE-PRODUCCION.md)

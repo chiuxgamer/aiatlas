@@ -37,13 +37,10 @@ export function ToolGuide({ guide, related }: { guide: Guide; related?: boolean 
           <Link href={newsroom.href} className="text-link">{newsroom.name}</Link>
           <span>Revisado el <time dateTime={guide.checked}>{formatEditorialDate(guide.checked)}</time></span>
         </p>
-        {guide.evidence && (
-          <p className="mt-2 text-sm">
-            <Link href="/politica-editorial#metodologia" className="text-link">
-              {guide.evidence === "tested" ? "Incluye una prueba de producto ejecutada" : "Revisión documental con ejercicio propuesto"}
-            </Link>
-          </p>
-        )}
+        <p className="mt-2 text-sm">
+          <Link href="/politica-editorial#metodologia" className="text-link">Metodología editorial</Link>
+          {guide.evidence && <span className="text-secondary"> · {guide.evidence === "tested" ? "Incluye una prueba de producto ejecutada" : "Revisión documental con ejercicio propuesto"}</span>}
+        </p>
         <Figure image={guide.image} cover />
       </div>
       <aside className="lg:sticky lg:top-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">

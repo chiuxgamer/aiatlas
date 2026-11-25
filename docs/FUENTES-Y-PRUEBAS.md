@@ -125,3 +125,23 @@ Las cinco portadas son fotografías reales de 1280 × 720 servidas en WebP y acr
 - Actualidad. Las dos nuevas piezas citan las notas del 23 de noviembre de OpenAI y el anuncio de Google DeepMind del 24 de noviembre. Sus fechas editoriales corresponden a la edición local del 26 de noviembre. Confirmar fecha pública efectiva durante la preparación del despliegue.
 
 - Validación de la edición con build, ESLint y TypeScript. El rastreo local confirmó 139 canónicas e incluyó íntegramente los sitemaps de 85 y 135 rutas. Comprobó 53 recursos de imagen y 24 piezas con portada distinta. En Brave se probaron 46 rutas a 320 y 1440 px con axe. La prueba de interacción descargó el CSV, siguió los perfiles y los enlaces de metodología y comprobó Analytics con un ID ficticio. La verificación visual incluyó perfil, ficha y noticia a 390 y 1440 px.
+
+## Cierre de las nueve noticias
+
+Se contrastó el encabezado con fecha del proveedor y las afirmaciones principales, con la fecha de la edición local separada. En Terra se corrigió la fecha y el titular; el bloque del 24 de noviembre de OpenAI corresponde a otro anuncio. En Hydrogen se distinguió la fecha de primera publicación de la fecha de actualización que muestra Google. Las URL de AIAtlas se conservan.
+
+| Noticia | Fecha de origen | Fuente primaria |
+| --- | --- | --- |
+| GPT-6.2 en la pestaña Chat | 23 de noviembre de 2026 | [OpenAI, notas de ChatGPT](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) |
+| Humanity’s First Exam | 24 de noviembre de 2026 | [Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/) |
+| GPT-6.1 Terra | 26 de octubre de 2026 | [OpenAI, registro de modelos](https://help.openai.com/en/articles/9624314-model-release-notes) |
+| Gemini 4 Hydrogen | 12 de noviembre de 2026, actualizado el 16 | [Google, anuncio y disponibilidad](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) |
+| Gemini 4 Neon | 18 de noviembre de 2026 | [Google, anuncio y disponibilidad](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) |
+| Claude Fable y Mythos 5.2 | 9 de noviembre de 2026 | [Anthropic, anuncio y tarifas](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| Resultados de NVIDIA | 17 de noviembre de 2026, trimestre cerrado el 25 de octubre | [NVIDIA, comunicado de resultados](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027) |
+| Copilot Workspaces en Ignite | 17 de noviembre de 2026 | [Microsoft, comunicado de Ignite](https://news.microsoft.com/source/2026/11/17/microsoft-ignite-2026-empowering-human-ambition-intelligence-and-trust/) |
+| GPT-6.2 Astra y Sol en la API | 17 de noviembre de 2026 | [OpenAI, registro de modelos](https://help.openai.com/en/articles/9624314-model-release-notes) · [Registro de la API](https://developers.openai.com/api/docs/changelog) |
+
+Las portadas de estas noticias se cotejaron con el inventario de fotografías con licencia y sus atribuciones. Se mantuvieron las fotografías reales y el carácter ilustrativo. En las fichas, los ejercicios propuestos y los resultados ejecutados conservan sus etiquetas. Las capturas de la ficha de Gemini son `gemini-interfaz-publica.webp` (interfaz) y `gemini-ejercicio-pedidos.webp` (tabla ficticia de ejercicio propio). Su cubierta real es `gemini-google-escritorio.webp`, acreditada a [Kevin Bhagat](https://unsplash.com/photos/laptop-on-desk-edMu3cQKrho).
+
+La comprobación local conservó 139 canónicas. El rastreo verificó el acceso a la firma de Redacción y a la metodología desde todos los artículos, fichas y comparativas del sitemap. Se cotejaron las 26 imágenes editoriales referenciadas con el inventario. Aviso legal y privacidad renderizaron sus campos con datos ficticios. Brave y axe verificaron 46 rutas a 320 y 1440 px. Analytics se probó con el ID ficticio y terceros interceptados. Se comprobó que el consentimiento de publicidad queda denegado, que la cookie se configura con caducidad fija y que la retirada detiene la carga.

@@ -3,7 +3,7 @@
 ## Antes de autorizar producción
 
 - La presentación del fundador está aprobada e incorporada. Completar el aviso legal y la privacidad con el titular. Reunir en privado la identidad o razón social, domicilio y contacto del prestador, NIF y datos registrales cuando procedan. Confirmar para cada tratamiento su finalidad, base jurídica, proveedores, transferencias cuando apliquen y plazo de conservación. Confirmar qué datos se pueden publicar antes de incorporarlos. [LSSI, art. 10](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10) · [RGPD, art. 13](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es)
-- Confirmar vigencia y fecha de primera publicación de las nueve noticias locales y de la comparativa ampliada antes de su primera publicación efectiva. Conservar en las guías la fecha original y documentar cambios sustanciales.
+- Fijar la fecha de primera publicación de las nueve noticias y de la comparativa ampliada antes de su estreno. Sus anuncios de origen se contrastaron durante el cierre. Conservar en las guías la fecha original y documentar cambios sustanciales.
 - Confirmar fechas y filtros de los datos resumidos en SEO.md, contrastar las URL con impresiones fuera del sitemap y comprobar Analytics con un flujo de prueba autorizado.
 - Mantener anuncios y afiliación sin activar. El dominio tiene `ads.txt`, que se conserva. Antes de reconsiderar AdSense, revisar originalidad, profundidad, páginas incompletas y navegación. Probar una CMP certificada con TCF donde corresponda al tipo de anuncios y al territorio. Cualquier nueva revisión requiere la decisión del titular. [Requisitos de consentimiento](https://support.google.com/adsense/answer/13554116?hl=es) · [Calidad del sitio para AdSense](https://support.google.com/adsense/answer/7299563?hl=es)
 - Dar prioridad al control de las cargas públicas detectadas en [SEO.md](SEO.md) cuando se autorice trabajar sobre producción. Comprobar una sesión limpia y la elección de preferencias en el despliegue candidato.
@@ -23,13 +23,9 @@
 
 ## Recuperación de versión
 
-- `caa256f` es el punto de recuperación de la edición local anterior. Para revisarla sin alterar la rama en uso, crear un árbol de trabajo separado desde ese commit.
+- `b16727e` es el punto de recuperación de la edición local anterior. Para revisarla sin alterar la rama en uso, crear un árbol de trabajo separado desde ese commit.
 - Si se autoriza un despliegue, anotar primero el identificador de la versión pública activa y conservar su acceso desde el historial del proveedor. Probar el candidato sin asociar el dominio. Antes del cambio, guardar el sitemap público y verificar rutas prioritarias, consentimiento y fechas editoriales. Si aparecen pérdidas de rutas, fallos de canónicas o peticiones de terceros antes del permiso, volver a asociar el dominio a la versión pública guardada.
 
 Presupuesto adicional: 0 €.
 
-### Secuencia para un despliegue reversible
-
-1. Tras recibir autorización, confirmar el commit candidato, el identificador del despliegue público activo y su posibilidad de recuperación. Guardar fuera del repositorio el sitemap público y el de esta edición base. Confirmar que las fechas públicas de las noticias y guías correspondan a su primera publicación.
-2. Verificar el candidato sin tocar el dominio principal. Ejecutar `python3 scripts/smoke.py URL_DEL_CANDIDATO SITEMAP_DE_BASE` y comprobar la presencia de las 85 URL originales y de las 135 de `caa256f`. Revisar especialmente la URL, la canónica y la respuesta de Gemini. Probar una sesión limpia y otra con el consentimiento retirado.
-3. Tras asociar el dominio, volver a comprobar canónicas, sitemap, robots, ads.txt y el comportamiento del candidato desde una sesión limpia. Si falta una URL, cambió indebidamente una canónica o un tercero se carga antes del consentimiento, recuperar el despliegue anterior desde el proveedor y repetir la comprobación pública.
+La [guía de cierre](docs/CIERRE-PRODUCCION.md) reúne los campos legales, la configuración de Analytics y la secuencia para desplegar y recuperar la versión anterior.

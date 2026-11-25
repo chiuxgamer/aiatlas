@@ -28,11 +28,19 @@ export function SiteAnalytics({ id }: { id: string }) {
     const referrer = previousPage.current ?? (document.referrer ? new URL(document.referrer).origin : "");
     const fields = { page_location: page, page_referrer: referrer, page_title: document.title };
     if (!previousPage.current) {
+      gtag("consent", "default", {
+        analytics_storage: "granted",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+      });
       gtag("js", new Date());
       gtag("set", fields);
       gtag("config", id, {
         send_page_view: false,
         cookie_domain: location.hostname,
+        cookie_expires: 365 * 24 * 60 * 60,
+        cookie_update: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
       });

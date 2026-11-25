@@ -4,7 +4,7 @@ import { ToolGuide } from "@/components/tool/tool-guide";
 import type { ToolGuide as Guide } from "@/data/tool-guides";
 import { ToolLogo } from "@/components/tool/tool-logo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { formatEditorialDate } from "@/data/editorial";
+import { formatEditorialDate, newsroom } from "@/data/editorial";
 import { toolReviews } from "@/data/tool-reviews";
 import type { Tool } from "@/data/tools";
 
@@ -73,6 +73,10 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
         </div>
         <aside aria-labelledby="datos-ficha" className="self-start rounded-xl border border-rule p-5">
           <h2 id="datos-ficha" className="text-xl font-semibold">Datos del catálogo</h2>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <Link href={newsroom.href} className="text-link">{newsroom.name}</Link>
+            <Link href="/politica-editorial#metodologia" className="text-link">Metodología editorial</Link>
+          </p>
           <dl className="mt-4 space-y-4">
             {overview.map(([label, value]) => (
               <div key={label}>

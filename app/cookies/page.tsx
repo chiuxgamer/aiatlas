@@ -13,7 +13,7 @@ export default function CookiesPage() {
       <h1 className="text-3xl font-bold text-ink sm:text-5xl">Política de cookies</h1>
       <p>La cookie <code>aiatlas-analytics-v1</code> guarda tu elección durante 12 meses en este sitio.</p>
       <h2 className="text-xl font-semibold text-ink">Analítica opcional</h2>
-      <p>Cuando Google Analytics está configurado, solo se carga si eliges «Aceptar analítica». Puede guardar las cookies <code>_ga</code> y <code>_ga_*</code> para medir visitas y uso del sitio.</p>
+      <p>Cuando Google Analytics está configurado, solo se carga si eliges «Aceptar analítica». Puede guardar las cookies <code>_ga</code> y <code>_ga_*</code> para distinguir visitas y medir el uso del sitio. AIAtlas configura esas cookies con una duración máxima de 12 meses desde su creación, sin renovarlas con cada visita.</p>
       <p>Abre «Preferencias de cookies» en el pie de página para cambiar tu decisión. Si retiras el permiso, AIAtlas elimina sus cookies de analítica accesibles desde este dominio y vuelve a cargar la página sin el servicio.</p>
       <h2 className="text-xl font-semibold text-ink">Publicidad</h2>
       <p>Actualmente AIAtlas mantiene desactivada la carga de publicidad.</p>

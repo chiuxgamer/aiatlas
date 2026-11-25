@@ -56,3 +56,9 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - Dos noticias nuevas analizan el despliegue de GPT-6.2 en la pestaña Chat y la prueba de fiabilidad de Google DeepMind. La edición local suma nueve noticias, quince piezas largas y cinco fotografías reales nuevas.
 - Ads.txt intacto y anuncios desactivados. La aprobación del perfil editorial no identifica por sí sola al titular legal del servicio. Aviso legal, datos de privacidad, propiedad real de Analytics y CMP siguen pendientes de datos o acceso autorizado.
 - Build, lint y TypeScript superados. Rastreo de 139 canónicas con conservación de las 85 URL originales y de las 135 de partida. Brave comprobó 46 rutas con axe en ambas anchuras y verificó la descarga y el consentimiento con un ID ficticio.
+
+## Cierre del candidato
+
+- Las nueve noticias se contrastaron con fuentes originales. Se corrigieron las fechas de anuncio de Terra y Hydrogen y se preservaron sus rutas.
+- Aviso legal y privacidad preparados para recibir del titular los datos destinados a publicación. Autoría colectiva y metodología enlazadas desde artículos, fichas y comparativas.
+- Preparada la configuración de Analytics con publicidad denegada y cookies de medición con caducidad fija. La propiedad real, los datos legales y la fecha de publicación efectiva siguen pendientes. [Guía de cierre, despliegue y recuperación](docs/CIERRE-PRODUCCION.md)

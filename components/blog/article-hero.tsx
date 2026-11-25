@@ -10,6 +10,7 @@ export default function ArticleHero({ post }: { post: EditorialPost }) {
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-secondary">{post.excerpt}</p>
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-rule py-3 text-sm text-secondary">
         <Link href={newsroom.href} className="font-semibold text-ink underline underline-offset-4">{post.author}</Link>
+        <Link href="/politica-editorial#metodologia" className="text-link">Metodología editorial</Link>
         <span>Edición del <time dateTime={post.publishedAt}>{formatEditorialDate(post.publishedAt)}</time></span>
         {post.announcedAt && <span>Anuncio del <time dateTime={post.announcedAt}>{formatEditorialDate(post.announcedAt)}</time></span>}
         {post.updatedAt && <span>Actualizado el <time dateTime={post.updatedAt}>{formatEditorialDate(post.updatedAt)}</time></span>}

@@ -146,7 +146,7 @@ try {
     await page.goto(base + "/noticias");
     await page.getByRole("navigation", { name: "Temas de noticias" }).getByRole("link", { name: "OpenAI", exact: true }).click();
     await page.getByRole("heading", { name: "OpenAI", exact: true }).waitFor();
-    await page.getByRole("link", { name: /OpenAI empieza a desplegar GPT-6\.1 Terra/ }).click();
+    await page.getByRole("link", { name: /GPT-6\.1 Terra: dónde se desplegó/ }).click();
     await page.getByRole("navigation", { name: "En este artículo" }).getByText("Qué comprobar antes de cambiar").click();
     assert.equal(new URL(page.url()).hash, "#analisis");
 
@@ -189,7 +189,15 @@ try {
     await page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link", { name: "Noticias" }).click();
     await page.waitForFunction(() => window.dataLayer?.filter((entry) => entry[0] === "event" && entry[1] === "page_view").length === 2);
     const layer = await page.evaluate(() => window.dataLayer.map((entry) => Array.from(entry)));
-    assert.equal(layer.find(([action]) => action === "config")[2].send_page_view, false);
+    const [configAction, , config] = layer.find(([action]) => action === "config");
+    assert.equal(config.send_page_view, false);
+    assert.equal(config.cookie_expires, 31536000);
+    assert.equal(config.cookie_update, false);
+    const consentIndex = layer.findIndex(([action, mode]) => action === "consent" && mode === "default");
+    assert.ok(consentIndex >= 0 && consentIndex < layer.findIndex(([action]) => action === configAction));
+    assert.deepEqual(layer[consentIndex][2], {
+      analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    });
     const views = layer.filter(([action, event]) => action === "event" && event === "page_view");
     assert.equal(views[0][2].page_location, base + "/");
     assert.equal(views[1][2].page_location, base + "/noticias");
