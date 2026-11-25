@@ -6,6 +6,7 @@ export const poeGuide: ToolGuide = {
   seoTitle: "Poe IA: qué es, precios, puntos y cómo comparar bots",
   description: "Aprende a usar Poe, distinguir bots y modelos y controlar su coste en puntos. Incluye una prueba reproducible con tres registros ficticios.",
   checked: "2026-11-25",
+  evidence: "protocol",
   image: guideImages.poe,
   sources: [
     { title: "Poe · Preguntas frecuentes en español", href: "https://help.poe.com/hc/es/articles/19944206309524-Preguntas-frecuentes-sobre-Poe" },

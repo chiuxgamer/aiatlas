@@ -6,6 +6,7 @@ export const klingGuide: ToolGuide = {
   seoTitle: "Kling AI: qué es, precios y cómo crear tu primer vídeo",
   description: "Aprende a usar Kling AI de imagen a vídeo, compara opciones de acceso y evalúa continuidad, movimiento y coste por plano con un ejercicio.",
   checked: "2026-11-25",
+  evidence: "protocol",
   image: guideImages.kling,
   sources: [
     { title: "Kling AI · Guía de Kling 4.0", href: "https://kling.ai/quickstart/kling-4-model-user-guide" },

@@ -6,6 +6,7 @@ export const gammaGuide: ToolGuide = {
   seoTitle: "Gamma IA: crea presentaciones, precios y exportación a PPT",
   description: "Crea en Gamma cuatro diapositivas a partir de hechos comprobados. Guía de planes, tarjetas y revisión de la exportación en PowerPoint o PDF.",
   checked: "2026-11-25",
+  evidence: "protocol",
   image: guideImages.gamma,
   sources: [
     { title: "Gamma · Planes y precios", href: "https://gamma.app/es/pricing" },

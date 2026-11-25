@@ -6,6 +6,7 @@ export const fireflyGuide: ToolGuide = {
   seoTitle: "Adobe Firefly: precios, créditos y relleno generativo",
   description: "Entiende los planes de Adobe Firefly y practica con una foto propia. Aprende a limitar el retoque y comprobar bordes, sombras y derechos.",
   checked: "2026-11-25",
+  evidence: "protocol",
   image: guideImages.firefly,
   sources: [
     { title: "Adobe · Comparación de planes de Firefly en España", href: "https://www.adobe.com/es/products/firefly/plans.html" },

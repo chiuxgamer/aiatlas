@@ -2685,12 +2685,12 @@ export const tools: Tool[] = [
   id: "notebooklm",
   slug: "notebooklm",
   name: "NotebookLM",
-  tagline: "El asistente de investigación con IA desarrollado por Google",
+  tagline: "Investiga con fuentes y revisa sus citas en Gemini Notebook",
 
   category: "Investigación",
 
   description:
-    "NotebookLM es una herramienta de inteligencia artificial desarrollada por Google que permite analizar documentos, PDFs, páginas web y notas para responder preguntas, resumir información y generar contenido basándose únicamente en tus propias fuentes. Es una de las mejores IA para estudiar, investigar y trabajar con grandes cantidades de información.",
+    "NotebookLM, ahora Gemini Notebook, organiza documentos y permite consultarlos desde un cuaderno. Las citas ayudan a verificar qué fragmentos respaldan cada respuesta.",
 
   pricing: "Freemium",
   website: "https://notebook.google.com/",

@@ -8,6 +8,7 @@ export const compareDocuments: EditorialPost = {
   excerpt: "Usa el mismo documento, comprueba las citas y mide el trabajo de revisión. Incluye un texto de prueba, un prompt y una tabla para comparar resultados.",
   author: newsroom.name,
   publishedAt: "2026-11-25",
+  updatedAt: "2026-11-26",
   format: "comparativa",
   topics: ["openai", "anthropic", "herramientas"],
   image: editorialImages.documentos,
@@ -18,6 +19,8 @@ export const compareDocuments: EditorialPost = {
     { title: "Anthropic · Planes de Claude", href: "https://claude.com/pricing" },
   ],
   related: [
+    { title: "Contrasta dos actas con archivos y clave de corrección", href: "/herramienta/chatgpt#acuerdos" },
+    { title: "Repite la extracción en un cuaderno de fuentes", href: "/herramienta/notebooklm#ejercicio" },
     { title: "Cómo usar IA para estudiar con tus apuntes", href: "/blog/mejor-ia-para-estudiar" },
     { title: "Cómo elegir una IA gratis y comprobar los límites", href: "/blog/mejores-ia-gratis" },
   ],
@@ -98,6 +101,18 @@ export const compareDocuments: EditorialPost = {
         "Por último, conserva el nombre de la modalidad y el momento de la prueba. Si cambian los límites o el tipo de archivo, prueba de nuevo con el mismo texto antes de trasladar una conclusión antigua a la cuenta actual. El registro sirve para detectar un cambio y repetir el ensayo sin reconstruirlo.",
       ],
       links: [{ title: "Construye otro encargo a partir de una plantilla de prompt", href: "/recursos/generador-prompts" }],
+    },
+    {
+      id: "versiones",
+      heading: "Segunda ronda con dos documentos que se contradicen",
+      paragraphs: [
+        "La primera prueba usa un solo texto. En la segunda, adjunta el acta A03 y el acuerdo A05 en un chat nuevo con cada servicio. El acuerdo posterior sustituye 18 plazas por 12 y mantiene abierta la fecha hasta confirmar la sala. Entrega los documentos en el mismo orden. Si un servicio no admite archivos, pega ambos textos en las dos cuentas para que la comparación no mezcle formas de entrada.",
+        "Concede un punto por fila solo si coinciden valor, estado y referencia. Una tabla que indica 160 euros gastados falla aunque acierte la cifra. Repite cambiando el orden de los archivos y anota por separado qué filas cambiaron. La clave descargable se ha contrastado con los documentos. AIAtlas aún no dispone de una ejecución equivalente de esta segunda ronda en ambas herramientas.",
+      ],
+      links: [
+        { title: "Descarga los dos documentos, el encargo y la clave", href: "/herramienta/chatgpt#acuerdos" },
+        { title: "Aplica el mismo criterio a las citas de NotebookLM", href: "/herramienta/notebooklm#evaluacion" },
+      ],
     },
     {
       id: "preguntas",

@@ -5,6 +5,7 @@ export const n8nGuide: ToolGuide = {
   seoTitle: "n8n: qué es, precio y primer flujo paso a paso",
   description: "Aprende qué es n8n y cuándo elegir la edición gratuita o Cloud. Crea un flujo de revisión de pedidos sin conectar cuentas ni usar una API de IA.",
   checked: "2026-11-25",
+  evidence: "tested",
   image: {
     src: "/editorial/n8n-escritorio-pedidos.webp",
     width: 1280,

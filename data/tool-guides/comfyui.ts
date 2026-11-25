@@ -6,6 +6,7 @@ export const comfyuiGuide: ToolGuide = {
   seoTitle: "ComfyUI: precios, instalación y primer flujo por nodos",
   description: "Entiende los nodos de ComfyUI y practica con una fotografía real. Compara la instalación local con Comfy Cloud y comprueba el archivo exportado.",
   checked: "2026-11-25",
+  evidence: "tested",
   image: guideImages.comfyui,
   sources: [
     { title: "Comfy Org · Código, licencia e instalación de ComfyUI", href: "https://github.com/Comfy-Org/ComfyUI" },

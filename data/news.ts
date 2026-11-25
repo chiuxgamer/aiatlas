@@ -5,6 +5,68 @@ import { newsImages } from "@/data/news-images";
 
 export const news: EditorialPost[] = [
   {
+    slug: "openai-gpt-6-2-chat",
+    title: "OpenAI empieza a ofrecer GPT-6.2 en la pestaña Chat",
+    seoTitle: "GPT-6.2 llega a ChatGPT: planes y qué cambia en Chat",
+    excerpt: "El despliegue del 23 de noviembre empieza en Plus, Pro, Business y Enterprise. La actualización de la conversación es independiente de Work, Codex y la API.",
+    author: newsroom.name,
+    publishedAt: "2026-11-26",
+    announcedAt: "2026-11-23",
+    format: "noticia",
+    topics: ["openai", "modelos"],
+    image: {
+      src: "/editorial/chatgpt-chat-nov26.webp", width: 1280, height: 720,
+      alt: "Cuaderno y portátil sobre una mesa iluminada al atardecer",
+      source: { title: "Yen Vu - 烟雨 / Unsplash", href: "https://unsplash.com/photos/notebook-and-laptop-sit-on-a-work-desk-TdgfSyDoWBE" },
+    },
+    sources: [{ title: "OpenAI · Notas de ChatGPT del 23 de noviembre", href: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }],
+    related: [
+      { title: "Prueba cómo extrae acuerdos ChatGPT con dos archivos", href: "/herramienta/chatgpt" },
+      { title: "Qué cambió en la API con GPT-6.2 Astra y Sol", href: "/noticias/openai-gpt-6-2-astra-sol-api" },
+    ],
+    content: [
+      { id: "despliegue", heading: "Qué se actualiza y para qué cuentas", paragraphs: [
+        "OpenAI inició el 23 de noviembre el despliegue de una versión de GPT-6.2 ajustada para la pestaña Chat. El anuncio incluye Plus, Pro, Business y Enterprise. Para las cuentas Enterprise la disponibilidad depende además de los ajustes de su organización.",
+        "La nota identifica la versión como una variante de GPT-6.2 Sol para conversación y aclara que ese anuncio no cambia los modelos de Work ni Codex. La API tiene su propio registro de cambios y sus propias condiciones de acceso.",
+      ] },
+      { id: "ensayo", heading: "Una comprobación para instrucciones que no deben perderse", paragraphs: [
+        "OpenAI destaca el seguimiento de instrucciones y la comprensión de imágenes en sus propias evaluaciones. Para probar el cambio en un flujo de trabajo, parte de una ficha con varios campos, uno ausente y otro condicional. Guarda una respuesta por versión y verifica primero si las restricciones permanecen en la salida.",
+        "Mide también cuándo el asistente pide una aclaración. Si en la fuente falta la hora, que la respuesta deje ese campo vacío o pida confirmación puede resultar más útil que una frase completa. Es un criterio de evaluación de AIAtlas, sin resultado atribuido al producto.",
+      ] },
+    ],
+  },
+  {
+    slug: "google-deepmind-humanitys-first-exam",
+    title: "Google DeepMind abre una prueba de fiabilidad para preguntas cotidianas",
+    seoTitle: "Humanity’s First Exam: qué mide la prueba de Google DeepMind",
+    excerpt: "La iniciativa anunciada el 24 de noviembre busca preguntas corrientes que los modelos todavía responden mal. Google abrió una convocatoria en Kaggle.",
+    author: newsroom.name,
+    publishedAt: "2026-11-26",
+    announcedAt: "2026-11-24",
+    format: "noticia",
+    topics: ["google", "modelos"],
+    image: {
+      src: "/editorial/google-evaluacion-nov26.webp", width: 1280, height: 720,
+      alt: "Una persona estudia y toma notas frente a un portátil",
+      source: { title: "Julio Lopez / Unsplash", href: "https://unsplash.com/photos/a-young-woman-studying-and-writing-notes-at-a-desk-Juj-Mi2b0DA" },
+    },
+    sources: [{ title: "Google DeepMind · Anuncio de Humanity’s First Exam", href: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/" }],
+    related: [
+      { title: "Aprende a valorar referencias en NotebookLM", href: "/herramienta/notebooklm" },
+      { title: "Consulta las modalidades de Gemini", href: "/herramienta/gemini" },
+    ],
+    content: [
+      { id: "convocatoria", heading: "Qué busca medir la iniciativa", paragraphs: [
+        "Google DeepMind presentó el 24 de noviembre Humanity’s First Exam, una colección de preguntas cotidianas para estudiar la fiabilidad de los modelos. También abrió una convocatoria en Kaggle para recoger ejemplos que sigan causando errores. El anuncio fija el cierre de esa convocatoria el 15 de diciembre.",
+        "La prueba se concentra en tareas sencillas de entender y con respuestas comprobables. Un buen resultado en problemas técnicos de un campo específico y un buen resultado al interpretar instrucciones corrientes miden capacidades distintas.",
+      ] },
+      { id: "aplicacion", heading: "Cómo trasladar la idea a una prueba breve", paragraphs: [
+        "Antes de incorporar un asistente a un proceso, prepara preguntas que el equipo pueda corregir con una clave breve. Incluye una negación, una fecha condicional y una cifra sustituida. Comprueba si el asistente conserva esos detalles incluso cuando resume.",
+        "Describe qué contexto recibió y qué versión evaluaste. Una respuesta equivocada en un ejemplo concreto sirve para mejorar el proceso de revisión. Para comparar herramientas, repite varios casos con la misma regla de aceptación y evita extrapolar un solo resultado a tareas distintas.",
+      ] },
+    ],
+  },
+  {
     slug: "openai-gpt-6-1-terra",
     title: "OpenAI empieza a desplegar GPT-6.1 Terra en su API, ChatGPT Work y Codex",
     seoTitle: "GPT-6.1 Terra de OpenAI: despliegue y precio de API",

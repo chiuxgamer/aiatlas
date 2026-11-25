@@ -37,6 +37,13 @@ export function ToolGuide({ guide, related }: { guide: Guide; related?: boolean 
           <Link href={newsroom.href} className="text-link">{newsroom.name}</Link>
           <span>Revisado el <time dateTime={guide.checked}>{formatEditorialDate(guide.checked)}</time></span>
         </p>
+        {guide.evidence && (
+          <p className="mt-2 text-sm">
+            <Link href="/politica-editorial#metodologia" className="text-link">
+              {guide.evidence === "tested" ? "Incluye una prueba de producto ejecutada" : "Revisión documental con ejercicio propuesto"}
+            </Link>
+          </p>
+        )}
         <Figure image={guide.image} cover />
       </div>
       <aside className="lg:sticky lg:top-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
@@ -64,8 +71,8 @@ export function ToolGuide({ guide, related }: { guide: Guide; related?: boolean 
               {guide.tutorialImages?.filter(({ sectionId }) => sectionId === section.id).map((image) => (
                 <Figure image={image} key={image.src} />
               ))}
-              {section.links && <ul className="mt-4 list-disc space-y-2 pl-5">{section.links.map(({ title, href }) => (
-                <li key={href}><Link href={href}>{title}</Link></li>
+              {section.links && <ul className="mt-4 list-disc space-y-2 pl-5">{section.links.map(({ title, href, download }) => (
+                <li key={href}>{download ? <a href={href} download>{title}</a> : <Link href={href}>{title}</Link>}</li>
               ))}</ul>}
             </section>
           ))}

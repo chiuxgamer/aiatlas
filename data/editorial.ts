@@ -26,7 +26,7 @@ export const formatLabels: Record<Format, string> = {
   noticia: "Noticia", guia: "Guía", comparativa: "Comparativa", tutorial: "Tutorial",
 };
 
-export type EditorialLink = { title: string; href: string };
+export type EditorialLink = { title: string; href: string; download?: boolean };
 export type EditorialImage = {
   src: string;
   width: number;
@@ -64,6 +64,11 @@ export type EditorialPost = {
 };
 
 export const newsroom = { name: "Redacción de AIAtlas", href: "/autores/redaccion" };
+export const founder = {
+  name: "Jaime Gamito Rivas",
+  href: "/autores/jaime-gamito-rivas",
+  bio: "Jaime Gamito Rivas es el fundador y responsable editorial de AIAtlas, un medio en español que explica la actualidad de la inteligencia artificial y ayuda a evaluar sus herramientas con ejemplos prácticos.",
+};
 
 const dateFormat = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "UTC" });
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -32,9 +33,14 @@ export default function ContactoPage() {
       </div>
 
       <p className="mt-10 text-sm text-muted">
-        Si detectas información incorrecta sobre alguna herramienta de IA,
-        puedes escribirnos y la revisaremos lo antes posible.
+        Para pedir una corrección, incluye la URL, el dato que quieres que revisemos y, si la tienes,
+        una fuente que podamos consultar. Para sugerir una guía, cuéntanos qué tarea quieres resolver.
       </p>
+      <div className="mt-4 flex flex-wrap gap-4 text-sm">
+        <Link className="text-link" href="/politica-editorial#correcciones">Política de correcciones</Link>
+        <Link className="text-link" href="/politica-editorial#publicidad">Colaboraciones y transparencia comercial</Link>
+        <Link className="text-link" href="/privacidad">Privacidad del contacto</Link>
+      </div>
     </section>
   );
 }

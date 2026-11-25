@@ -1,0 +1,6 @@
+campo,valor,estado,referencia
+plazas,12,aprobado,A05.1
+fecha,12 de noviembre,condicional,A05.2
+hora,,no consta,A05.2
+materiales_eur,160,máximo autorizado,A05.3
+proyector,,pendiente,A05.4

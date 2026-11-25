@@ -6,6 +6,7 @@ export const higgsfieldGuide: ToolGuide = {
   seoTitle: "Higgsfield AI: precios y tutorial de cámara para vídeo",
   description: "Distingue los planes de Higgsfield AI y compara dos movimientos de cámara sobre la misma foto con una hoja de revisión por fotograma.",
   checked: "2026-11-25",
+  evidence: "protocol",
   image: guideImages.higgsfield,
   sources: [
     { title: "Higgsfield · Planes y precios", href: "https://higgsfield.ai/pricing" },

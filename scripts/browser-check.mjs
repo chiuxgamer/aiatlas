@@ -8,21 +8,23 @@ if (!modules) throw new Error("Configura AIATLAS_QA_MODULES con la ruta del pack
 const localRequire = createRequire(modules);
 const { chromium } = localRequire("playwright-core");
 const browser = await chromium.launch({ executablePath, headless: true, args: ["--disable-background-networking"] });
-const toolGuides = ["gemini", "n8n", "kling", "capcut-ai", "adobe-firefly", "poe", "gamma", "higgsfield", "comfyui"]
+const toolGuides = ["gemini", "n8n", "kling", "capcut-ai", "adobe-firefly", "poe", "gamma", "higgsfield", "comfyui", "chatgpt", "notebooklm", "runway"]
   .map((slug) => `/herramienta/${slug}`);
 const newsAdded = [
   "google-gemini-4-neon", "anthropic-claude-fable-mythos-5-2", "nvidia-resultados-tercer-trimestre-fiscal-2027",
   "microsoft-ignite-copilot-workspaces", "openai-gpt-6-2-astra-sol-api",
+  "openai-gpt-6-2-chat", "google-deepmind-humanitys-first-exam",
 ].map((slug) => `/noticias/${slug}`);
 const routes = [
   "/", "/noticias", "/noticias/openai-gpt-6-1-terra", "/noticias/temas/nvidia",
   ...newsAdded, ...toolGuides,
   "/blog", "/blog/mejor-ia-para-estudiar", "/blog/mejores-ia-gratis",
   "/comparativas", "/comparativas/chatgpt-vs-claude", "/comparativas/suno-vs-udio",
-  "/herramientas", "/herramienta/chatgpt",
+  "/herramientas",
   "/categorias/imagen", "/rankings/estudiar", "/rankings/trabajo",
   "/recursos", "/recursos/calculadora-coste-tokens", "/recursos/generador-prompts",
-  "/buscar?q=Claude", "/privacidad", "/contacto", "/sobre-nosotros", "/autores/redaccion", "/politica-editorial", "/no-existe",
+  "/buscar?q=Claude", "/privacidad", "/contacto", "/sobre-nosotros", "/autores", "/autores/jaime-gamito-rivas",
+  "/autores/redaccion", "/politica-editorial", "/terminos", "/no-existe",
 ];
 const pageErrors = [];
 
@@ -72,6 +74,21 @@ try {
       assert.deepEqual(issues, [], `axe: ${path}, ${width}px`);
     }
     assert.deepEqual(attempted, [], "Peticiones de terceros después de rechazar");
+    await page.goto(base + "/autores");
+    await page.getByRole("link", { name: "Jaime Gamito Rivas" }).click();
+    await page.getByRole("heading", { name: "Jaime Gamito Rivas" }).waitFor();
+    await page.getByRole("link", { name: "metodología de análisis" }).click();
+    await page.waitForURL("**/politica-editorial#metodologia");
+    await page.goto(base + "/herramienta/notebooklm");
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("link", { name: "Descargar clave de corrección (.csv)" }).click(),
+    ]);
+    assert.equal(download.suggestedFilename(), "clave.csv");
+    assert.equal(await download.failure(), null);
+    await page.getByRole("link", { name: "Redacción de AIAtlas" }).click();
+    await page.getByRole("heading", { name: "Redacción de AIAtlas" }).waitFor();
+    await page.goto(base + "/no-existe");
     await page.getByRole("link", { name: "Buscar en AIAtlas" }).click();
     await page.getByRole("searchbox").fill("Claude");
     await page.getByRole("button", { name: "Buscar", exact: true }).click();
@@ -129,7 +146,7 @@ try {
     await page.goto(base + "/noticias");
     await page.getByRole("navigation", { name: "Temas de noticias" }).getByRole("link", { name: "OpenAI", exact: true }).click();
     await page.getByRole("heading", { name: "OpenAI", exact: true }).waitFor();
-    await page.getByRole("link", { name: /OpenAI empieza/ }).click();
+    await page.getByRole("link", { name: /OpenAI empieza a desplegar GPT-6\.1 Terra/ }).click();
     await page.getByRole("navigation", { name: "En este artículo" }).getByText("Qué comprobar antes de cambiar").click();
     assert.equal(new URL(page.url()).hash, "#analisis");
 

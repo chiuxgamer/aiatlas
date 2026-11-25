@@ -60,12 +60,12 @@ export function SiteFooter({ children }: { children: React.ReactNode }) {
           <ul className="text-sm text-secondary">
             {[
               ["/sobre-nosotros", "Sobre AIAtlas"],
-              ["/autores/redaccion", "Redacción"],
+              ["/autores", "Autores"],
               ["/politica-editorial", "Política editorial"],
               ["/contacto", "Contacto y correcciones"],
               ["/privacidad", "Privacidad"],
               ["/cookies", "Cookies"],
-              ["/terminos", "Términos"],
+              ["/terminos", "Términos y aviso legal"],
             ].map(([href, label]) => (
               <li key={href}><Link href={href} className="inline-flex min-h-9 items-center hover:text-accent hover:underline">{label}</Link></li>
             ))}

@@ -8,12 +8,16 @@ import { poeGuide } from "./poe";
 import { gammaGuide } from "./gamma";
 import { higgsfieldGuide } from "./higgsfield";
 import { comfyuiGuide } from "./comfyui";
+import { chatgptGuide } from "./chatgpt";
+import { notebookGuide } from "./notebooklm";
+import { runwayGuide } from "./runway";
 
 export type ToolGuide = {
   title: string;
   seoTitle: string;
   description: string;
   checked: string;
+  evidence?: "tested" | "protocol";
   image: EditorialImage;
   tutorialImages?: (EditorialImage & { sectionId: string })[];
   comparisons: EditorialLink[];
@@ -32,4 +36,7 @@ export const toolGuides: Partial<Record<string, ToolGuide>> = {
   gamma: gammaGuide,
   higgsfield: higgsfieldGuide,
   comfyui: comfyuiGuide,
+  chatgpt: chatgptGuide,
+  notebooklm: notebookGuide,
+  runway: runwayGuide,
 };

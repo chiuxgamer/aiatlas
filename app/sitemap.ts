@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
-import { postPath, newsTopics } from "@/data/editorial";
+import { founder, postPath, newsTopics } from "@/data/editorial";
 import { compareDocuments } from "@/data/guides/compare-documents";
 import { resources } from "@/data/resources";
 import { tools } from "@/data/tools";
@@ -13,7 +13,7 @@ import { siteUrl } from "@/lib/seo";
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/", "/herramientas", "/comparativas", "/blog", "/rankings", "/noticias", "/recursos",
-    "/app/mejor-ia-para-estudiar", "/sobre-nosotros", "/autores/redaccion", "/politica-editorial",
+    "/app/mejor-ia-para-estudiar", "/sobre-nosotros", "/autores", founder.href, "/autores/redaccion", "/politica-editorial",
     "/privacidad", "/cookies", "/terminos", "/contacto",
     ...categories.map(({ slug }) => `/categorias/${slug}`),
     ...rankings.map(({ slug }) => `/rankings/${slug}`),

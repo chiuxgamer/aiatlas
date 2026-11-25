@@ -6,6 +6,7 @@ export const capcutGuide: ToolGuide = {
   seoTitle: "CapCut AI: subtítulos automáticos, precios y exportación",
   description: "Aprende a editar en CapCut, corregir subtítulos automáticos y comprobar la exportación. Diferencias entre el acceso gratuito y los planes de pago.",
   checked: "2026-11-25",
+  evidence: "protocol",
   image: guideImages.capcut,
   sources: [
     { title: "CapCut · Planes y precios de referencia en España", href: "https://www.capcut.com/es-es/pricing/" },
