@@ -10,4 +10,9 @@ export const toolReviews: Partial<Record<string, ToolReview>> = {
   perplexity: { checked, access: "free", note: "El plan Standard da acceso a búsquedas generales. El proveedor detalla por separado los límites de búsquedas avanzadas y los planes de pago.", source: "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you" },
   notebooklm: { checked, access: "free", note: "Google distingue el acceso estándar y los cupos ampliados por plan. Comprueba los límites vigentes para tu cuenta y región.", source: "https://support.google.com/gemininotebook/answer/16213268?hl=es-MX" },
   n8n: { checked, access: "free", note: "Community Edition se instala por cuenta propia y permite los usos de su licencia sin cuota. n8n Cloud tiene una prueba temporal.", source: "https://n8n.io/pricing/" },
+  "capcut-ai": { checked, access: "free", note: "CapCut publica un plan Gratis con edición básica. Comprueba las funciones y recursos del proyecto antes de exportar.", source: "https://www.capcut.com/es-es/pricing/" },
+  "adobe-firefly": { checked, access: "free", note: "Adobe ofrece un nivel gratuito con acceso limitado a funciones generativas.", source: "https://www.adobe.com/es/products/firefly/plans.html" },
+  poe: { checked, access: "free", note: "Las cuentas sin suscripción reciben puntos que se renuevan cada 24 horas. El coste depende del bot.", source: "https://help.poe.com/hc/es/articles/19944206309524-Preguntas-frecuentes-sobre-Poe" },
+  gamma: { checked, access: "free", note: "El plan Free permite crear hasta diez diapositivas por instrucción y exportar en PDF y PPTX.", source: "https://gamma.app/es/pricing" },
+  comfyui: { checked, access: "free", note: "El software local se distribuye con su código y licencia. Los modelos, extensiones y servicios alojados tienen sus propios requisitos.", source: "https://github.com/Comfy-Org/ComfyUI" },
 };

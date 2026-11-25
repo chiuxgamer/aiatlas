@@ -43,6 +43,7 @@ export type Section = {
   prompt?: string;
   table?: { headers: string[]; rows: string[][] };
   links?: EditorialLink[];
+  creditExample?: readonly [balance: number, costPerAttempt: number, attempts: number];
 };
 
 export type EditorialPost = {
@@ -52,6 +53,7 @@ export type EditorialPost = {
   excerpt: string;
   author: string;
   publishedAt: string;
+  announcedAt?: string;
   updatedAt?: string;
   format: Format;
   topics: Topic[];
@@ -61,7 +63,7 @@ export type EditorialPost = {
   content: Section[];
 };
 
-export const newsroom = { name: "Redacción de AIAtlas", href: "/politica-editorial" };
+export const newsroom = { name: "Redacción de AIAtlas", href: "/autores/redaccion" };
 
 const dateFormat = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "UTC" });
 

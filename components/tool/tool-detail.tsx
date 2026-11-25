@@ -29,7 +29,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
         { label: "Herramientas", href: "/herramientas" },
         { label: tool.name },
       ]} />
-      <header className={guide ? "flex flex-col items-start gap-5 bg-night p-5 text-white sm:flex-row sm:items-center sm:p-8" : "flex flex-wrap items-center gap-5 border-b border-rule pb-8"}>
+      <header className={guide ? "flex flex-col items-start gap-5 rounded-2xl bg-night p-5 text-white sm:flex-row sm:items-center sm:p-8" : "flex flex-wrap items-center gap-5 border-b border-rule pb-8"}>
         {!guide && <ToolLogo name={tool.name} />}
         <div className="min-w-0 flex-1">
           <h1 className={`display-title wrap-break-word ${guide ? "text-3xl sm:text-5xl" : "text-4xl sm:text-6xl"}`}>{guide?.title ?? tool.name}</h1>
@@ -38,7 +38,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
             <Link href={`/categorias/${categorySlug}`} className={guide ? "mt-3 inline-block text-sm text-stone-200 underline" : "mt-3 inline-block text-sm text-accent underline"}>{tool.category}</Link>
           )}
         </div>
-        <a href={tool.website} className="rounded-lg bg-accent text-white px-4 py-3 font-semibold hover:bg-[#76290f]">Web oficial de {tool.name}</a>
+        <a href={tool.website} className="primary-button">Web oficial de {tool.name}</a>
       </header>
 
       {guide ? <ToolGuide guide={guide} related={relatedTools.length > 0} /> : (

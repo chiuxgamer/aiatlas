@@ -1,8 +1,11 @@
-import { newestPosts, newsTopics, type NewsTopic } from "@/data/editorial";
+import { newsTopics, type NewsTopic } from "@/data/editorial";
 import { news } from "@/data/news";
 
 export const newsPageSize = 12;
-export const latestNews = newestPosts(news);
+export const latestNews = [...news].sort((a, b) =>
+  b.publishedAt.localeCompare(a.publishedAt)
+  || (b.announcedAt ?? b.publishedAt).localeCompare(a.announcedAt ?? a.publishedAt),
+);
 export const newsPageCount = Math.max(1, Math.ceil(latestNews.length / newsPageSize));
 
 export function getTopic(slug: string) {

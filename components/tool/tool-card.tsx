@@ -10,7 +10,7 @@ export type ToolCardData = Pick<Tool, "slug" | "name" | "category" | "tagline"> 
 export function ToolCard({ tool, headingLevel = 2 }: { tool: ToolCardData; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <Link href={`/herramienta/${tool.slug}`} prefetch={false} className="group flex h-full min-w-0 items-start gap-3 border border-rule bg-surface p-4 hover:border-accent">
+    <Link href={`/herramienta/${tool.slug}`} prefetch={false} className="group flex h-full min-w-0 items-start gap-3 rounded-xl border border-rule bg-surface p-4 hover:border-accent">
       <ToolLogo name={tool.name} size="md" />
       <div className="min-w-0 flex-1">
         <p className="text-xs text-accent">{tool.category}</p>

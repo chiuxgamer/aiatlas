@@ -13,7 +13,7 @@ export function Brand() {
   return (
     <Link href="/" className="inline-flex min-h-11 items-center gap-2.5">
       <span className="brand-mark" aria-hidden="true">A</span>
-      <span className="font-display text-[2.45rem] leading-none font-bold tracking-[-.09em]">AIAtlas<span className="text-accent">.</span></span>
+      <span className="font-display text-[1.8rem] leading-none font-extrabold tracking-[-.07em]">AIAtlas<span className="text-accent">.</span></span>
     </Link>
   );
 }
@@ -30,7 +30,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <Link href="/buscar" className="order-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-accent lg:order-3">
+        <Link href="/buscar" className="order-2 inline-flex min-h-11 items-center gap-2 rounded-lg border border-rule bg-paper px-3 text-sm font-semibold hover:text-accent lg:order-3">
           <Search size={17} aria-hidden="true" /> Buscar
         </Link>
       </div>
@@ -59,7 +59,9 @@ export function SiteFooter({ children }: { children: React.ReactNode }) {
           <h2 className="mb-2 text-sm font-bold">AIAtlas</h2>
           <ul className="text-sm text-secondary">
             {[
-              ["/politica-editorial", "Política editorial y redacción"],
+              ["/sobre-nosotros", "Sobre AIAtlas"],
+              ["/autores/redaccion", "Redacción"],
+              ["/politica-editorial", "Política editorial"],
               ["/contacto", "Contacto y correcciones"],
               ["/privacidad", "Privacidad"],
               ["/cookies", "Cookies"],

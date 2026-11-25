@@ -8,14 +8,21 @@ if (!modules) throw new Error("Configura AIATLAS_QA_MODULES con la ruta del pack
 const localRequire = createRequire(modules);
 const { chromium } = localRequire("playwright-core");
 const browser = await chromium.launch({ executablePath, headless: true, args: ["--disable-background-networking"] });
+const toolGuides = ["gemini", "n8n", "kling", "capcut-ai", "adobe-firefly", "poe", "gamma", "higgsfield", "comfyui"]
+  .map((slug) => `/herramienta/${slug}`);
+const newsAdded = [
+  "google-gemini-4-neon", "anthropic-claude-fable-mythos-5-2", "nvidia-resultados-tercer-trimestre-fiscal-2027",
+  "microsoft-ignite-copilot-workspaces", "openai-gpt-6-2-astra-sol-api",
+].map((slug) => `/noticias/${slug}`);
 const routes = [
   "/", "/noticias", "/noticias/openai-gpt-6-1-terra", "/noticias/temas/nvidia",
+  ...newsAdded, ...toolGuides,
   "/blog", "/blog/mejor-ia-para-estudiar", "/blog/mejores-ia-gratis",
   "/comparativas", "/comparativas/chatgpt-vs-claude", "/comparativas/suno-vs-udio",
-  "/herramientas", "/herramienta/chatgpt", "/herramienta/gemini", "/herramienta/n8n",
+  "/herramientas", "/herramienta/chatgpt",
   "/categorias/imagen", "/rankings/estudiar", "/rankings/trabajo",
   "/recursos", "/recursos/calculadora-coste-tokens", "/recursos/generador-prompts",
-  "/buscar?q=Claude", "/privacidad", "/contacto", "/no-existe",
+  "/buscar?q=Claude", "/privacidad", "/contacto", "/sobre-nosotros", "/autores/redaccion", "/politica-editorial", "/no-existe",
 ];
 const pageErrors = [];
 
@@ -49,7 +56,7 @@ try {
         const outcomes = await Promise.allSettled(images.map((image) => image.decode()));
         return outcomes.every((result) => result.status === "fulfilled");
       }), `Imagen principal sin decodificar en ${path}`);
-      if (path.startsWith("/blog/") || ["/comparativas/chatgpt-vs-claude", "/herramienta/gemini", "/herramienta/n8n"].includes(path)) {
+      if (path.startsWith("/blog/") || path === "/comparativas/chatgpt-vs-claude" || toolGuides.includes(path)) {
         const words = await page.evaluate(() => {
           const content = [...document.querySelectorAll(".article-content p, .article-content pre")].map((element) => element.textContent).join(" ");
           const segments = new Intl.Segmenter("es", { granularity: "word" }).segment(content);
@@ -80,14 +87,27 @@ try {
     await page.getByLabel("Categoría", { exact: true }).selectOption("Imagen");
     assert.equal(await page.getByRole("heading", { name: "Gemini", exact: true }).count(), 0);
     await page.getByRole("checkbox", { name: "Solo planes gratuitos verificados" }).check();
-    await page.getByText("0 herramientas encontradas").waitFor();
+    await page.getByText("1 herramienta encontrada").waitFor();
+    await page.getByRole("heading", { name: "ComfyUI", exact: true }).waitFor();
     await page.getByRole("button", { name: "Limpiar filtros" }).click();
     await page.getByRole("checkbox", { name: "Solo planes gratuitos verificados" }).check();
-    await page.getByText("7 herramientas encontradas").waitFor();
-    assert.ok(await page.locator('img[src="/brands/n8n-symbol.svg"]').evaluate(async (image) => {
-      await image.decode();
-      return image.naturalWidth > 0;
-    }));
+    await page.getByText("12 herramientas encontradas").waitFor();
+    for (const logo of ["n8n-symbol", "comfyui-logomark"]) {
+      const image = page.locator(`img[src="/brands/${logo}.svg"]`);
+      await image.scrollIntoViewIfNeeded();
+      assert.ok(await image.evaluate(async (image) => {
+        await image.decode();
+        return image.naturalWidth > 0;
+      }));
+    }
+
+    await page.goto(base + "/herramienta/kling");
+    const credits = page.getByRole("group", { name: "Presupuesto de créditos" });
+    await credits.getByText(/Necesitas 180 créditos/).waitFor();
+    await credits.getByLabel("Intentos previstos").fill("9");
+    await credits.getByText(/Te faltan 30 créditos/).waitFor();
+    await credits.getByLabel("Créditos por intento").fill("0");
+    await credits.getByText(/Introduce números enteros/).waitFor();
 
     await page.goto(base + "/rankings/trabajo");
     await page.getByRole("link", { name: "n8n", exact: true }).click();
@@ -149,6 +169,20 @@ try {
       page.getByRole("button", { name: "Aceptar analítica" }).click(),
     ]);
     await page.waitForFunction(() => document.cookie.includes("_ga=test"));
+    await page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link", { name: "Noticias" }).click();
+    await page.waitForFunction(() => window.dataLayer?.filter((entry) => entry[0] === "event" && entry[1] === "page_view").length === 2);
+    const layer = await page.evaluate(() => window.dataLayer.map((entry) => Array.from(entry)));
+    assert.equal(layer.find(([action]) => action === "config")[2].send_page_view, false);
+    const views = layer.filter(([action, event]) => action === "event" && event === "page_view");
+    assert.equal(views[0][2].page_location, base + "/");
+    assert.equal(views[1][2].page_location, base + "/noticias");
+    assert.equal(views[1][2].page_referrer, base + "/");
+    const searchTab = await context.newPage();
+    await searchTab.goto(base + "/buscar?q=ejemplo#contenido");
+    await searchTab.waitForFunction(() => window.dataLayer?.some((entry) => entry[0] === "event" && entry[1] === "page_view"));
+    const searchLocation = await searchTab.evaluate(() => window.dataLayer.find((entry) => entry[0] === "event" && entry[1] === "page_view")[2].page_location);
+    assert.equal(searchLocation, base + "/buscar");
+    await searchTab.close();
     const otherTab = await context.newPage();
     await otherTab.goto(base + "/blog");
     await otherTab.waitForFunction(() => window.dataLayer?.some((entry) => entry[0] === "config"));

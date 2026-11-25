@@ -915,11 +915,11 @@ export const tools: Tool[] = [
   id: "poe",
   slug: "poe",
   name: "Poe",
-  tagline: "Accede a los mejores modelos de IA desde una sola aplicación",
+  tagline: "Consulta y compara bots de varios proveedores",
   category: "Chatbots",
 
   description:
-    "Poe es una plataforma desarrollada por Quora que reúne modelos de inteligencia artificial como ChatGPT, Claude, Gemini, Grok y muchos más. Permite comparar respuestas entre diferentes modelos y crear bots personalizados desde una única interfaz.",
+    "Poe reúne bots de distintos proveedores y usa puntos de cómputo. El coste y las funciones dependen del bot y del encargo.",
 
   pricing: "Freemium",
   website: "https://poe.com",
@@ -1008,11 +1008,11 @@ export const tools: Tool[] = [
   id: "adobe-firefly",
   slug: "adobe-firefly",
   name: "Adobe Firefly",
-  tagline: "La inteligencia artificial generativa integrada en Adobe",
+  tagline: "Retoca imágenes y explora funciones generativas de Adobe",
   category: "Diseño",
 
   description:
-    "Adobe Firefly es la plataforma de inteligencia artificial generativa de Adobe. Permite crear imágenes, efectos, ilustraciones y contenido gráfico directamente desde Photoshop, Illustrator y el resto de aplicaciones de Creative Cloud, convirtiéndose en una de las mejores opciones para diseñadores profesionales.",
+    "Adobe Firefly agrupa modelos y herramientas generativas. La aplicación ofrece retoque por selección y funciones de imagen, audio y vídeo según el plan.",
 
   pricing: "Freemium",
   website: "https://firefly.adobe.com",
@@ -1441,10 +1441,10 @@ export const tools: Tool[] = [
   id: "gamma",
   slug: "gamma",
   name: "Gamma",
-  tagline: "Presentaciones creadas con IA",
+  tagline: "Crea presentaciones por tarjetas y comprueba su exportación",
   category: "Productividad",
   description:
-    "Gamma genera presentaciones, documentos y páginas web mediante inteligencia artificial.",
+    "Gamma permite preparar presentaciones, documentos y páginas. Admite borradores a partir de instrucciones o contenido propio.",
   pricing: "Freemium",
   website: "https://gamma.app",
   logo: "GA",
@@ -2215,12 +2215,12 @@ export const tools: Tool[] = [
   id: "kling",
   slug: "kling",
   name: "Kling AI",
-  tagline: "Genera vídeos hiperrealistas a partir de texto o imágenes mediante IA",
+  tagline: "Genera y anima planos de vídeo desde texto o una referencia visual",
 
   category: "Vídeo",
 
   description:
-    "Kling AI es un modelo de generación de vídeo desarrollado por Kuaishou. Permite crear vídeos de alta calidad a partir de texto o imágenes, destacando por su realismo, movimientos fluidos y excelente calidad visual.",
+    "Kling AI genera clips a partir de texto o imágenes y ofrece controles que dependen del modelo y la modalidad.",
 
   pricing: "Freemium",
   website: "https://kling.ai/",
@@ -2497,12 +2497,12 @@ export const tools: Tool[] = [
   id: "higgsfield",
   slug: "higgsfield",
   name: "Higgsfield AI",
-  tagline: "Genera vídeos cinematográficos con movimientos de cámara creados por IA",
+  tagline: "Genera planos con controles de movimiento de cámara",
 
   category: "Vídeo",
 
   description:
-    "Higgsfield AI es una plataforma de inteligencia artificial especializada en la generación de vídeos con calidad cinematográfica. Destaca por sus movimientos de cámara realistas, efectos visuales avanzados y la posibilidad de crear escenas profesionales a partir de texto o imágenes.",
+    "Higgsfield reúne herramientas de imagen y vídeo. Los controles de cámara y las condiciones de generación dependen del modelo y del plan.",
 
   pricing: "Freemium",
   website: "https://higgsfield.ai",
@@ -2964,12 +2964,12 @@ export const tools: Tool[] = [
   id: "comfyui",
   slug: "comfyui",
   name: "ComfyUI",
-  tagline: "Crea flujos de generación de imágenes mediante nodos con Stable Diffusion",
+  tagline: "Encadena operaciones de imagen y vídeo por nodos",
 
   category: "Imagen",
 
   description:
-    "ComfyUI es una interfaz de código abierto basada en nodos que permite crear flujos de trabajo avanzados para modelos de generación de imágenes como Stable Diffusion y FLUX. Es una de las herramientas favoritas de usuarios avanzados por su flexibilidad, rendimiento y capacidad de personalización.",
+    "ComfyUI es un motor y editor por nodos disponible en local y en la nube. Permite guardar y repetir flujos de imagen y vídeo.",
 
   pricing: "Gratis",
   website: "https://www.comfy.org",
@@ -5871,12 +5871,12 @@ export const tools: Tool[] = [
   slug: "capcut-ai",
   name: "CapCut AI",
 
-  tagline: "Edita vídeos con inteligencia artificial de forma rápida y profesional",
+  tagline: "Edita vídeo y corrige subtítulos automáticos",
 
   category: "Vídeo",
 
   description:
-    "CapCut AI incorpora herramientas de inteligencia artificial para editar vídeos automáticamente, eliminar fondos, generar subtítulos, crear avatares, mejorar el audio y producir contenido para redes sociales en pocos minutos.",
+    "CapCut reúne un editor de vídeo y herramientas asistidas. El acceso a funciones y recursos depende de la plataforma y el plan.",
 
   pricing: "Freemium",
   website: "https://www.capcut.com",

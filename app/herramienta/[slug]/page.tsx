@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ToolDetail } from "@/components/tool/tool-detail";
 import { JsonLd } from "@/components/ui/json-ld";
+import { newsroom } from "@/data/editorial";
 import { toolGuides } from "@/data/tool-guides";
 import { categories } from "@/lib/catalog";
 import { pageMetadata, siteUrl } from "@/lib/seo";
@@ -33,19 +34,33 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function HerramientaPage({ params }: Props) {
   const tool = getTool((await params).slug);
+  const guide = toolGuides[tool.slug];
+  const url = `${siteUrl}/herramienta/${tool.slug}`;
   return (
     <>
+      {guide && <JsonLd data={{
+        "@type": "Article",
+        headline: guide.title,
+        description: guide.description,
+        mainEntityOfPage: url,
+        dateModified: guide.checked,
+        author: { "@type": "Organization", name: newsroom.name, url: siteUrl + newsroom.href },
+        publisher: { "@type": "Organization", name: "AIAtlas", url: siteUrl },
+        image: [siteUrl + guide.image.src],
+        citation: guide.sources.map(({ href }) => href),
+        inLanguage: "es",
+      }} />}
       <JsonLd data={{
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/` },
           { "@type": "ListItem", position: 2, name: "Herramientas", item: `${siteUrl}/herramientas` },
-          { "@type": "ListItem", position: 3, name: tool.name, item: `${siteUrl}/herramienta/${tool.slug}` },
+          { "@type": "ListItem", position: 3, name: tool.name, item: url },
         ],
       }} />
       <ToolDetail
         tool={tool}
-        guide={toolGuides[tool.slug]}
+        guide={guide}
         relatedTools={getRelatedTools(tool)}
         categorySlug={categories.find(({ name }) => name === tool.category)?.slug}
       />

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Script from "next/script";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { SiteAnalytics } from "./site-analytics";
 
 const key = "aiatlas-analytics-v1";
 const changed = "aiatlas-consent";
@@ -121,17 +121,7 @@ export function CookieConsent({ analyticsId }: { analyticsId?: string }) {
           <button type="button" onClick={() => { setSettingsOpen(false); settingsButton.current?.focus(); }} className="mt-4 min-h-11 rounded-lg border border-rule px-4 text-sm font-medium">Cerrar</button>
         )}
       </section>
-      {analyticsEnabled && consent === "yes" && (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`} />
-          <Script id="aiatlas-analytics">
-            {`window.dataLayer = window.dataLayer || [];
-              function gtag(){window.dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${analyticsId}', {cookie_domain: location.hostname, allow_google_signals: false, allow_ad_personalization_signals: false});`}
-          </Script>
-        </>
-      )}
+      {analyticsEnabled && consent === "yes" && <SiteAnalytics id={analyticsId} />}
     </>
   );
 }

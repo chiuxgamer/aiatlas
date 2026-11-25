@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import TableOfContents from "@/components/blog/table-of-contents";
 import { ReadingProgress } from "@/components/blog/reading-progress";
+import { CreditEstimate } from "@/components/tool/credit-estimate";
 import { formatEditorialDate, newsroom, type EditorialImage } from "@/data/editorial";
 import type { ToolGuide as Guide } from "@/data/tool-guides";
 
@@ -9,7 +10,7 @@ function Figure({ image, cover = false }: { image: EditorialImage; cover?: boole
   return (
     <figure className="mt-5">
       <Image src={image.src} alt={image.alt} width={image.width} height={image.height}
-        sizes="(min-width: 1024px) 730px, calc(100vw - 40px)"
+        sizes="(min-width: 1152px) 824px, (min-width: 1024px) calc(100vw - 328px), calc(100vw - 40px)"
         loading={cover ? "eager" : "lazy"} fetchPriority={cover ? "high" : undefined}
         className="block h-auto w-full border border-rule object-cover" />
       <figcaption className="mt-2 text-xs text-muted">
@@ -31,16 +32,18 @@ export function ToolGuide({ guide, related }: { guide: Guide; related?: boolean 
 
   return (
     <div className="mt-7 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
-      <aside className="lg:order-last lg:sticky lg:top-5 lg:self-start">
-        <TableOfContents sections={navigation} />
-      </aside>
       <div className="min-w-0">
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary">
           <Link href={newsroom.href} className="text-link">{newsroom.name}</Link>
           <span>Revisado el <time dateTime={guide.checked}>{formatEditorialDate(guide.checked)}</time></span>
         </p>
         <Figure image={guide.image} cover />
-        <div className="article-content mt-8 space-y-9">
+      </div>
+      <aside className="lg:sticky lg:top-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+        <TableOfContents sections={navigation} />
+      </aside>
+      <div className="min-w-0 lg:col-start-1">
+        <div className="article-content space-y-9">
           <ReadingProgress />
           {guide.content.map((section) => (
             <section id={section.id} key={section.id}>
@@ -57,6 +60,7 @@ export function ToolGuide({ guide, related }: { guide: Guide; related?: boolean 
                 </div>
               )}
               {section.prompt && <pre className="mt-4 border-l-4 border-accent bg-surface p-4 text-sm leading-7">{section.prompt}</pre>}
+              {section.creditExample && <CreditEstimate initial={section.creditExample} />}
               {guide.tutorialImages?.filter(({ sectionId }) => sectionId === section.id).map((image) => (
                 <Figure image={image} key={image.src} />
               ))}

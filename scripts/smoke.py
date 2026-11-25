@@ -147,7 +147,9 @@ def main():
         page = pages[path]
         schema = next(item for item in page.ld if item["@type"] in ("Article", "NewsArticle"))
         assert schema["mainEntityOfPage"] == SITE + path and schema["image"] == [image]
-        assert schema["datePublished"] <= schema["dateModified"]
+        assert schema["dateModified"]
+        if not path.startswith("/herramienta/"):
+            assert schema["datePublished"] <= schema["dateModified"]
         assert schema["citation"] and schema["author"]["name"]
         assert page.meta["og:image"] == image and int(page.meta["og:image:width"]) >= 1200
         assert any(item["@type"] == "BreadcrumbList" for item in page.ld)

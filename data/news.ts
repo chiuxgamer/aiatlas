@@ -1,6 +1,8 @@
 import { newsroom, type EditorialPost } from "@/data/editorial";
 import { editorialImages } from "@/data/editorial-images";
 
+import { newsImages } from "@/data/news-images";
+
 export const news: EditorialPost[] = [
   {
     slug: "openai-gpt-6-1-terra",
@@ -9,6 +11,7 @@ export const news: EditorialPost[] = [
     excerpt: "OpenAI incorporó Terra a su catálogo. Antes de cambiar de modelo, conviene comprobar el coste por tarea y cómo responde a las interfaces de tu equipo.",
     author: newsroom.name,
     publishedAt: "2026-11-25",
+    announcedAt: "2026-11-24",
     format: "noticia",
     topics: ["openai", "modelos", "automatizacion"],
     image: editorialImages.terra,
@@ -56,6 +59,7 @@ export const news: EditorialPost[] = [
     excerpt: "El modelo busca equilibrar velocidad y razonamiento. Google lo presenta en su ecosistema y documenta cómo acceder desde AI Studio.",
     author: newsroom.name,
     publishedAt: "2026-11-25",
+    announcedAt: "2026-11-16",
     format: "noticia",
     topics: ["google", "modelos"],
     image: editorialImages.hydrogen,
@@ -94,6 +98,144 @@ export const news: EditorialPost[] = [
         ],
         links: [{ title: "Compara dos tarifas con la misma carga de trabajo", href: "/recursos/calculadora-coste-tokens" }],
       },
+    ],
+  },
+  {
+    slug: "google-gemini-4-neon",
+    title: "Google empieza a desplegar Gemini 4 Neon en AI Studio y sus planes de pago",
+    seoTitle: "Gemini 4 Neon: dónde se puede usar el nuevo modelo",
+    excerpt: "El modelo anunciado el 18 de noviembre se dirige a tareas de programación y trabajo con documentos. El acceso depende de la aplicación y el plan.",
+    author: newsroom.name,
+    publishedAt: "2026-11-25",
+    announcedAt: "2026-11-18",
+    format: "noticia",
+    topics: ["google", "modelos"],
+    image: newsImages.neon,
+    sources: [{ title: "Google · Anuncio de Gemini 4 Neon", href: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" }],
+    related: [
+      { title: "Consulta modalidades y precios de la app de Gemini", href: "/herramienta/gemini" },
+      { title: "Gemini 4 Hydrogen y los flujos con agentes", href: "/noticias/google-gemini-4-hydrogen" },
+    ],
+    content: [
+      { id: "lanzamiento", heading: "Dónde empieza el despliegue", paragraphs: [
+        "Google anunció Gemini 4 Neon el 18 de noviembre. Indicó un despliegue en la API de Gemini desde Google AI Studio y en Gemini para empresas. En Antigravity y en la aplicación Gemini, el anuncio menciona a los suscriptores de Google AI Pro y Ultra. Esto delimita dos decisiones distintas: activar el modelo en una aplicación para personas o incorporarlo a un producto que llama a la API.",
+        "El proveedor presenta Neon para trabajos largos de ingeniería y análisis. Al igual que con los modelos anteriores, la posibilidad de seleccionarlo depende de la superficie y de la cuenta individual. Los resultados publicados por Google describen su evaluación. El rendimiento en datos y proyectos propios requiere una comprobación aparte.",
+      ] },
+      { id: "criterio", heading: "Qué medir antes de hacer un cambio", paragraphs: [
+        "Elige una tarea ya resuelta, como corregir la validación de un formulario en un repositorio ficticio. Guarda el estado inicial y define qué pruebas tienen que pasar. Compara el tiempo hasta un cambio aceptable y cuántas rondas empleas en pedir correcciones. Si un modelo dura menos por turno pero necesita más turnos, el primer tiempo describe solo una parte de la diferencia.",
+        "Para documentos de trabajo, prueba otra tarea con dos fuentes que coincidan y una que introduzca una excepción. Comprueba si el asistente conserva la excepción y dónde la cita. Ese resultado puede aportar más a una decisión de uso que un resultado general de programación.",
+      ] },
+    ],
+  },
+  {
+    slug: "anthropic-claude-fable-mythos-5-2",
+    title: "Anthropic actualiza Claude Fable y Mythos a 5.2 con distinto acceso",
+    seoTitle: "Claude Fable y Mythos 5.2: acceso, API y uso en Claude Code",
+    excerpt: "Anthropic actualizó sus modelos para tareas técnicas complejas. Fable y Mythos comparten base, con condiciones de acceso diferentes.",
+    author: newsroom.name,
+    publishedAt: "2026-11-25",
+    announcedAt: "2026-11-09",
+    format: "noticia",
+    topics: ["anthropic", "modelos"],
+    image: newsImages.fable,
+    sources: [{ title: "Anthropic · Presentación de Claude Fable 5.2 y Mythos 5.2", href: "https://www.anthropic.com/claude-fable-and-mythos-5-2" }],
+    related: [
+      { title: "Ficha de Claude", href: "/herramienta/claude" },
+      { title: "Calcula el coste de dos tarifas con una misma carga", href: "/recursos/calculadora-coste-tokens" },
+    ],
+    content: [
+      { id: "acceso", heading: "Qué cambió en los modelos y en su acceso", paragraphs: [
+        "Anthropic presentó las versiones 5.2 de Claude Fable y Mythos el 9 de noviembre. Los dos modelos comparten la base según el anuncio. Fable es la opción que la empresa ofrece de forma general con salvaguardas. Para Mythos, el proveedor dirige a determinadas organizaciones a sus programas de acceso verificado.",
+        "La tarifa de referencia publicada para la API es de 8 USD por millón de tokens de entrada y 40 USD por millón de salida. El modo rápido se anunció aparte a 16 y 80 USD, respectivamente. Para un equipo que compara ambos modos, el precio de salida importa si el trabajo genera explicaciones extensas o varias versiones de un documento.",
+      ] },
+      { id: "claude-code", heading: "Dónde encaja Fable para un equipo que programa", paragraphs: [
+        "Anthropic plantea Fable como opción para resolver los tramos difíciles de un encargo, incluso como asesor en Claude Code. Una migración segura se puede evaluar con un fragmento donde ya conozcas la salida esperada. Usa el mismo repositorio y los mismos permisos en ambos casos.",
+        "Compara una ejecución directa con otra donde el modelo principal sólo delega una decisión difícil. Revisa si la decisión puede explicarse en el diff y si las pruebas pasan con la misma cobertura. Guarda el coste total de entrada y salida de todos los pasos para decidir si ese uso justifica un cambio de flujo.",
+      ] },
+    ],
+  },
+  {
+    slug: "nvidia-resultados-tercer-trimestre-fiscal-2027",
+    title: "Los centros de datos aportan 107.600 millones de dólares a NVIDIA en el trimestre",
+    seoTitle: "NVIDIA: resultados del tercer trimestre fiscal de 2027",
+    excerpt: "NVIDIA publicó el 17 de noviembre los resultados del trimestre cerrado en octubre. El peso de los centros de datos explica buena parte del crecimiento.",
+    author: newsroom.name,
+    publishedAt: "2026-11-25",
+    announcedAt: "2026-11-17",
+    format: "noticia",
+    topics: ["nvidia", "negocios"],
+    image: newsImages.nvidia,
+    sources: [{ title: "NVIDIA · Resultados del tercer trimestre fiscal de 2027", href: "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027" }],
+    related: [
+      { title: "Calcula costes de una API por volumen", href: "/recursos/calculadora-coste-tokens" },
+      { title: "Qué implica ejecutar un flujo local en ComfyUI", href: "/herramienta/comfyui" },
+    ],
+    content: [
+      { id: "cifras", heading: "Qué publicó NVIDIA", paragraphs: [
+        "NVIDIA informó el 17 de noviembre de ingresos totales de 115.800 millones de dólares en su tercer trimestre fiscal de 2027, cerrado el 25 de octubre de 2026. La compañía comunicó que sus ingresos subieron un 103 % frente al mismo trimestre del ejercicio anterior. La división de centros de datos alcanzó 107.600 millones, con un aumento interanual del 110 %.",
+        "La fecha de cierre y el nombre del ejercicio fiscal se refieren a calendarios distintos. Para comparar el dato con otros resultados, usa el trimestre cerrado en octubre y especifica si miras el crecimiento frente al trimestre inmediatamente anterior o frente al año anterior.",
+      ] },
+      { id: "lectura", heading: "Cómo interpretar el peso de los centros de datos", paragraphs: [
+        "Dividir la facturación del segmento por la de la compañía da aproximadamente un 93 %. Ese cálculo, hecho sobre las cifras del comunicado, ayuda a entender la escala de la actividad. El segmento agrupa la facturación de NVIDIA asociada a centros de datos. El porcentaje por sí solo no indica cuántas aplicaciones finales se utilizaron ni cuánto cuesta servir una solicitud.",
+        "Para una organización que contrata cómputo, conviene separar la evolución de la infraestructura de su propio coste unitario. Observa horas de uso, rendimiento de tus tareas y precio del proveedor. Una cifra agregada del fabricante sirve para seguir el mercado, mientras que la decisión de capacidad requiere medidas de tu propia carga.",
+      ] },
+    ],
+  },
+  {
+    slug: "microsoft-ignite-copilot-workspaces",
+    title: "Microsoft presenta Copilot Workspaces y amplía sus conexiones en Ignite",
+    seoTitle: "Microsoft Ignite 2026: qué cambia con Copilot Workspaces",
+    excerpt: "El anuncio del 17 de noviembre reúne espacios compartidos, automatización prolongada y una integración con Salesforce que llega en vista previa.",
+    author: newsroom.name,
+    publishedAt: "2026-11-25",
+    announcedAt: "2026-11-17",
+    format: "noticia",
+    topics: ["microsoft", "automatizacion"],
+    image: newsImages.ignite,
+    sources: [{ title: "Microsoft · Anuncios de Ignite 2026", href: "https://news.microsoft.com/source/2026/11/17/microsoft-ignite-2026-empowering-human-ambition-intelligence-and-trust/" }],
+    related: [
+      { title: "Prueba el control de decisiones con n8n", href: "/herramienta/n8n" },
+      { title: "Selección de IA para el trabajo", href: "/rankings/trabajo" },
+    ],
+    content: [
+      { id: "anuncio", heading: "Qué presentó Microsoft", paragraphs: [
+        "El anuncio de Ignite del 17 de noviembre presenta Copilot Workspaces como un espacio para que las personas y los agentes colaboren. Microsoft sitúa Autopilot en tareas que continúan durante varios pasos y Copilot Code en la construcción de herramientas internas como paneles y registros. Son funciones distintas dentro de la propuesta para equipos.",
+        "La compañía anunció también una integración con Salesforce en vista previa. Esa etiqueta es importante para quien depende de la disponibilidad de un conector o de una modalidad de cuenta. Antes de diseñar un proceso con una integración, revisa la disponibilidad de tu organización y qué operaciones autoriza el administrador.",
+      ] },
+      { id: "criterios", heading: "Qué debería probar un equipo primero", paragraphs: [
+        "Un primer caso puede consistir en revisar solicitudes ficticias y preparar una lista de acciones para aprobación humana. Configura funciones que puedan confirmar dos cosas: qué información entró al espacio compartido y qué cambios dejó cada paso. Cuando otro usuario abra el espacio, comprueba que pueda seguir el estado de las tareas sin acceder a material ajeno.",
+        "Para probar una integración, usa un entorno de demostración con registros inventados y verifica si el mismo encargo puede pasar de lectura a modificación. Describe qué estado debe conservarse si un paso falla y quién autoriza el siguiente intento. La utilidad del espacio depende de que el equipo pueda explicar esos cambios cuando llegue el momento de usar un proceso diario.",
+      ] },
+    ],
+  },
+  {
+    slug: "openai-gpt-6-2-astra-sol-api",
+    title: "OpenAI añade GPT-6.2 Astra y Sol a la API",
+    seoTitle: "GPT-6.2 Astra y Sol: qué cambia para usar la API de OpenAI",
+    excerpt: "Los modelos se incorporaron el 17 de noviembre. El cambio de modelo y la elección de API tienen implicaciones distintas para quienes usan herramientas.",
+    author: newsroom.name,
+    publishedAt: "2026-11-25",
+    announcedAt: "2026-11-17",
+    format: "noticia",
+    topics: ["openai", "modelos"],
+    image: newsImages.astra,
+    sources: [
+      { title: "OpenAI · Notas de lanzamiento del 17 de noviembre", href: "https://help.openai.com/en/articles/9624314-model-release-notes" },
+      { title: "OpenAI · Registro de cambios de la API", href: "https://developers.openai.com/api/docs/changelog" },
+    ],
+    related: [
+      { title: "Qué cambió con GPT-6.1 Terra en API y Codex", href: "/noticias/openai-gpt-6-1-terra" },
+      { title: "Estima el coste de un volumen de solicitudes", href: "/recursos/calculadora-coste-tokens" },
+    ],
+    content: [
+      { id: "modelos", heading: "Qué llega a la API", paragraphs: [
+        "OpenAI registró el 17 de noviembre la llegada de GPT-6.2 Astra y GPT-6.2 Sol a su API. Presenta Astra para tareas exigentes de razonamiento y programación y Sol para trabajo habitual y flujos con agentes. El registro incluye los identificadores gpt-6.2-astra y gpt-6.2-sol.",
+        "El proveedor indica que ambos pueden usarse con Responses y Chat Completions. Para llamadas a herramientas en estos modelos, el registro dirige a Responses. Si un producto ya usa una de esas superficies, revisa qué parte de su lógica permanece válida y qué pruebas de integración debe repetir al cambiar de modelo.",
+      ] },
+      { id: "migracion", heading: "Un ensayo corto antes de migrar", paragraphs: [
+        "Escoge una llamada que ya funcione y cuya salida puedas validar sin consultar datos reales, como clasificar tres solicitudes ficticias. Mide si mantiene los campos esperados y reconoce cuándo falta información. Repite con una llamada que requiera una herramienta de prueba y verifica quién autoriza el paso y qué respuesta recibe la aplicación si falla.",
+        "Calcula el coste hasta una salida utilizable y conserva los registros de intentos descartados. Compara por separado la fiabilidad del formato y el tiempo de respuesta. Para una tarea que requiere escalar a un modelo más capaz, registra el encargo exacto que provocó ese cambio. Así podrás revisar la regla cuando se actualice un modelo.",
+      ] },
     ],
   },
 ];
