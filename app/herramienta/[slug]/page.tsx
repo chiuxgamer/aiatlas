@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ToolDetail } from "@/components/tool/tool-detail";
 import { JsonLd } from "@/components/ui/json-ld";
+import { toolGuides } from "@/data/tool-guides";
 import { categories } from "@/lib/catalog";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { getAllToolSlugs, getRelatedTools, getToolBySlug } from "@/lib/tools";
@@ -21,10 +22,12 @@ function getTool(slug: string) {
 
 export async function generateMetadata({ params }: Props) {
   const tool = getTool((await params).slug);
+  const guide = toolGuides[tool.slug];
   return pageMetadata({
     path: `/herramienta/${tool.slug}`,
-    title: `${tool.name}: ${tool.tagline}`,
-    description: tool.description,
+    title: guide?.seoTitle ?? `${tool.name}: ${tool.tagline}`,
+    description: guide?.description ?? tool.description,
+    image: guide?.image,
   });
 }
 
@@ -42,6 +45,7 @@ export default async function HerramientaPage({ params }: Props) {
       }} />
       <ToolDetail
         tool={tool}
+        guide={toolGuides[tool.slug]}
         relatedTools={getRelatedTools(tool)}
         categorySlug={categories.find(({ name }) => name === tool.category)?.slug}
       />

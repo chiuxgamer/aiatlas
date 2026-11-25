@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { ToolCard } from "@/components/tool/tool-card";
+import { ToolGuide } from "@/components/tool/tool-guide";
+import type { ToolGuide as Guide } from "@/data/tool-guides";
 import { ToolLogo } from "@/components/tool/tool-logo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { formatEditorialDate } from "@/data/editorial";
 import { toolReviews } from "@/data/tool-reviews";
 import type { Tool } from "@/data/tools";
 
-export function ToolDetail({ tool, relatedTools, categorySlug }: {
+export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
   tool: Tool;
   relatedTools: Tool[];
   categorySlug?: string;
+  guide?: Guide;
 }) {
   const review = toolReviews[tool.slug];
   const overview = [
@@ -26,18 +29,19 @@ export function ToolDetail({ tool, relatedTools, categorySlug }: {
         { label: "Herramientas", href: "/herramientas" },
         { label: tool.name },
       ]} />
-      <header className="flex flex-wrap items-center gap-5 border-b border-rule pb-8">
-        <ToolLogo name={tool.name} />
+      <header className={guide ? "flex flex-wrap items-center gap-5 bg-night p-5 text-white sm:p-8" : "flex flex-wrap items-center gap-5 border-b border-rule pb-8"}>
+        {!guide && <ToolLogo name={tool.name} />}
         <div className="min-w-0 flex-1">
-          <h1 className="display-title wrap-break-word text-4xl sm:text-6xl">{tool.name}</h1>
-          <p className="mt-2 text-lg text-secondary">{tool.tagline}</p>
+          <h1 className="display-title wrap-break-word text-4xl sm:text-6xl">{guide?.title ?? tool.name}</h1>
+          <p className={guide ? "mt-3 text-lg text-stone-200" : "mt-2 text-lg text-secondary"}>{guide?.description ?? tool.tagline}</p>
           {categorySlug && (
-            <Link href={`/categorias/${categorySlug}`} className="mt-3 inline-block text-sm text-accent underline">{tool.category}</Link>
+            <Link href={`/categorias/${categorySlug}`} className={guide ? "mt-3 inline-block text-sm text-stone-200 underline" : "mt-3 inline-block text-sm text-accent underline"}>{tool.category}</Link>
           )}
         </div>
         <a href={tool.website} className="rounded-lg bg-accent text-white px-4 py-3 font-semibold hover:bg-[#76290f]">Web oficial de {tool.name}</a>
       </header>
 
+      {guide ? <ToolGuide guide={guide} related={relatedTools.length > 0} /> : (
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-8">
           <section>
@@ -88,8 +92,10 @@ export function ToolDetail({ tool, relatedTools, categorySlug }: {
         </aside>
       </div>
 
+      )}
+
       {relatedTools.length > 0 && (
-        <section className="mt-12">
+        <section className="mt-12" id={guide ? "relacionadas" : undefined}>
           <h2 className="text-2xl font-semibold">Herramientas relacionadas</h2>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {relatedTools.map((related) => <li key={related.slug}><ToolCard tool={related} headingLevel={3} /></li>)}

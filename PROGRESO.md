@@ -19,3 +19,12 @@ El commit `6d56cc9` documentó el cambio de 17 a 0 avisos de npm, reparó rutas 
 ## Siguiente paso
 
 Validar las condiciones legales con el titular, importar Search Console, ejecutar las comparativas con cuentas y casos permitidos y revisar las fechas de publicación efectiva de las noticias. AdSense sigue desactivado y no se pidió otra revisión.
+
+## Ficha de Google Gemini · 25 de noviembre de 2026
+
+- Optimizada `/herramienta/gemini` sobre la base del commit `4ef2874`. Referencia aportada por el titular: 6.097 impresiones y 3 clics. La URL y la intención de ficha de producto se conservan.
+- La ficha añade más de 1.600 palabras de explicación, ejemplos, preguntas frecuentes, comparativas y ejercicios. Precios mensuales de España contrastados en la [página oficial de Google](https://gemini.google/es/subscriptions/?gl=ES&hl=es). La tarifa de API se documenta aparte con su fuente y un cálculo ilustrativo.
+- Nueva plantilla opcional de ficha con índice, enlaces relacionados e imágenes por sección. El tutorial de estudio enlaza directamente al ejercicio con PDF. Las otras fichas mantienen su contenido y presentación anterior.
+- Fotografía de [Kevin Bhagat](https://unsplash.com/photos/laptop-on-desk-edMu3cQKrho) bajo [licencia Unsplash](https://unsplash.com/license). Captura propia de un ejercicio y captura informativa de Gemini sin sesión, con el menú lateral cerrado y sin datos personales. Se mantiene la marca en texto y se enlaza al icono oficial de Google Design. El uso del icono como marca independiente requiere permiso. [Directrices de Google](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/)
+- `ads.txt` se conserva y la publicidad sigue desactivada. Los cambios permanecen en local.
+- Verificación acotada: build con Webpack, TypeScript, ESLint de los archivos modificados y Brave con axe a 320 y 1440 px. Comprobados los tres recursos visuales, el índice, las preguntas frecuentes, los precios, la canónica y los enlaces afectados.

@@ -266,12 +266,12 @@ export const tools: Tool[] = [
 
   cons: [
     "El razonamiento todavía puede ser irregular",
-    "Algunas funciones solo están disponibles en Gemini Advanced",
-    "Menos preciso que ChatGPT en programación compleja",
+    "Los modelos y límites dependen de la cuenta y del plan",
+    "Es necesario comprobar resultados y referencias",
   ],
 
   features: [
-    "Gemini 2.5",
+    "Asistente multimodal",
     "Análisis de imágenes",
     "Google Workspace",
     "Carga de documentos",
@@ -302,6 +302,7 @@ export const tools: Tool[] = [
   ],
 
   relatedTools: [
+    "notebooklm",
     "chatgpt",
     "claude",
     "perplexity",

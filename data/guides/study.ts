@@ -49,7 +49,10 @@ export const studyGuide: EditorialPost = {
           ["Diapositivas", "Pedir un ejemplo de aplicación con referencia", "Distinguir contenido de ejemplo añadido"],
         ],
       },
-      links: [{ title: "Consulta la selección de herramientas para estudiar", href: "/rankings/estudiar" }],
+      links: [
+        { title: "Consulta la selección de herramientas para estudiar", href: "/rankings/estudiar" },
+        { title: "Google Gemini: acceso gratuito y cómo trabajar con un PDF", href: "/herramienta/gemini#tutorial-pdf" },
+      ],
     },
     {
       id: "prompt",
