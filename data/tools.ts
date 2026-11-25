@@ -826,7 +826,7 @@ export const tools: Tool[] = [
     "Microsoft Copilot es el asistente de inteligencia artificial de Microsoft. Está integrado en Windows, Microsoft 365, Edge y otras aplicaciones para ayudar a redactar documentos, analizar datos, crear presentaciones y mejorar la productividad diaria.",
 
   pricing: "Freemium",
-  website: "https://copilot.microsoft.com",
+  website: "https://copilot.com/",
   logo: "MC",
 
   rating: 4.7,
@@ -1109,7 +1109,7 @@ export const tools: Tool[] = [
     "Flux es un modelo de generación de imágenes desarrollado por Black Forest Labs. Destaca por ofrecer imágenes muy realistas, una excelente calidad visual y una velocidad superior a muchos modelos de difusión tradicionales.",
 
   pricing: "Freemium",
-  website: "https://blackforestlabs.ai",
+  website: "https://bfl.ai/",
   logo: "FX",
 
   rating: 4.8,
@@ -1667,7 +1667,7 @@ export const tools: Tool[] = [
   description:
     "Codeium ofrece autocompletado inteligente y asistencia para programadores en múltiples lenguajes.",
   pricing: "Freemium",
-  website: "https://codeium.com",
+  website: "https://windsurf.com/",
   logo: "CD",
   rating: 4.7,
   reviewCount: 6800,
@@ -2222,7 +2222,7 @@ export const tools: Tool[] = [
     "Kling AI es un modelo de generación de vídeo desarrollado por Kuaishou. Permite crear vídeos de alta calidad a partir de texto o imágenes, destacando por su realismo, movimientos fluidos y excelente calidad visual.",
 
   pricing: "Freemium",
-  website: "https://klingai.com",
+  website: "https://kling.ai/",
   logo: "KL",
 
   rating: 4.9,
@@ -2692,7 +2692,7 @@ export const tools: Tool[] = [
     "NotebookLM es una herramienta de inteligencia artificial desarrollada por Google que permite analizar documentos, PDFs, páginas web y notas para responder preguntas, resumir información y generar contenido basándose únicamente en tus propias fuentes. Es una de las mejores IA para estudiar, investigar y trabajar con grandes cantidades de información.",
 
   pricing: "Freemium",
-  website: "https://notebooklm.google.com",
+  website: "https://notebook.google.com/",
   logo: "NL",
 
   rating: 4.9,
@@ -3880,7 +3880,7 @@ export const tools: Tool[] = [
     "v0 es la herramienta de Vercel para generar interfaces web con inteligencia artificial. Convierte descripciones en componentes React y Next.js listos para usar, acelerando el desarrollo de aplicaciones modernas.",
 
   pricing: "Freemium",
-  website: "https://v0.dev",
+  website: "https://v0.app/",
   logo: "V0",
 
   rating: 4.9,
@@ -5328,7 +5328,7 @@ export const tools: Tool[] = [
     "Whisper es el modelo de reconocimiento de voz desarrollado por OpenAI. Permite convertir audio en texto con gran precisión, detectar idiomas y generar subtítulos automáticos para vídeos y podcasts.",
 
   pricing: "Gratis",
-  website: "https://openai.com/research/whisper",
+  website: "https://github.com/openai/whisper",
   logo: "WH",
 
   rating: 4.9,
@@ -6417,5 +6417,3 @@ export const tools: Tool[] = [
   privacy: 4,
 },
 ];
-
-console.log("TOOLS:", tools.map(t => t.id));

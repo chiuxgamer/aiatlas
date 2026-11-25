@@ -1,50 +1,52 @@
+import { notFound } from "next/navigation";
 import ArticleHero from "@/components/blog/article-hero";
 import BlogPost from "@/components/blog/blog-post";
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { blogPosts } from "@/data/blog";
+import { JsonLd } from "@/components/ui/json-ld";
+import { blogPosts, editorialTopics } from "@/data/blog";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
+type Props = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+export const dynamicParams = false;
 
-  const post = blogPosts.find((p) => p.slug === slug);
+export function generateStaticParams() {
+  return blogPosts.map(({ slug }) => ({ slug }));
+}
 
-  if (!post) {
-    return {
-      title: "Artículo no encontrado | AIAtlas",
-    };
-  }
+function getPost(slug: string) {
+  const post = blogPosts.find((entry) => entry.slug === slug);
+  if (!post) notFound();
+  return post;
+}
 
-  return {
-    title: post.seoTitle,
-    description: post.seoDescription,
-  };
+export async function generateMetadata({ params }: Props) {
+  const post = getPost((await params).slug);
+  return pageMetadata({
+    path: `/blog/${post.slug}`,
+    title: post.title,
+    description: post.excerpt,
+    publishedAt: post.publishedAt,
+    updatedAt: post.updatedAt,
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { slug } = await params;
-
-  const post = blogPosts.find((p) => p.slug === slug);
-
-  if (!post) {
-    notFound();
-  }
-
+  const post = getPost((await params).slug);
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16">
-      <ArticleHero
-  title={post.title}
-  description={post.excerpt}
-  category={post.category}
-  publishedAt={post.publishedAt}
-  readingTime={post.readingTime}
-/>
-
-<BlogPost content={post.content} />
-    </main>
+    <article className="mx-auto max-w-3xl px-5 py-12 sm:py-16">
+      <JsonLd data={{
+        "@type": post.format === "noticia" ? "NewsArticle" : "Article",
+        headline: post.title,
+        description: post.excerpt,
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt,
+        mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
+        author: { "@type": "Organization", name: post.author, url: `${siteUrl}/politica-editorial` },
+        keywords: post.topics.map((topic) => editorialTopics[topic]),
+        inLanguage: "es",
+      }} />
+      <ArticleHero post={post} />
+      <BlogPost post={post} />
+    </article>
   );
 }

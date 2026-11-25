@@ -1,62 +1,24 @@
+import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
 import { tools } from "@/data/tools";
-import { MetadataRoute } from "next";
-
-const BASE_URL = "https://aiatlas.es";
+import { categories, rankings } from "@/lib/catalog";
+import { publishedComparisons } from "@/lib/comparisons";
+import { siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const toolPages = tools.map((tool) => ({
-    url: `${BASE_URL}/herramienta/${tool.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  const rankings = [
-    "programar",
-    "estudiar",
-    "escribir",
-    "trabajo",
-  ].map((slug) => ({
-    url: `${BASE_URL}/rankings/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-  const blogPages = blogPosts.map((post) => ({
-  url: `${BASE_URL}/blog/${post.slug}`,
-  lastModified: new Date(post.publishedAt),
-  changeFrequency: "monthly" as const,
-  priority: 0.7,
-}));
-
+  const paths = [
+    "/", "/herramientas", "/comparativas", "/blog", "/rankings",
+    "/app/mejor-ia-para-estudiar", "/politica-editorial", "/privacidad", "/cookies", "/terminos", "/contacto",
+    ...tools.map(({ slug }) => `/herramienta/${slug}`),
+    ...categories.map(({ slug }) => `/categorias/${slug}`),
+    ...rankings.map(({ slug }) => `/rankings/${slug}`),
+    ...publishedComparisons.map(({ slug }) => `/comparativas/${slug}`),
+  ];
   return [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/herramientas`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/comparativas`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-
-    ...toolPages,
-    ...rankings,
+    ...paths.map((path) => ({ url: `${siteUrl}${path}` })),
+    ...blogPosts.map(({ slug, publishedAt, updatedAt }) => ({
+      url: `${siteUrl}/blog/${slug}`,
+      lastModified: updatedAt ?? publishedAt,
+    })),
   ];
 }

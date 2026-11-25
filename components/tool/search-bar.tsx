@@ -1,29 +1,18 @@
-"use client";
-
 import { Search } from "lucide-react";
 
-type SearchBarProps = {
-  value: string;
-  onChange: (value: string) => void;
-};
-
-export function SearchBar({ value, onChange }: SearchBarProps) {
+export function SearchBar({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   return (
-    <div className="mx-auto mb-12 max-w-3xl">
-      <div className="relative">
-        <Search
-          size={22}
-          className="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-500"
-        />
-
+    <label className="grid gap-2 text-sm font-medium">
+      Buscar herramientas
+      <span className="relative">
+        <Search aria-hidden="true" size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-300" />
         <input
-          type="text"
-          placeholder="Buscar ChatGPT, Claude, Gemini..."
+          type="search"
           value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-2xl border border-white/10 bg-white/5 py-4 pl-14 pr-6 text-lg text-white outline-none transition-all placeholder:text-zinc-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
+          onChange={(event) => onChange(event.target.value)}
+          className="min-h-11 w-full rounded-lg border border-zinc-600 bg-zinc-900 pl-10 pr-3"
         />
-      </div>
-    </div>
+      </span>
+    </label>
   );
 }

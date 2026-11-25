@@ -1,165 +1,64 @@
-import Script from "next/script";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { CookieConsent } from "@/components/cookie-consent";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aiatlas.es"),
-
-  title: {
-    default: "AIAtlas | Descubre las mejores herramientas de IA",
-    template: "%s | AIAtlas",
-  },
-
-  description:
-    "Descubre, compara y aprende sobre las mejores herramientas de inteligencia artificial. Encuentra IA para estudiar, programar, escribir, crear imágenes, vídeo y mucho más.",
-
-  keywords: [
-    "IA",
-    "Inteligencia Artificial",
-    "Herramientas IA",
-    "ChatGPT",
-    "Claude",
-    "Gemini",
-    "Midjourney",
-    "IA gratis",
-    "Mejores IA",
-  ],
-
-  authors: [
-    {
-      name: "AIAtlas",
-      url: "https://aiatlas.es",
-    },
-  ],
-
-  creator: "AIAtlas",
-
-  verification: {
-    google: "YpsRdVN3yEN1f_fwNYUDoCVff-YYxPLmerkzjFwX8yg",
-  },
-
-  openGraph: {
-    type: "website",
-    locale: "es_ES",
-    url: "https://aiatlas.es",
-    title: "AIAtlas | Descubre las mejores herramientas de IA",
-    description:
-      "Descubre, compara y aprende sobre las mejores herramientas de inteligencia artificial.",
-    siteName: "AIAtlas",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "AIAtlas | Descubre las mejores herramientas de IA",
-    description:
-      "Descubre, compara y aprende sobre las mejores herramientas de inteligencia artificial.",
-  },
-
-  alternates: {
-    canonical: "https://aiatlas.es",
-  },
+  metadataBase: new URL(siteUrl),
+  title: "AIAtlas",
+  verification: { google: "YpsRdVN3yEN1f_fwNYUDoCVff-YYxPLmerkzjFwX8yg" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const links = [
+  ["/blog", "Guías"],
+  ["/comparativas", "Comparativas"],
+  ["/herramientas", "Herramientas"],
+  ["/rankings", "Rankings"],
+];
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-screen flex-col bg-zinc-950 text-white">
+    <html lang="es" className="h-full antialiased">
+      <body className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+        <a href="#contenido" className="sr-only focus:not-sr-only focus:m-3 focus:self-start focus:rounded focus:bg-zinc-800 focus:p-3">
+          Saltar al contenido
+        </a>
+        <header className="border-b border-white/10">
+          <nav aria-label="Navegación principal" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-7 gap-y-2 px-5 py-3 sm:justify-between">
+            <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-xl font-bold">
+              <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-lg bg-violet-700 text-xs text-white">AI</span>
+              <span>AI<span className="text-violet-400">Atlas</span></span>
+            </Link>
+            <ul className="flex flex-wrap gap-x-4 text-sm text-zinc-300 sm:gap-x-6">
+              {links.map(([href, label]) => (
+                <li key={href}><Link className="inline-flex min-h-11 items-center hover:text-white" href={href}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        </header>
 
-        <main className="flex-1">
-          {children}
-        </main>
+        <main id="contenido" tabIndex={-1} className="flex-1">{children}</main>
 
-        <footer className="border-t border-white/10 bg-zinc-950">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row">
-
-            <div>
-              <h3 className="text-xl font-bold">AIAtlas</h3>
-
-              <p className="mt-2 max-w-md text-sm text-zinc-400">
-                Descubre, compara y aprende sobre las mejores herramientas
-                de Inteligencia Artificial.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-400">
-
-              <Link
-                href="/privacidad"
-                className="transition hover:text-white"
-              >
-                Privacidad
-              </Link>
-
-              <Link
-                href="/cookies"
-                className="transition hover:text-white"
-              >
-                Cookies
-              </Link>
-
-              <Link
-                href="/terminos"
-                className="transition hover:text-white"
-              >
-                Términos
-              </Link>
-
-              <Link
-                href="/contacto"
-                className="transition hover:text-white"
-              >
-                Contacto
-              </Link>
-
-            </div>
-
-          </div>
-
-          <div className="border-t border-white/5 py-6 text-center text-sm text-zinc-500">
-            © {new Date().getFullYear()} AIAtlas. Todos los derechos reservados.
+        <footer className="border-t border-white/10">
+          <div className="mx-auto max-w-6xl px-5 py-8">
+            <nav aria-label="Información del sitio">
+              <ul className="flex flex-wrap gap-x-5 text-sm text-zinc-300">
+                {[
+                  ["/politica-editorial", "Política editorial"],
+                  ["/privacidad", "Privacidad"],
+                  ["/cookies", "Cookies"],
+                  ["/terminos", "Términos"],
+                  ["/contacto", "Contacto"],
+                ].map(([href, label]) => (
+                  <li key={href}><Link href={href} className="inline-flex min-h-11 items-center hover:text-white">{label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <CookieConsent analyticsId={process.env.NEXT_PUBLIC_GA_ID} />
+            <p className="mt-4 text-sm text-zinc-400">© {new Date().getFullYear()} AIAtlas</p>
           </div>
         </footer>
-
-        <Script
-          async
-          strategy="afterInteractive"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8609847753474556"
-          crossOrigin="anonymous"
-        />
-        <Script
-  src="https://www.googletagmanager.com/gtag/js?id=G-K0117VRW4D"
-  strategy="afterInteractive"
-/>
-
-<Script id="google-analytics" strategy="afterInteractive">
-  {`
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-K0117VRW4D');
-  `}
-</Script>
       </body>
     </html>
   );

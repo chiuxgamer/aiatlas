@@ -1,45 +1,50 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ToolDetail } from "@/components/tool/tool-detail";
-import {
-  getAllToolSlugs,
-  getRelatedTools,
-  getToolBySlug,
-} from "@/lib/tools";
+import { JsonLd } from "@/components/ui/json-ld";
+import { categories } from "@/lib/catalog";
+import { pageMetadata, siteUrl } from "@/lib/seo";
+import { getAllToolSlugs, getRelatedTools, getToolBySlug } from "@/lib/tools";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
+type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
+export const dynamicParams = false;
+
+export function generateStaticParams() {
   return getAllToolSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+function getTool(slug: string) {
   const tool = getToolBySlug(slug);
+  if (!tool) notFound();
+  return tool;
+}
 
-  if (!tool) {
-    return {
-      title: "Herramienta no encontrada | AIAtlas",
-    };
-  }
-
-  return {
-    title: `${tool.name} — ${tool.tagline} | AIAtlas`,
+export async function generateMetadata({ params }: Props) {
+  const tool = getTool((await params).slug);
+  return pageMetadata({
+    path: `/herramienta/${tool.slug}`,
+    title: `${tool.name}: ${tool.tagline}`,
     description: tool.description,
-  };
+  });
 }
 
 export default async function HerramientaPage({ params }: Props) {
-  const { slug } = await params;
-  const tool = getToolBySlug(slug);
-
-  if (!tool) {
-    notFound();
-  }
-
-  const relatedTools = getRelatedTools(tool);
-
-  return <ToolDetail tool={tool} relatedTools={relatedTools} />;
+  const tool = getTool((await params).slug);
+  return (
+    <>
+      <JsonLd data={{
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Herramientas", item: `${siteUrl}/herramientas` },
+          { "@type": "ListItem", position: 3, name: tool.name, item: `${siteUrl}/herramienta/${tool.slug}` },
+        ],
+      }} />
+      <ToolDetail
+        tool={tool}
+        relatedTools={getRelatedTools(tool)}
+        categorySlug={categories.find(({ name }) => name === tool.category)?.slug}
+      />
+    </>
+  );
 }

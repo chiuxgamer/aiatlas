@@ -1,6 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/contacto",
+  title: "Contacto",
+  description: "Escribe a AIAtlas para señalar un error, sugerir un tema o proponer una colaboración.",
+});
+
 export default function ContactoPage() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-20 text-zinc-100">
+    <section className="mx-auto max-w-4xl px-6 py-20 text-zinc-100">
       <h1 className="text-4xl font-bold">Contacto</h1>
 
       <p className="mt-8 leading-8 text-zinc-400">
@@ -13,17 +21,13 @@ export default function ContactoPage() {
 
         <div className="mt-8 space-y-4 text-zinc-300">
           <p>
-            <strong>Email:</strong> aiatlasapp@gmail.com
+            <a className="break-all text-violet-300 underline" href="mailto:aiatlasapp@gmail.com">aiatlasapp@gmail.com</a>
           </p>
 
           <p>
             <strong>Proyecto:</strong> AIAtlas
           </p>
 
-          <p>
-            <strong>Respuesta:</strong> Intentamos responder en un plazo de
-            24-72 horas.
-          </p>
         </div>
       </div>
 
@@ -31,6 +35,6 @@ export default function ContactoPage() {
         Si detectas información incorrecta sobre alguna herramienta de IA,
         puedes escribirnos y la revisaremos lo antes posible.
       </p>
-    </main>
+    </section>
   );
 }

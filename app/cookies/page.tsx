@@ -1,32 +1,23 @@
+import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/cookies",
+  title: "Política de cookies",
+  description: "Consulta qué preferencias guarda AIAtlas y cómo aceptar, rechazar o retirar el consentimiento de analítica.",
+});
+
 export default function CookiesPage() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-20 text-zinc-100">
-      <h1 className="text-4xl font-bold">Política de Cookies</h1>
-
-      <p className="mt-8 leading-8 text-zinc-400">
-        AIAtlas utiliza cookies para mejorar la experiencia de navegación,
-        analizar el uso del sitio y ofrecer contenido relevante.
-      </p>
-
-      <h2 className="mt-12 text-2xl font-semibold">
-        ¿Qué son las cookies?
-      </h2>
-
-      <p className="mt-4 leading-8 text-zinc-400">
-        Las cookies son pequeños archivos que se almacenan en tu dispositivo
-        para recordar información sobre tu visita y mejorar el funcionamiento
-        del sitio web.
-      </p>
-
-      <h2 className="mt-12 text-2xl font-semibold">
-        Cookies de terceros
-      </h2>
-
-      <p className="mt-4 leading-8 text-zinc-400">
-        Este sitio puede utilizar servicios de terceros como Google Analytics
-        y Google AdSense, que pueden instalar sus propias cookies para medir
-        estadísticas y mostrar anuncios personalizados.
-      </p>
-    </main>
+    <article className="mx-auto max-w-3xl space-y-5 px-5 py-12 leading-7 text-zinc-300">
+      <h1 className="text-3xl font-bold text-white sm:text-5xl">Política de cookies</h1>
+      <p>La cookie <code>aiatlas-analytics-v1</code> guarda tu elección durante 12 meses en este sitio.</p>
+      <h2 className="text-xl font-semibold text-white">Analítica opcional</h2>
+      <p>Cuando Google Analytics está configurado, solo se carga si eliges «Aceptar analítica». Puede guardar las cookies <code>_ga</code> y <code>_ga_*</code> para medir visitas y uso del sitio.</p>
+      <p>Abre «Preferencias de cookies» en el pie de página para cambiar tu decisión. Si retiras el permiso, AIAtlas elimina sus cookies de analítica accesibles desde este dominio y vuelve a cargar la página sin el servicio.</p>
+      <h2 className="text-xl font-semibold text-white">Publicidad</h2>
+      <p>Actualmente AIAtlas mantiene desactivada la carga de publicidad.</p>
+      <Link href="/privacidad" className="inline-block text-violet-300 underline">Política de privacidad</Link>
+    </article>
   );
 }
