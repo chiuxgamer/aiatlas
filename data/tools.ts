@@ -2873,12 +2873,12 @@ export const tools: Tool[] = [
   id: "n8n",
   slug: "n8n",
   name: "n8n",
-  tagline: "Automatiza tareas y conecta aplicaciones sin depender de la nube",
+  tagline: "Conecta aplicaciones y automatiza tareas con un editor visual",
 
   category: "Automatización",
 
   description:
-    "n8n es una plataforma de automatización de flujos de trabajo que permite conectar cientos de aplicaciones y servicios mediante inteligencia artificial. Destaca por ser open source, muy flexible y una de las herramientas favoritas para crear agentes de IA y automatizaciones avanzadas.",
+    "n8n conecta aplicaciones y aplica reglas a los datos de un flujo. Ofrece una edición autohospedada sujeta a su licencia y planes Cloud gestionados por el proveedor.",
 
   pricing: "Freemium",
   website: "https://n8n.io",
@@ -2894,16 +2894,15 @@ export const tools: Tool[] = [
   freePlan: "Sí",
 
   pros: [
-    "Open source",
-    "Más de 500 integraciones",
-    "Ideal para agentes de IA",
+    "Permite inspeccionar los datos en cada nodo",
     "Puede alojarse en tu propio servidor",
+    "Admite flujos con reglas e integraciones de IA",
   ],
 
   cons: [
     "Curva de aprendizaje para principiantes",
     "Las automatizaciones complejas requieren conocimientos técnicos",
-    "Algunas integraciones avanzadas son de pago",
+    "El autohospedaje requiere mantenimiento y copias de seguridad",
   ],
 
   features: [

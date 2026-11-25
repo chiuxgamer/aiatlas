@@ -9,4 +9,5 @@ export const toolReviews: Partial<Record<string, ToolReview>> = {
   cursor: { checked, access: "free", note: "Cursor documenta una modalidad Free con cupos. Los planes anteriores pueden aplicar reglas distintas.", source: "https://prod.cursor.com/help/models-and-usage/usage-limits" },
   perplexity: { checked, access: "free", note: "El plan Standard da acceso a búsquedas generales. El proveedor detalla por separado los límites de búsquedas avanzadas y los planes de pago.", source: "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you" },
   notebooklm: { checked, access: "free", note: "Google distingue el acceso estándar y los cupos ampliados por plan. Comprueba los límites vigentes para tu cuenta y región.", source: "https://support.google.com/gemininotebook/answer/16213268?hl=es-MX" },
+  n8n: { checked, access: "free", note: "Community Edition se instala por cuenta propia y permite los usos de su licencia sin cuota. n8n Cloud tiene una prueba temporal.", source: "https://n8n.io/pricing/" },
 };

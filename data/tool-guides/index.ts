@@ -1,5 +1,6 @@
 import type { EditorialImage, EditorialLink, Section } from "@/data/editorial";
 import { geminiGuide } from "./gemini";
+import { n8nGuide } from "./n8n";
 
 export type ToolGuide = {
   title: string;
@@ -14,4 +15,4 @@ export type ToolGuide = {
   faq: { question: string; answer: string }[];
 };
 
-export const toolGuides: Partial<Record<string, ToolGuide>> = { gemini: geminiGuide };
+export const toolGuides: Partial<Record<string, ToolGuide>> = { gemini: geminiGuide, n8n: n8nGuide };

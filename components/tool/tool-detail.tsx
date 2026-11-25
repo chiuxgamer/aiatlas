@@ -32,7 +32,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
       <header className={guide ? "flex flex-wrap items-center gap-5 bg-night p-5 text-white sm:p-8" : "flex flex-wrap items-center gap-5 border-b border-rule pb-8"}>
         {!guide && <ToolLogo name={tool.name} />}
         <div className="min-w-0 flex-1">
-          <h1 className="display-title wrap-break-word text-4xl sm:text-6xl">{guide?.title ?? tool.name}</h1>
+          <h1 className={`display-title wrap-break-word ${guide ? "text-3xl sm:text-5xl" : "text-4xl sm:text-6xl"}`}>{guide?.title ?? tool.name}</h1>
           <p className={guide ? "mt-3 text-lg text-stone-200" : "mt-2 text-lg text-secondary"}>{guide?.description ?? tool.tagline}</p>
           {categorySlug && (
             <Link href={`/categorias/${categorySlug}`} className={guide ? "mt-3 inline-block text-sm text-stone-200 underline" : "mt-3 inline-block text-sm text-accent underline"}>{tool.category}</Link>

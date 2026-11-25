@@ -2,13 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Calculator, PenLine } from "lucide-react";
 import { EditorialCard } from "@/components/blog/editorial-card";
+import { ToolCard } from "@/components/tool/tool-card";
 import { JsonLd } from "@/components/ui/json-ld";
 import { blogPosts } from "@/data/blog";
 import { editorialTopics, formatEditorialDate, postPath } from "@/data/editorial";
+import { toolReviews } from "@/data/tool-reviews";
 import { latestNews } from "@/lib/news";
 import { pageMetadata, siteUrl } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
 
 const [lead, ...otherNews] = latestNews;
+const featuredTools = ["gemini", "n8n", "notebooklm"].flatMap((slug) => {
+  const tool = getToolBySlug(slug);
+  return tool ? [{ ...tool, verifiedFree: Boolean(toolReviews[slug]) }] : [];
+});
 
 export const metadata = pageMetadata({
   path: "/",
@@ -21,7 +28,7 @@ export default function Home() {
     <div className="site-wrap py-8 sm:py-11">
       <JsonLd data={{ "@type": "WebSite", name: "AIAtlas", url: siteUrl, inLanguage: "es" }} />
       <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-4">
-        <h1 className="display-title text-[clamp(2.5rem,6vw,4.08rem)]">Inteligencia artificial, en contexto</h1>
+        <h1 className="display-title text-[clamp(2.3rem,5vw,3.35rem)]">Inteligencia artificial, en contexto</h1>
         <Link href="/noticias" className="flex min-h-9 items-center gap-2 text-sm font-semibold hover:text-accent">Toda la actualidad <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </div>
       {lead && <section aria-labelledby="portada-title" className="grid border-b border-rule lg:grid-cols-[1.55fr_1fr]">
@@ -30,7 +37,7 @@ export default function Home() {
         </Link>
         <div className="flex min-w-0 flex-col justify-center py-5 lg:px-8 lg:py-7">
           <p className="kicker">{editorialTopics[lead.topics[0]]} · En portada</p>
-          <h2 id="portada-title" className="display-title mt-3 text-[clamp(2.15rem,3.6vw,3.15rem)]">
+          <h2 id="portada-title" className="display-title mt-3 text-[clamp(1.85rem,3.3vw,2.7rem)]">
             <Link href={postPath(lead)} className="hover:text-accent hover:underline">{lead.title}</Link>
           </h2>
           <p className="mt-4 max-w-lg leading-relaxed text-secondary">{lead.excerpt}</p>
@@ -62,13 +69,22 @@ export default function Home() {
           <Link href="/recursos" className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4">Abrir recursos <ArrowRight size={16} aria-hidden="true" /></Link>
         </aside>
       </div>
+      <section aria-labelledby="destacadas" className="section-rule mt-10">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="destacadas" className="font-display text-3xl font-semibold tracking-tight">Herramientas destacadas</h2>
+          <Link href="/herramientas" className="text-link text-sm font-semibold">Ver directorio</Link>
+        </div>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredTools.map((tool) => <li key={tool.slug}><ToolCard tool={tool} headingLevel={3} /></li>)}
+        </ul>
+      </section>
       <section aria-labelledby="explorar" className="section-rule mt-12">
         <h2 id="explorar" className="font-display text-3xl font-semibold tracking-tight">Explora AIAtlas</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {[
             ["/herramientas", "Directorio de herramientas", "Busca por nombre, tarea o categoría."],
             ["/comparativas", "Comparativas", "Prueba dos herramientas con un mismo encargo."],
-            ["/rankings", "Selecciones por tarea", "Encuentra IA para estudiar, escribir o programar."],
+            ["/rankings/trabajo", "IA para el trabajo", "Elige una herramienta y comprueba qué aporta a tu tarea."],
           ].map(([href, title, description]) => (
             <Link key={href} href={href} className="block border border-rule bg-surface p-5 hover:border-accent">
               <h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm text-secondary">{description}</p>

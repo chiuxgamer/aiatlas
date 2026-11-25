@@ -12,5 +12,5 @@ export const rankings = [
   { slug: "estudiar", title: "IA para estudiar", description: "Herramientas para preparar exámenes, consultar apuntes y practicar explicaciones." },
   { slug: "programar", title: "IA para programar", description: "Asistentes para escribir código, revisar cambios y preparar pruebas." },
   { slug: "escribir", title: "IA para escribir", description: "Herramientas para organizar ideas, redactar borradores y revisar textos." },
-  { slug: "trabajo", title: "IA para el trabajo", description: "Herramientas para resumir, organizar información y preparar entregables." },
+  { slug: "trabajo", title: "Herramientas de IA para el trabajo", description: "Elige IA para redactar, revisar documentos, preparar presentaciones o automatizar tareas. Prueba cada opción con un caso que puedas comprobar." },
 ];

@@ -12,7 +12,8 @@ const routes = [
   "/", "/noticias", "/noticias/openai-gpt-6-1-terra", "/noticias/temas/nvidia",
   "/blog", "/blog/mejor-ia-para-estudiar", "/blog/mejores-ia-gratis",
   "/comparativas", "/comparativas/chatgpt-vs-claude", "/comparativas/suno-vs-udio",
-  "/herramientas", "/herramienta/chatgpt", "/categorias/imagen", "/rankings/estudiar",
+  "/herramientas", "/herramienta/chatgpt", "/herramienta/gemini", "/herramienta/n8n",
+  "/categorias/imagen", "/rankings/estudiar", "/rankings/trabajo",
   "/recursos", "/recursos/calculadora-coste-tokens", "/recursos/generador-prompts",
   "/buscar?q=Claude", "/privacidad", "/contacto", "/no-existe",
 ];
@@ -48,7 +49,7 @@ try {
         const outcomes = await Promise.allSettled(images.map((image) => image.decode()));
         return outcomes.every((result) => result.status === "fulfilled");
       }), `Imagen principal sin decodificar en ${path}`);
-      if (path.startsWith("/blog/") || path === "/comparativas/chatgpt-vs-claude") {
+      if (path.startsWith("/blog/") || ["/comparativas/chatgpt-vs-claude", "/herramienta/gemini", "/herramienta/n8n"].includes(path)) {
         const words = await page.evaluate(() => {
           const content = [...document.querySelectorAll(".article-content p, .article-content pre")].map((element) => element.textContent).join(" ");
           const segments = new Intl.Segmenter("es", { granularity: "word" }).segment(content);
@@ -82,7 +83,23 @@ try {
     await page.getByText("0 herramientas encontradas").waitFor();
     await page.getByRole("button", { name: "Limpiar filtros" }).click();
     await page.getByRole("checkbox", { name: "Solo planes gratuitos verificados" }).check();
-    await page.getByText("6 herramientas encontradas").waitFor();
+    await page.getByText("7 herramientas encontradas").waitFor();
+    assert.ok(await page.locator('img[src="/brands/n8n-symbol.svg"]').evaluate(async (image) => {
+      await image.decode();
+      return image.naturalWidth > 0;
+    }));
+
+    await page.goto(base + "/rankings/trabajo");
+    await page.getByRole("link", { name: "n8n", exact: true }).click();
+    const tutorial = page.getByRole("navigation", { name: "En este artículo" }).getByText("Tutorial: separa pedidos que necesitan revisión");
+    await tutorial.click();
+    assert.equal(new URL(page.url()).hash, "#primer-flujo");
+    await page.waitForFunction(() => {
+      const bar = document.querySelector(".article-content > .origin-left");
+      return Boolean(bar && bar.style.transform !== "scaleX(0)");
+    });
+    await page.getByText("¿Hace falta contratar una API de IA para usar n8n?").click();
+    await page.getByText("El flujo de pedidos utiliza nodos básicos", { exact: false }).waitFor();
 
     await page.goto(base + "/noticias");
     await page.getByRole("navigation", { name: "Temas de noticias" }).getByRole("link", { name: "OpenAI", exact: true }).click();

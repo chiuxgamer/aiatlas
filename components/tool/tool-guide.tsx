@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import TableOfContents from "@/components/blog/table-of-contents";
+import { ReadingProgress } from "@/components/blog/reading-progress";
 import { formatEditorialDate, newsroom, type EditorialImage } from "@/data/editorial";
 import type { ToolGuide as Guide } from "@/data/tool-guides";
 
@@ -40,6 +41,7 @@ export function ToolGuide({ guide, related }: { guide: Guide; related?: boolean 
         </p>
         <Figure image={guide.image} cover />
         <div className="article-content mt-8 space-y-9">
+          <ReadingProgress />
           {guide.content.map((section) => (
             <section id={section.id} key={section.id}>
               <h2>{section.heading}</h2>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { EditorialPost } from "@/data/editorial";
 import TableOfContents from "./table-of-contents";
+import { ReadingProgress } from "./reading-progress";
 
 export default function BlogPost({ post }: { post: EditorialPost }) {
   return (
@@ -8,6 +9,7 @@ export default function BlogPost({ post }: { post: EditorialPost }) {
       <aside className="lg:sticky lg:top-5 lg:self-start"><TableOfContents sections={post.content} /></aside>
       <div className="min-w-0">
         <div className="article-content space-y-9">
+          <ReadingProgress />
           {post.content.map((section) => (
             <section id={section.id} key={section.id}>
               <h2>{section.heading}</h2>
