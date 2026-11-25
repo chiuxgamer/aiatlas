@@ -106,3 +106,22 @@ La descarga HTTP directa respondió para 27 de las 30 referencias oficiales nuev
 - Brave con axe en 39 rutas a 320 y 1440 px. Se probaron buscador, filtros, dos símbolos oficiales, índices, progreso, formularios, calculadoras, teclado y las siete fichas nuevas. Revisión visual de portada, noticias, catálogo y ficha a 390 y 1440 px.
 - La prueba del presupuesto cubre margen, coste superior al saldo e importe inválido. La prueba de analítica usa un ID ficticio e intercepta Google. Comprueba que el tag espera al permiso, que hay una vista inicial y otra por navegación interna, que la URL de búsqueda omite parámetros y fragmentos y que la retirada elimina la cookie entre pestañas.
 - Recuento del contenido renderizado: nueve fichas, dos guías del blog y una comparativa superan las 1.300 palabras. Las siete fichas nuevas tienen entre 1.371 y 1.442 palabras en el cuerpo principal, incluyendo preguntas y ejemplos. Las noticias se evalúan por hechos, contexto y fuentes.
+
+## Autoría, fichas y actualidad · 26 de noviembre de 2026
+
+Las cinco portadas son fotografías reales de 1280 × 720 servidas en WebP y acreditadas al pie. [Licencia Unsplash](https://unsplash.com/license)
+
+| Archivo | Fuente y autor |
+| --- | --- |
+| `chatgpt-nov26.webp` | [SumUp](https://unsplash.com/photos/a-person-sitting-in-front-of-a-laptop-computer-N8Snv9CY37Q) |
+| `notebooklm-nov26.webp` | [Julio Lopez](https://unsplash.com/photos/person-working-on-laptop-and-notebook-at-desk-1ZJRMbQrj64) |
+| `runway-nov26.webp` | [Detail .co](https://unsplash.com/photos/camera-monitor-and-microphone-setup-for-recording-JrhuWchYQOQ) |
+| `chatgpt-chat-nov26.webp` | [Yen Vu - 烟雨](https://unsplash.com/photos/notebook-and-laptop-sit-on-a-work-desk-TdgfSyDoWBE) |
+| `google-evaluacion-nov26.webp` | [Julio Lopez](https://unsplash.com/photos/a-young-woman-studying-and-writing-notes-at-a-desk-Juj-Mi2b0DA) |
+
+- ChatGPT y NotebookLM. El guion y las actas son ficticios y se pusieron a disposición como texto y CSV. Una comprobación local con Python 3.9.6 contrastó las cinco filas y sus identificadores contra A03 y A05. En una sesión aislada de Brave, ChatGPT impidió el acceso al editor con HTTP 403 y Gemini Notebook pidió inicio de sesión. Claude mostró HTTP 403. La comprobación de la clave no evalúa respuestas de estos productos.
+- Runway. Se contrastaron plan, asignación de créditos y referencias de precios. Brave abrió la entrada al servicio sin editor de generación utilizable en esa sesión. FFmpeg 9.0.2 aplicó un recorte central de 405 × 720 a la portada real de 1.280 × 720. Se aplicó `format=rgb24,crop=405:720:437:0:exact=1` y se confirmó el tamaño de salida con sips. El recorte valida la preparación de encuadre y no se atribuye a Runway. Dos referencias del centro de ayuda devolvieron HTTP 403 con curl y se contrastaron a través del índice web.
+- n8n y ComfyUI. Se reutilizaron sus pruebas registradas y se marcó su alcance en las fichas. Los ejercicios documentales se identifican como propuestas; el perfil del fundador no se usa como aval de los ensayos.
+- Actualidad. Las dos nuevas piezas citan las notas del 23 de noviembre de OpenAI y el anuncio de Google DeepMind del 24 de noviembre. Sus fechas editoriales corresponden a la edición local del 26 de noviembre. Confirmar fecha pública efectiva durante la preparación del despliegue.
+
+- Validación de la edición con build, ESLint y TypeScript. El rastreo local confirmó 139 canónicas e incluyó íntegramente los sitemaps de 85 y 135 rutas. Comprobó 53 recursos de imagen y 24 piezas con portada distinta. En Brave se probaron 46 rutas a 320 y 1440 px con axe. La prueba de interacción descargó el CSV, siguió los perfiles y los enlaces de metodología y comprobó Analytics con un ID ficticio. La verificación visual incluyó perfil, ficha y noticia a 390 y 1440 px.

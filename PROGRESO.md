@@ -47,3 +47,12 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - Páginas de presentación y Redacción, metodología y correcciones visibles. La presentación personal del fundador queda a su aprobación.
 - Las visitas de Analytics se preparan por ruta y tras aceptar. La propiedad real, el aviso legal completo y la CMP publicitaria quedan pendientes. Publicidad sin cargador y `ads.txt` intacto.
 - Verificación final: 135 canónicas, 124 rutas preservadas, doce piezas largas y siete noticias. Build, lint, TypeScript, rastreo y 39 rutas de Brave con axe en móvil y escritorio superados. Detalle en [fuentes y pruebas](docs/FUENTES-Y-PRUEBAS.md).
+
+## Autoría, pruebas y edición del 26 de noviembre de 2026
+
+- En `/autores` se distinguen el perfil aprobado del fundador y la firma colectiva de la Redacción. Sobre AIAtlas, contacto, términos y política editorial enlazan selección, metodología, correcciones y transparencia comercial. Se mantienen las firmas existentes.
+- ChatGPT, NotebookLM y Runway tienen fichas extensas en sus URL históricas. La comparativa ChatGPT vs Claude añade una segunda ronda con los documentos ficticios A03 y A05, el encargo descargable y una clave CSV. Los textos anteriores se revisaron por propósito y evidencia. En las otras guías se mantienen el alcance y los ejemplos acreditados.
+- Se comprobó la clave de cinco filas con los documentos originales y un recorte de 405 × 720 en FFmpeg. Son controles locales del ejercicio. Las pruebas de producto ya ejecutadas en n8n y ComfyUI se identifican por separado. Quedan pendientes las generaciones y consultas en las cuentas de los proveedores.
+- Dos noticias nuevas analizan el despliegue de GPT-6.2 en la pestaña Chat y la prueba de fiabilidad de Google DeepMind. La edición local suma nueve noticias, quince piezas largas y cinco fotografías reales nuevas.
+- Ads.txt intacto y anuncios desactivados. La aprobación del perfil editorial no identifica por sí sola al titular legal del servicio. Aviso legal, datos de privacidad, propiedad real de Analytics y CMP siguen pendientes de datos o acceso autorizado.
+- Build, lint y TypeScript superados. Rastreo de 139 canónicas con conservación de las 85 URL originales y de las 135 de partida. Brave comprobó 46 rutas con axe en ambas anchuras y verificó la descarga y el consentimiento con un ID ficticio.

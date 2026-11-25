@@ -104,3 +104,17 @@ Las siete fichas mantienen su ruta canónica. La consulta de marca y el primer u
 | ComfyUI | ComfyUI instalación, nodos básicos, local | Los tutoriales de entrada se centran en instalar y generar. La ficha empieza con tres nodos integrados, sin modelo, y verifica dos archivos concretos. [Muestra](https://www.youtube.com/watch?v=Y9XNBFVC7us) |
 
 Se revisaron las recomendaciones de Google sobre vistas previas grandes, pertinencia y calidad de imagen, índices de imágenes, autoría visible y datos estructurados. Las fotos nuevas tienen 1280 × 720, licencia registrada y texto alternativo en sus fichas. Discover depende de la indexación y de sus políticas. [Google Discover](https://developers.google.com/search/docs/appearance/google-discover?hl=es-419) · [Google Imágenes](https://developers.google.com/search/docs/appearance/google-images?hl=es) · [Marcado de artículos](https://developers.google.com/search/docs/appearance/structured-data/article)
+
+## Autoría, fichas y actualidad · 26 de noviembre de 2026
+
+El perfil de Jaime Gamito Rivas incorpora `ProfilePage` y `Person`, enlazado desde Sobre AIAtlas y el índice de autores. Las publicaciones conservan su firma colectiva y su autor estructurado. Las fichas de NotebookLM, ChatGPT y Runway reciben metadatos, portadas y enlaces contextuales propios en sus rutas anteriores. Gemini conserva el contenido y el objetivo de la ficha.
+
+| Ruta | Intención y utilidad diferencial |
+| --- | --- |
+| `/herramienta/chatgpt` | ChatGPT gratis, archivos y comprobación de respuestas. La ficha ayuda a extraer cinco campos y redactar a partir de una tabla revisada; la comparativa conserva la intención de elegir entre ChatGPT y Claude. [Planes](https://chatgpt.com/pricing/) |
+| `/herramienta/notebooklm` | NotebookLM, Gemini Notebook, citas y documentos. Se conserva el término histórico en título y URL; la ficha trata el cuaderno de fuentes y remite a las citas. El asistente general conserva su ficha de Gemini. [Cambio de nombre confirmado por Google](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) |
+| `/herramienta/runway` | Qué es Runway, plan gratis y créditos. Las guías de introducción en español cubren generación y planes. AIAtlas añade un recorte de control y el coste por segundo utilizable, incluyendo los descartes. [Referencia observada](https://humains.es/blog/runway-guia-espanol) |
+
+Las noticias sobre GPT-6.2 separan la pestaña Chat del anuncio anterior sobre la API. Los artículos de actualidad documentan fecha de anuncio y pieza de contexto. Las cinco portadas WebP de 1280 × 720 se enlazan desde sitemap y metadatos sociales. [Perfil de autor en Google Search](https://developers.google.com/search/docs/appearance/structured-data/profile-page) · [Guía de Google Discover](https://developers.google.com/search/docs/appearance/google-discover)
+
+Se consultó la documentación vigente de AdSense sobre contenido original y relevante, navegación y experiencia de lectura. Esta edición añade material propio comprobable y enlaces hacia las piezas relacionadas. La aprobación corresponde a Google. [Cuenta no aprobada](https://support.google.com/adsense/answer/81904?hl=es) · [Preparación del sitio](https://support.google.com/adsense/answer/7299563?hl=es)
