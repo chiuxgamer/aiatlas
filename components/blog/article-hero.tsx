@@ -1,16 +1,33 @@
-import { formatEditorialDate, formatLabels, type BlogPost } from "@/data/blog";
+import Image from "next/image";
+import Link from "next/link";
+import { formatEditorialDate, formatLabels, newsroom, type EditorialPost } from "@/data/editorial";
 
-export default function ArticleHero({ post }: { post: BlogPost }) {
+export default function ArticleHero({ post }: { post: EditorialPost }) {
   return (
-    <header className="mb-8 border-b border-white/10 pb-8">
-      <p className="text-sm font-semibold text-violet-300">{formatLabels[post.format]}</p>
-      <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-5xl">{post.title}</h1>
-      <p className="mt-4 text-lg leading-relaxed text-zinc-300">{post.excerpt}</p>
-      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-300">
-        <span>{post.author}</span>
+    <header>
+      <p className="kicker">{formatLabels[post.format]}</p>
+      <h1 className="display-title mt-4 max-w-5xl text-[clamp(2.65rem,6.6vw,5.1rem)]">{post.title}</h1>
+      <p className="mt-5 max-w-3xl text-xl leading-relaxed text-secondary">{post.excerpt}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-rule py-3 text-sm text-secondary">
+        <Link href={newsroom.href} className="font-semibold text-ink underline underline-offset-4">{post.author}</Link>
         <span>Publicado el <time dateTime={post.publishedAt}>{formatEditorialDate(post.publishedAt)}</time></span>
         {post.updatedAt && <span>Actualizado el <time dateTime={post.updatedAt}>{formatEditorialDate(post.updatedAt)}</time></span>}
-      </p>
+      </div>
+      <figure className="mt-6">
+        <Image
+          src={post.image.src}
+          width={post.image.width}
+          height={post.image.height}
+          alt={post.image.alt}
+          sizes="(min-width: 1050px) 960px, calc(100vw - 40px)"
+          loading="eager"
+          fetchPriority="high"
+          className="block h-auto w-full bg-rule"
+        />
+        <figcaption className="mt-2 text-xs text-muted">
+          Fotografía ilustrativa · <a href={post.image.source.href} className="underline underline-offset-3">{post.image.source.title}</a>
+        </figcaption>
+      </figure>
     </header>
   );
 }

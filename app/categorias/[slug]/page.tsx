@@ -32,7 +32,7 @@ export default async function CategoriaPage({ params }: Props) {
   const category = getCategory((await params).slug);
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
-      <Link className="text-violet-300 underline" href="/herramientas">Directorio de herramientas</Link>
+      <Link className="text-accent underline" href="/herramientas">Directorio de herramientas</Link>
       <h1 className="mt-4 text-3xl font-bold sm:text-5xl">IA por categoría · {category.name}</h1>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tools.filter((tool) => tool.category === category.name).map((tool) => (

@@ -33,19 +33,19 @@ export default async function RankingPage({ params }: Props) {
   return (
     <section className="mx-auto max-w-5xl px-5 py-12">
       <h1 className="text-3xl font-bold sm:text-5xl">{title}</h1>
-      <p className="mt-4 text-zinc-300">{description}</p>
+      <p className="mt-4 text-secondary">{description}</p>
       {slug === "estudiar" && (
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-          <Link className="text-violet-300 underline" href="/blog/mejor-ia-para-estudiar">Tutorial para estudiar con IA</Link>
-          <Link className="text-violet-300 underline" href="/app/mejor-ia-para-estudiar">Qué IA usar según la tarea</Link>
+          <Link className="text-accent underline" href="/blog/mejor-ia-para-estudiar">Tutorial para estudiar con IA</Link>
+          <Link className="text-accent underline" href="/app/mejor-ia-para-estudiar">Qué IA usar según la tarea</Link>
         </div>
       )}
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {[...tools].sort((a, b) => a.name.localeCompare(b.name, "es")).map((tool) => (
           <li key={tool.slug}>
-            <Link href={`/herramienta/${tool.slug}`} className="block h-full rounded-xl border border-white/10 p-5 hover:border-violet-400">
+            <Link href={`/herramienta/${tool.slug}`} className="block h-full rounded-xl border border-rule p-5 hover:border-accent">
               <h2 className="text-xl font-semibold">{tool.name}</h2>
-              <p className="mt-2 text-zinc-300">{tool.tagline}</p>
+              <p className="mt-2 text-secondary">{tool.tagline}</p>
             </Link>
           </li>
         ))}

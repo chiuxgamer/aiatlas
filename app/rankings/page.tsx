@@ -15,14 +15,14 @@ export default function RankingsPage() {
       <ul className="mt-8 grid gap-5 sm:grid-cols-2">
         {rankings.map(({ slug, title, description }) => (
           <li key={slug}>
-            <Link href={`/rankings/${slug}`} className="block h-full rounded-xl border border-white/10 p-5 hover:border-violet-400">
+            <Link href={`/rankings/${slug}`} className="block h-full rounded-xl border border-rule p-5 hover:border-accent">
               <h2 className="text-xl font-semibold">{title}</h2>
-              <p className="mt-2 text-zinc-300">{description}</p>
+              <p className="mt-2 text-secondary">{description}</p>
             </Link>
           </li>
         ))}
       </ul>
-      <Link href="/categorias/imagen" className="mt-6 inline-block text-violet-300 underline">IA para crear imágenes</Link>
+      <Link href="/categorias/imagen" className="mt-6 inline-block text-accent underline">IA para crear imágenes</Link>
     </section>
   );
 }

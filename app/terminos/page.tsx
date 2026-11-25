@@ -8,10 +8,10 @@ export const metadata = pageMetadata({
 
 export default function TerminosPage() {
   return (
-    <section className="mx-auto max-w-4xl px-6 py-20 text-zinc-100">
+    <section className="mx-auto max-w-4xl px-6 py-20 text-ink">
       <h1 className="text-4xl font-bold">Términos y Condiciones</h1>
 
-      <p className="mt-8 leading-8 text-zinc-400">
+      <p className="mt-8 leading-8 text-muted">
         Al acceder y utilizar AIAtlas aceptas los presentes términos y
         condiciones de uso.
       </p>
@@ -20,7 +20,7 @@ export default function TerminosPage() {
         Uso del sitio
       </h2>
 
-      <p className="mt-4 leading-8 text-zinc-400">
+      <p className="mt-4 leading-8 text-muted">
         AIAtlas ofrece información, análisis y comparativas sobre herramientas
         de inteligencia artificial. La información se proporciona con fines
         informativos y puede cambiar con el tiempo.
@@ -30,7 +30,7 @@ export default function TerminosPage() {
         Responsabilidad
       </h2>
 
-      <p className="mt-4 leading-8 text-zinc-400">
+      <p className="mt-4 leading-8 text-muted">
         Aunque procuramos mantener la información actualizada, AIAtlas no
         garantiza la exactitud o disponibilidad permanente de los servicios de
         terceros mencionados en la plataforma.
@@ -40,7 +40,7 @@ export default function TerminosPage() {
         Propiedad intelectual
       </h2>
 
-      <p className="mt-4 leading-8 text-zinc-400">
+      <p className="mt-4 leading-8 text-muted">
         Todo el contenido original de AIAtlas está protegido por la legislación
         aplicable sobre propiedad intelectual.
       </p>

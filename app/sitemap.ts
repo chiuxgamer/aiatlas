@@ -1,24 +1,32 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
+import { postPath, newsTopics } from "@/data/editorial";
+import { compareDocuments } from "@/data/guides/compare-documents";
+import { resources } from "@/data/resources";
 import { tools } from "@/data/tools";
 import { categories, rankings } from "@/lib/catalog";
 import { publishedComparisons } from "@/lib/comparisons";
+import { latestNews, newsPageCount, newsPagePath, postsForTopic } from "@/lib/news";
 import { siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    "/", "/herramientas", "/comparativas", "/blog", "/rankings",
+    "/", "/herramientas", "/comparativas", "/blog", "/rankings", "/noticias", "/recursos",
     "/app/mejor-ia-para-estudiar", "/politica-editorial", "/privacidad", "/cookies", "/terminos", "/contacto",
     ...tools.map(({ slug }) => `/herramienta/${slug}`),
     ...categories.map(({ slug }) => `/categorias/${slug}`),
     ...rankings.map(({ slug }) => `/rankings/${slug}`),
-    ...publishedComparisons.map(({ slug }) => `/comparativas/${slug}`),
+    ...publishedComparisons.filter(({ slug }) => slug !== compareDocuments.slug).map(({ slug }) => `/comparativas/${slug}`),
+    ...resources.map(({ href }) => href),
+    ...newsTopics.filter((topic) => postsForTopic(topic).length).map((topic) => `/noticias/temas/${topic}`),
+    ...Array.from({ length: newsPageCount - 1 }, (_, index) => newsPagePath(index + 2)),
   ];
   return [
-    ...paths.map((path) => ({ url: `${siteUrl}${path}` })),
-    ...blogPosts.map(({ slug, publishedAt, updatedAt }) => ({
-      url: `${siteUrl}/blog/${slug}`,
-      lastModified: updatedAt ?? publishedAt,
+    ...paths.map((path) => ({ url: siteUrl + path })),
+    ...[...blogPosts, ...latestNews, compareDocuments].map((post) => ({
+      url: siteUrl + postPath(post),
+      lastModified: post.updatedAt ?? post.publishedAt,
+      images: [siteUrl + post.image.src],
     })),
   ];
 }

@@ -1,30 +1,23 @@
 # Roadmap de AIAtlas
 
-## Prioridad 1 · Calidad editorial y revisión del sitio
+## Antes de autorizar producción
 
-- Revisar primero las fichas con más impresiones cuando haya acceso a Search Console. Contrastar enlaces, planes, límites, empresa y funciones con el proveedor. Añadir fecha y fuente donde cambien las condiciones.
-- Pasar de ejercicios propuestos a comparativas documentadas. Para cada prueba, guardar el encargo, la fecha, la versión o plan, el criterio y una muestra que se pueda compartir. Publicar resultados solo después de ejecutarla.
-- Completar la política de privacidad con el titular y las condiciones operativas que el responsable pueda validar, incluidos los tratamientos, plazos y destinatarios que procedan. Revisar los datos que deban comunicarse sin publicar datos personales en esta rama.
-- Revisar en navegador real los destinos que protegieron el acceso automatizado. El detalle de esta comprobación está en [SEO.md](SEO.md).
+- Completar la política de privacidad con el titular y los tratamientos, plazos y destinatarios que procedan. Confirmar los datos que pueden comunicarse. El contenido local incluye contacto del proyecto y preferencias, con los datos legales pendientes de validación.
+- Revisar las fechas de primera publicación de las noticias y de la comparativa ampliada antes de su primera publicación efectiva. Conservar en las guías la fecha original y documentar cambios sustanciales.
+- Importar Search Console y contrastar las URL con impresiones fuera del sitemap. Revisar el inventario editorial y los destinos que respondían con protección o errores de conexión en la fase anterior.
+- Mantener anuncios y afiliación sin activar. El dominio tiene `ads.txt`, que se conserva. Si más adelante se considera AdSense, completar el catálogo y probar una CMP certificada con TCF donde proceda. Cualquier nueva revisión requiere la decisión del titular. [Requisitos de consentimiento](https://support.google.com/adsense/answer/13554116?hl=es) · [Calidad del sitio para AdSense](https://support.google.com/adsense/answer/7299563?hl=es)
 
-## Prioridad 2 · Cobertura editorial
+## Mes editorial
 
-| Línea | Formato | Aportación |
-| --- | --- | --- |
-| OpenAI, Anthropic y Claude, Google y Gemini | Noticias y tutoriales | Qué cambia para el lector en España, qué planes están afectados y cómo verificarlo. |
-| NVIDIA y nuevos modelos | Noticias y guías | Explicar disponibilidad, requisitos y límites a partir de documentación y fichas de modelos. |
-| Comparativas de herramientas | Comparativa | Usar una tarea idéntica, un criterio declarado y resultados reproducibles cuando se hayan medido. |
-| IA gratuita | Guía o tutorial | Distinguir créditos, prueba temporal y plan gratuito. Indicar fecha, país y límites cuando estén verificados. |
-| IA aplicada a negocios | Tutorial | Resolver un flujo con datos ficticios, una comprobación humana y criterios de adopción. |
-| Directorio | Ficha | Describir casos de uso, límites y enlaces oficiales. Conectar cada ficha revisada con guías relevantes. |
+- Ejecutar las comparativas con archivos o repositorios permitidos y publicar resultados que se puedan citar. Ampliar las cinco fichas preliminares al estándar editorial de 1 300 palabras cuando el caso lo justifique.
+- Revisar las fichas heredadas por impresiones. Registrar fuentes, fechas y condiciones verificables. Priorizar páginas de ChatGPT, Claude, Gemini, Cursor, Perplexity y NotebookLM ya documentadas en la primera pasada.
+- Seguir el [calendario](CALENDARIO-EDITORIAL.md), ajustar con [el mapa de consultas](KEYWORDS.csv) y cubrir los temas con anuncios originales y análisis que explique sus consecuencias para el lector.
+- Analizar si el directorio necesita selección por presupuesto después de verificar tarifas base y condiciones de acceso. Añadir tarifas a la calculadora solo con segmento, fecha y fuente oficial.
 
-Para noticias, enlazar el anuncio o documentación original y explicar sus implicaciones. Abrir páginas de temas cuando haya material suficiente para orientarse y navegar desde ellas.
+## Después de un despliegue autorizado
 
-## Prioridad 3 · Publicación y monetización
+- Verificar sitemap, robots, ads.txt y redirecciones del host. Separar crecimiento orgánico real de cambios de estacionalidad, marca o agregación de la propiedad.
+- Comprobar Web Vitals de campo y revisar Search Console cada semana. Considerar oportunidades Google News y Discover cuando haya historial suficiente. Mantener transparente cualquier vínculo comercial con aviso cercano y `rel="sponsored"`.
+- El objetivo es llegar de la referencia comunicada de 600 a 10 000 impresiones diarias reales. Evaluar periodos equivalentes y calidad de visitas. No fijar una trayectoria hasta importar la línea base verificada.
 
-- Una vez autorizado el despliegue, verificar en el dominio final canónicas, sitemap, redirecciones y rastreo desde Search Console. Comparar el catálogo de URLs con el informe de indexación.
-- Solicitar otra revisión de AdSense después de revisar el catálogo y ampliar el contenido original. Google señala como criterios la utilidad, la singularidad y la navegación. [Preparar el sitio para AdSense](https://support.google.com/adsense/answer/7299563?hl=es)
-- Antes de activar anuncios, elegir y probar una CMP certificada por Google con TCF para las regiones aplicables. Verificar el bloqueo hasta el permiso, el rechazo y la retirada. Confirmar también el estado del sitio en AdSense. [Requisitos de consentimiento de Google](https://support.google.com/adsense/answer/13554116?hl=es)
-- Identificar cualquier enlace de afiliación junto a la recomendación y usar `rel="sponsored"` cuando se implante. Mantener disponibles las opciones útiles sin comisión.
-
-Presupuesto adicional aprobado: 0 €.
+Presupuesto adicional: 0 €.

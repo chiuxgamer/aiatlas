@@ -1,20 +1,21 @@
 # Progreso de AIAtlas 2.0
 
-## 25 de noviembre de 2026
+## Edición editorial · 25 de noviembre de 2026
 
-Rama de trabajo local: `desarrollo/aiatlas-2`. Producción sigue sirviendo la versión anterior.
+Rama local: `desarrollo/aiatlas-2`. Base de la recuperación técnica: `6d56cc9`. La edición editorial permanece en local.
 
-- Actualizadas las dependencias en la misma versión mayor de Next.js y React. Informe inicial de npm: 17 avisos (1 crítico, 8 altos y 8 moderados). Informe final: 0.
-- Corregido el error de ESLint, retiradas dependencias y duplicados sin uso y eliminado el requisito de descargar Geist en la compilación.
-- Añadidos el directorio, el índice de comparativas y la página de privacidad. Corregidos enlaces, canónicas, faltantes del sitemap, Open Graph, datos estructurados y errores 404.
-- Eliminado el cargador de AdSense. Google Analytics queda desactivado por defecto y requiere aceptación cuando se configura.
-- Reescritas las guías existentes alrededor de ejercicios reproducibles. Seis comparativas incluyen una tarea y un criterio. Se retiraron valoraciones sin evidencia visible y se añadió una política editorial.
-- La portada usa componentes de servidor. El directorio hidrata una versión reducida del catálogo para buscar y filtrar. Los logos ausentes usan iniciales y se reutiliza la imagen de perfil para una vista previa WebP de unos 25 KB.
+- Nueva portada y marca tipográfica, cabecera, menú, pie, 404, buscador del portal y estados de búsqueda, carga y error. El directorio permite buscar por uso, combinar categoría y acceso gratuito comprobado, y restablecer filtros.
+- `/noticias` reúne dos noticias con fuentes primarias, firma colectiva y fotografías. Hay diez temas navegables, archivo paginado y RSS. Los temas sin cobertura están excluidos del índice.
+- Dos guías revisadas y una comparativa de documentos incluyen ejemplos, navegación por secciones, tablas y enlaces de continuidad. Las otras cinco fichas comparativas mantienen su URL y conservan un formato breve hasta su prueba y ampliación.
+- Cinco fotografías reales WebP con fuentes y créditos. Fichas de catálogo con iniciales tipográficas cuando la procedencia del logotipo heredado no está acreditada.
+- Calculadora de tokens con tres tarifas oficiales de referencia y opción personalizada. Generador de prompts con plantillas de estudio, programación y negocios. Ambos trabajan en el navegador.
+- Documentados seis planes con acceso gratuito y su fuente oficial. El inventario de datos comerciales de las demás fichas sigue pendiente.
+- Seguimiento SEO en `KEYWORDS.csv` y calendario de 30 días. Las métricas están vacías por falta de acceso a Search Console.
 
-## Verificación
+## Trabajo anterior
 
-- ESLint, TypeScript y build de producción con Webpack correctos. Turbopack no pudo abrir un puerto interno en el sandbox de esta sesión.
-- Comprobadas 114 URL del sitemap con HTTP 200, canónicas y metadatos únicos, 9 logos que se renderizan, JSON-LD, enlaces internos y el alias 308. Ocho rutas de prueba inexistentes devolvieron 404. Se conservaron las 85 rutas del sitemap público anterior.
-- Brave a 320 px, diez rutas sin desbordamiento ni incidencias en los chequeos automáticos WCAG A/AA de axe. Comprobados filtro, búsqueda, foco de teclado y el flujo de consentimiento con solicitudes de analítica interceptadas y un ID ficticio, incluida la retirada entre pestañas.
+El commit `6d56cc9` documentó el cambio de 17 a 0 avisos de npm, reparó rutas inexistentes, añadió canónicas y consentimiento, y conservó las 85 URL del sitemap de producción. La edición editorial parte de esas comprobaciones. Los resultados de esta edición se anotan en el [registro de pruebas](docs/FUENTES-Y-PRUEBAS.md).
 
-El siguiente trabajo es revisar las fichas heredadas con fuentes primarias, ejecutar las primeras comparativas y completar la política de privacidad con información validada por el titular. Consulta [ROADMAP.md](ROADMAP.md) y [SEO.md](SEO.md) para continuar.
+## Siguiente paso
+
+Validar las condiciones legales con el titular, importar Search Console, ejecutar las comparativas con cuentas y casos permitidos y revisar las fechas de publicación efectiva de las noticias. AdSense sigue desactivado y no se pidió otra revisión.

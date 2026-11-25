@@ -2,12 +2,13 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto max-w-3xl px-5 py-16">
-      <h1 className="text-3xl font-bold">Página no encontrada</h1>
-      <p className="mt-4 text-zinc-300">Puedes seguir explorando desde la portada o buscar una ficha en el directorio.</p>
-      <div className="mt-6 flex flex-wrap gap-5">
-        <Link href="/" className="text-violet-300 underline">Ir a la portada</Link>
-        <Link href="/herramientas" className="text-violet-300 underline">Buscar herramientas</Link>
+    <section className="site-wrap py-16 sm:py-24">
+      <p className="kicker">Error 404</p>
+      <h1 className="display-title mt-3 text-5xl sm:text-7xl">Página no encontrada</h1>
+      <p className="mt-5 max-w-xl text-lg text-secondary">Busca por título o por herramienta, o vuelve a la portada para ver las últimas publicaciones.</p>
+      <div className="mt-8 flex flex-wrap items-center gap-6">
+        <Link href="/buscar" className="primary-button">Buscar en AIAtlas</Link>
+        <Link href="/" className="text-link">Volver a la portada</Link>
       </div>
     </section>
   );

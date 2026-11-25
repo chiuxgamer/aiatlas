@@ -94,7 +94,7 @@ export function CookieConsent({ analyticsId }: { analyticsId?: string }) {
         ref={settingsButton}
         aria-expanded={Boolean(showBanner)}
         aria-controls="preferencias-cookies"
-        className="min-h-11 text-sm text-violet-300 underline underline-offset-4"
+        className="min-h-11 text-sm text-accent underline underline-offset-4"
         onClick={() => setSettingsOpen(!settingsOpen)}
       >
         Preferencias de cookies
@@ -103,22 +103,22 @@ export function CookieConsent({ analyticsId }: { analyticsId?: string }) {
         id="preferencias-cookies"
         aria-labelledby="cookies-titulo"
         hidden={!showBanner}
-        className="fixed inset-x-3 bottom-3 z-50 mx-auto max-h-[80vh] max-w-xl overflow-auto rounded-2xl border border-zinc-600 bg-zinc-900 p-4 shadow-xl sm:p-6"
+        className="fixed inset-x-3 bottom-3 z-50 mx-auto max-h-[80vh] max-w-xl overflow-auto rounded-2xl border border-rule bg-surface p-4 shadow-xl sm:p-6"
       >
         <h2 id="cookies-titulo" ref={preferencesHeading} tabIndex={-1} className="text-lg font-semibold">Preferencias de cookies</h2>
-        <p className="mt-2 text-sm text-zinc-300">
+        <p className="mt-2 text-sm text-secondary">
           {analyticsEnabled
             ? "Con tu permiso, Google Analytics mide cómo se usa AIAtlas. Puedes cambiar tu decisión desde el pie de página."
             : "La medición y la publicidad están desactivadas."}{" "}
-          <Link href="/cookies" className="text-violet-300 underline">Política de cookies</Link>
+          <Link href="/cookies" className="text-accent underline">Política de cookies</Link>
         </p>
         {analyticsEnabled ? (
           <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" onClick={() => save("no")} className="min-h-11 rounded-lg border border-zinc-500 px-4 text-sm font-medium hover:bg-zinc-800">Rechazar analítica</button>
-            <button type="button" onClick={() => save("yes")} className="min-h-11 rounded-lg border border-zinc-500 px-4 text-sm font-medium hover:bg-zinc-800">Aceptar analítica</button>
+            <button type="button" onClick={() => save("no")} className="min-h-11 rounded-lg border border-rule px-4 text-sm font-medium hover:bg-rule">Rechazar analítica</button>
+            <button type="button" onClick={() => save("yes")} className="min-h-11 rounded-lg border border-rule px-4 text-sm font-medium hover:bg-rule">Aceptar analítica</button>
           </div>
         ) : (
-          <button type="button" onClick={() => { setSettingsOpen(false); settingsButton.current?.focus(); }} className="mt-4 min-h-11 rounded-lg border border-zinc-500 px-4 text-sm font-medium">Cerrar</button>
+          <button type="button" onClick={() => { setSettingsOpen(false); settingsButton.current?.focus(); }} className="mt-4 min-h-11 rounded-lg border border-rule px-4 text-sm font-medium">Cerrar</button>
         )}
       </section>
       {analyticsEnabled && consent === "yes" && (

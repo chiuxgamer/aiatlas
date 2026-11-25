@@ -1,0 +1,160 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+
+const modules = process.env.AIATLAS_QA_MODULES;
+const executablePath = process.env.AIATLAS_BROWSER;
+const base = process.env.AIATLAS_BASE ?? "http://127.0.0.1:3175";
+if (!modules) throw new Error("Configura AIATLAS_QA_MODULES con la ruta del package.json que contiene Playwright y axe");
+const localRequire = createRequire(modules);
+const { chromium } = localRequire("playwright-core");
+const browser = await chromium.launch({ executablePath, headless: true, args: ["--disable-background-networking"] });
+const routes = [
+  "/", "/noticias", "/noticias/openai-gpt-6-1-terra", "/noticias/temas/nvidia",
+  "/blog", "/blog/mejor-ia-para-estudiar", "/blog/mejores-ia-gratis",
+  "/comparativas", "/comparativas/chatgpt-vs-claude", "/comparativas/suno-vs-udio",
+  "/herramientas", "/herramienta/chatgpt", "/categorias/imagen", "/rankings/estudiar",
+  "/recursos", "/recursos/calculadora-coste-tokens", "/recursos/generador-prompts",
+  "/buscar?q=Claude", "/privacidad", "/contacto", "/no-existe",
+];
+const pageErrors = [];
+
+try {
+  for (const width of [320, 1440]) {
+    const context = await browser.newContext({ viewport: { width, height: 850 }, locale: "es-ES", reducedMotion: "reduce" });
+    const attempted = [];
+    await context.route(/https?:\/\//, (route) => {
+      const url = route.request().url();
+      if (new URL(url).origin === new URL(base).origin) return route.continue();
+      attempted.push(url);
+      if (url.startsWith("https://www.googletagmanager.com/gtag/js")) {
+        return route.fulfill({ contentType: "application/javascript", body: 'document.cookie="_ga=test; Path=/";' });
+      }
+      return route.abort();
+    });
+    const page = await context.newPage();
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    await page.goto(base);
+    await page.getByRole("button", { name: "Rechazar analítica" }).waitFor();
+    assert.deepEqual(attempted, [], "Peticiones de terceros antes de elegir");
+    await page.getByRole("button", { name: "Rechazar analítica" }).click();
+    await page.reload();
+    assert.equal(await page.getByRole("button", { name: "Aceptar analítica" }).isVisible(), false);
+
+    for (const path of routes) {
+      await page.goto(base + path);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Desbordamiento en ${path} a ${width}px`);
+      assert.ok(await page.evaluate(async () => {
+        const images = [...document.images].filter((image) => image.loading === "eager");
+        const outcomes = await Promise.allSettled(images.map((image) => image.decode()));
+        return outcomes.every((result) => result.status === "fulfilled");
+      }), `Imagen principal sin decodificar en ${path}`);
+      if (path.startsWith("/blog/") || path === "/comparativas/chatgpt-vs-claude") {
+        const words = await page.evaluate(() => {
+          const content = [...document.querySelectorAll(".article-content p, .article-content pre")].map((element) => element.textContent).join(" ");
+          const segments = new Intl.Segmenter("es", { granularity: "word" }).segment(content);
+          return Array.from(segments).filter((part) => part.isWordLike).length;
+        });
+        assert.ok(words >= 1300, `Artículo con ${words} palabras en ${path}`);
+      }
+      await page.addScriptTag({ path: localRequire.resolve("axe-core/axe.min.js") });
+      const issues = await page.evaluate(async () => {
+        const { violations } = await window.axe.run({ runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] });
+        return violations.map(({ id, nodes }) => [id, nodes.map((node) => node.target)]);
+      });
+      assert.deepEqual(issues, [], `axe: ${path}, ${width}px`);
+    }
+    assert.deepEqual(attempted, [], "Peticiones de terceros después de rechazar");
+    await page.getByRole("link", { name: "Buscar en AIAtlas" }).click();
+    await page.getByRole("searchbox").fill("Claude");
+    await page.getByRole("button", { name: "Buscar", exact: true }).click();
+    await page.getByRole("link", { name: "Claude", exact: true }).first().waitFor();
+    await page.getByRole("searchbox").fill("resultadoimposible");
+    await page.getByRole("button", { name: "Buscar", exact: true }).click();
+    await page.getByRole("heading", { name: "0 resultados" }).waitFor();
+
+    await page.goto(base + "/herramientas");
+    await page.getByRole("searchbox").fill("gemini");
+    await page.getByRole("heading", { name: "Gemini", exact: true }).waitFor();
+    await page.getByRole("button", { name: "Limpiar filtros" }).click();
+    await page.getByLabel("Categoría", { exact: true }).selectOption("Imagen");
+    assert.equal(await page.getByRole("heading", { name: "Gemini", exact: true }).count(), 0);
+    await page.getByRole("checkbox", { name: "Solo planes gratuitos verificados" }).check();
+    await page.getByText("0 herramientas encontradas").waitFor();
+    await page.getByRole("button", { name: "Limpiar filtros" }).click();
+    await page.getByRole("checkbox", { name: "Solo planes gratuitos verificados" }).check();
+    await page.getByText("6 herramientas encontradas").waitFor();
+
+    await page.goto(base + "/noticias");
+    await page.getByRole("navigation", { name: "Temas de noticias" }).getByRole("link", { name: "OpenAI", exact: true }).click();
+    await page.getByRole("heading", { name: "OpenAI", exact: true }).waitFor();
+    await page.getByRole("link", { name: /OpenAI empieza/ }).click();
+    await page.getByRole("navigation", { name: "En este artículo" }).getByText("Qué comprobar antes de cambiar").click();
+    assert.equal(new URL(page.url()).hash, "#analisis");
+
+    await page.goto(base + "/recursos/calculadora-coste-tokens");
+    await page.getByRole("button", { name: "Calcular costes" }).click();
+    const estimate = page.getByRole("status").filter({ hasText: "Coste estimado en USD" });
+    await estimate.getByText(/35,00/).waitFor();
+    await estimate.getByText(/70,00/).waitFor();
+    await page.getByRole("group", { name: "Tarifa A" }).getByRole("combobox").selectOption("custom");
+    await page.getByLabel("Entrada Tarifa A · USD / millón").fill("0");
+    await page.getByLabel("Salida Tarifa A · USD / millón").fill("0");
+    await page.getByRole("button", { name: "Calcular costes" }).click();
+    assert.equal(await estimate.getByText(/^0,00\s*US\$$/).count(), 2);
+    await page.getByLabel("Solicitudes al mes").fill("-1");
+    await page.getByRole("button", { name: "Calcular costes" }).click();
+    assert.equal(await page.getByLabel("Solicitudes al mes").evaluate((input) => input.validity.rangeUnderflow), true);
+    assert.equal(await estimate.count(), 0);
+
+    await page.goto(base + "/recursos/generador-prompts");
+    await page.getByRole("combobox").selectOption("programacion");
+    await page.getByLabel("Qué quieres conseguir").fill("Preparar una prueba de regresión");
+    await page.getByRole("button", { name: "Generar prompt" }).click();
+    const prompt = await page.getByLabel("Prompt listo para revisar").inputValue();
+    assert.match(prompt, /Preparar una prueba de regresión/);
+    assert.match(prompt, /incluye un caso límite/);
+    await page.getByRole("button", { name: "Copiar prompt" }).click();
+    await page.getByText(/Prompt copiado|Texto seleccionado/).waitFor();
+
+    await page.goto(base);
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "contenido");
+
+    await page.getByRole("button", { name: "Preferencias de cookies" }).click();
+    await Promise.all([
+      page.waitForRequest((request) => request.url().includes("gtag/js?id=G-AIATLASTEST")),
+      page.getByRole("button", { name: "Aceptar analítica" }).click(),
+    ]);
+    await page.waitForFunction(() => document.cookie.includes("_ga=test"));
+    const otherTab = await context.newPage();
+    await otherTab.goto(base + "/blog");
+    await otherTab.waitForFunction(() => window.dataLayer?.some((entry) => entry[0] === "config"));
+    const count = attempted.length;
+    await page.getByRole("button", { name: "Preferencias de cookies" }).click();
+    await Promise.all([
+      page.waitForEvent("framenavigated"),
+      otherTab.waitForEvent("framenavigated"),
+      page.getByRole("button", { name: "Rechazar analítica" }).click(),
+    ]);
+    assert.equal((await context.cookies()).some(({ name }) => name === "_ga"), false);
+    assert.equal(attempted.length, count);
+    assert.ok(attempted.every((url) => url.includes("googletagmanager.com")));
+    await context.close();
+    console.log(`${width}px: ${routes.length} rutas con axe, búsqueda, filtros, anclas, cálculo, copia, teclado y consentimiento`);
+  }
+  const noScript = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await noScript.newPage();
+    for (const [path, label] of [["generador-prompts", "Generar prompt"], ["calculadora-coste-tokens", "Calcular costes"]]) {
+      await page.goto(`${base}/recursos/${path}`);
+      assert.equal(await page.getByRole("button", { name: label }).isDisabled(), true);
+      assert.equal(await page.getByText(/Activa JavaScript/).isVisible(), true);
+    }
+  } finally {
+    await noScript.close();
+  }
+  assert.deepEqual(pageErrors, []);
+} finally {
+  await browser.close();
+}

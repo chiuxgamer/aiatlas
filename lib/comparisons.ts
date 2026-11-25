@@ -40,3 +40,10 @@ export const publishedComparisons = comparisons.map(({ slug }) => {
   if (!comparison) throw new Error(`Comparativa con herramientas desconocidas: ${slug}`);
   return { slug, ...comparison };
 });
+
+export function canonicalComparisonSlug(slug: string, left: string, right: string) {
+  return publishedComparisons.find((entry) =>
+    (entry.left.name === left && entry.right.name === right) ||
+    (entry.left.name === right && entry.right.name === left),
+  )?.slug ?? slug;
+}

@@ -1,46 +1,60 @@
 # AIAtlas
 
-Portal en español de guías, comparativas y fichas de inteligencia artificial. Next.js App Router, React, TypeScript y Tailwind. El contenido vive en el repositorio y la mayor parte se genera al compilar.
+Medio en español sobre inteligencia artificial. Noticias con fuentes originales, guías reproducibles, comparativas, un directorio y herramientas gratuitas. Next.js App Router, React, TypeScript y Tailwind. Las fotos editoriales se sirven desde el proyecto.
 
-## Trabajo local
+## Arranque local
 
-Usa una versión de Node compatible con Next.js 16.4.6 (mínimo 20.9; verificado con Node 26).
+Usa Node compatible con Next.js 16.4.6, mínimo 20.9. La verificación del proyecto se hizo con Node 26.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Abre http://localhost:3000. Antes de entregar cambios, ejecuta:
+Abre http://localhost:3000. Para verificar la edición:
 
 ```sh
 npm run lint
 npm run build
 npm run typecheck
-npm run start
+npm audit
+npm run start -- --hostname 127.0.0.1 --port 3175
 ```
 
-Si el entorno impide que Turbopack abra el puerto de un proceso interno, verifica el build con `npm run build -- --webpack`. Las fuentes de sistema evitan descargas de tipografías durante el build.
+Si Turbopack no puede abrir su puerto interno en el entorno, usa `npm run build -- --webpack`. Con el servidor de producción local, ejecuta `python3 scripts/smoke.py` para revisar enlaces, sitemap, canónicas, fotos, JSON-LD, RSS, 308 y 404. Se puede pasar como segundo argumento la ruta de un sitemap anterior tras indicar la URL base.
 
-## Dónde cambiar el contenido
+La prueba de navegador usa Playwright y axe en una carpeta temporal, sin incorporarlos al lockfile. Apunta `AIATLAS_QA_MODULES` al `package.json` de esa carpeta y `AIATLAS_BROWSER` al ejecutable de Chromium o Brave:
 
-| Cambio | Ubicación |
+```sh
+npm install --prefix /tmp/aiatlas-browser playwright-core axe-core
+NEXT_PUBLIC_GA_ID=G-AIATLASTEST npm run build -- --webpack
+npm run start -- --hostname 127.0.0.1 --port 3175
+```
+
+En otra terminal ejecuta `node scripts/browser-check.mjs` con ambas variables de navegador. El script intercepta las peticiones de terceros y usa solo el ID ficticio para verificar aceptación, rechazo y retirada. El build normal prescinde del ID. AdSense carece de cargador. El selector de consentimiento y sus políticas se validan sin activar publicidad.
+
+## Añadir contenido
+
+| Cambio | Fuente del contenido |
 | --- | --- |
-| Artículo, guía, tutorial o noticia | `data/blog.ts` |
-| Comparativa publicada | `data/comparisons.ts`; `lib/comparisons.ts` resuelve las herramientas |
-| Ficha o proveedor | `data/tools.ts`; `lib/tools.ts` resuelve fichas y relacionadas |
-| Categorías y selecciones por tarea | `lib/catalog.ts` |
-| Canónicas, Open Graph y sitemap | `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts` |
-| Consentimiento | `components/cookie-consent.tsx`, `app/cookies/page.tsx` |
+| Noticia | `data/news.ts` |
+| Guía o tutorial | `data/guides/`, incluida su entrada en `data/blog.ts` |
+| Comparativa | `data/comparisons.ts`, con artículo editorial completo cuando corresponda |
+| Foto editorial | `public/editorial/`, `data/editorial-images.ts` y [registro de licencias](docs/FUENTES-Y-PRUEBAS.md) |
+| Ficha de una herramienta | `data/tools.ts`, con comprobaciones de planes en `data/tool-reviews.ts` |
+| Tarifas de la calculadora | `data/token-rates.ts`, con fecha, alcance y fuente |
+| Metadatos y rastreo | `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts` |
 
-Para publicar un artículo localmente, añade una entrada a `blogPosts` con slug estable, formato, temas, autor, fecha ISO, secciones y enlaces relacionados. Añade fuentes primarias para afirmaciones verificables. Usa `updatedAt` cuando cambie el contenido de forma sustancial. La página, el índice, los metadatos y el sitemap recogen la entrada automáticamente. Las fichas aprovechan el catálogo existente y las comparativas publicadas comparten el mismo registro para la portada, el índice y el sitemap.
+Para añadir una noticia, crea una entrada tipada con slug estable, titular, resumen, fecha real, redacción, temas, foto, fuentes y relacionados. Organiza el cuerpo en secciones con identificadores estables para el índice. El artículo, la portada, el archivo temático, el RSS y el sitemap usan ese registro. Conserva por separado la fecha del anuncio y la de publicación en AIAtlas.
 
-El build normal funciona sin variables. `NEXT_PUBLIC_GA_ID` es opcional y se fija al compilar. Sin un ID válido, la analítica queda desactivada. AdSense carece de cargador en esta rama. Los criterios para habilitar monetización están en [ROADMAP.md](ROADMAP.md).
+Las guías, comparativas, análisis y tutoriales deben aportar al menos 1 300 palabras útiles. Incluye un encargo reproducible, sus condiciones, una verificación y una tabla cuando ayude a decidir. Las fechas de actualización indican cambios de contenido reales. Usa `KEYWORDS.csv` para evitar otro artículo con la misma intención.
 
 ## Relevo entre agentes
 
-1. Lee [PROGRESO.md](PROGRESO.md) para conocer el estado de esta rama y las comprobaciones ya hechas.
-2. Consulta [SEO.md](SEO.md) al editar URLs, datos estructurados o metadatos.
-3. Elige el siguiente punto de [ROADMAP.md](ROADMAP.md) y actualiza solo el estado que cambie. Respeta `AGENTS.md` y consulta la documentación instalada de Next.js antes de tocar el framework.
+- [PROGRESO.md](PROGRESO.md) resume la edición comprobada y lo pendiente.
+- [ROADMAP.md](ROADMAP.md) fija el orden de publicación, revisiones y monetización.
+- [SEO.md](SEO.md) explica la importación de Search Console, el mapa de consultas y las reglas de indexación.
+- [CALENDARIO-EDITORIAL.md](CALENDARIO-EDITORIAL.md) ordena el primer mes de pruebas y publicación.
+- [docs/FUENTES-Y-PRUEBAS.md](docs/FUENTES-Y-PRUEBAS.md) contiene referencias, licencias y evidencias. Añade solo verificaciones nuevas.
 
-Rama de recuperación: `desarrollo/aiatlas-2`. Publicar en GitHub o Vercel requiere autorización expresa.
+La rama de trabajo es `desarrollo/aiatlas-2`. Publicar o hacer push requiere autorización expresa.
