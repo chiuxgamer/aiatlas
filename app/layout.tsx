@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdsenseConsent } from "@/components/adsense-consent";
 import { CookieConsent } from "@/components/cookie-consent";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { siteUrl } from "@/lib/seo";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <SiteHeader />
         <main id="contenido" tabIndex={-1} className="flex-1">{children}</main>
+        <AdsenseConsent />
         <SiteFooter><CookieConsent analyticsId={process.env.NEXT_PUBLIC_GA_ID} /></SiteFooter>
       </body>
     </html>
