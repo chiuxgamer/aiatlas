@@ -2,8 +2,8 @@ import type { EditorialImage, EditorialLink, Section } from "@/data/editorial";
 
 export const geminiGuide = {
   title: "Google Gemini: qué es, cómo usarlo y cuánto cuesta",
-  seoTitle: "Google Gemini: qué es, cómo usarlo y precio en España",
-  description: "Google Gemini gratis y planes desde 4,99 €/mes en España. Aprende a usarlo con PDF, Gmail y hojas de cálculo y a comprobar sus respuestas.",
+  seoTitle: "Gemini: precio en España, plan gratis y cómo usarlo",
+  description: "Gemini gratis o con Google AI Plus desde 4,99 €/mes en España. Precios publicados por Google, diferencias entre planes y un ejercicio con PDF que puedes repetir.",
   checked: "2026-11-25",
   image: {
     src: "/editorial/gemini-google-escritorio.webp", width: 1280, height: 720,
@@ -23,6 +23,10 @@ export const geminiGuide = {
     { title: "ChatGPT vs Gemini con la misma tabla", href: "/comparativas/chatgpt-vs-gemini" },
     { title: "Claude vs Gemini con fuentes contradictorias", href: "/comparativas/claude-vs-gemini" },
     { title: "Gemini 4 Hydrogen: qué anunció Google", href: "/noticias/google-gemini-4-hydrogen" },
+    { title: "Calcula el coste anual de tus suscripciones de IA", href: "/recursos/calculadora-suscripciones-ia" },
+    { title: "Compara Gemini con otras herramientas lado a lado", href: "/recursos/comparador-herramientas-ia" },
+    { title: "Alternativas gratuitas: qué ofrece cada plan", href: "/blog/mejores-ia-gratis" },
+    { title: "IA para estudiar y para trabajos académicos", href: "/rankings/estudiar" },
   ] satisfies EditorialLink[],
   sources: [
     { title: "Google Design · Icono oficial y lenguaje visual de Gemini", href: "https://design.google/library/gemini-ai-visual-design" },

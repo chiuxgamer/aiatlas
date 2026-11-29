@@ -142,6 +142,16 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
 
       )}
 
+      <nav aria-label="Seguir explorando" className="mt-12 border-t border-rule pt-6">
+        <h2 className="text-xl font-semibold">Seguir explorando</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          <li><Link className="text-link" href="/recursos/comparador-herramientas-ia">Comparar herramientas</Link></li>
+          <li><Link className="text-link" href="/recursos/recomendador-herramientas-ia">Recomendador por perfil</Link></li>
+          <li><Link className="text-link" href="/recursos/calculadora-suscripciones-ia">Calculadora de suscripciones</Link></li>
+          {categorySlug && <li><Link className="text-link" href={`/categorias/${categorySlug}`}>Más de {tool.category}</Link></li>}
+        </ul>
+      </nav>
+
       {relatedTools.length > 0 && (
         <section className="mt-12" id={guide ? "relacionadas" : undefined}>
           <h2 className="text-2xl font-semibold">Herramientas relacionadas</h2>

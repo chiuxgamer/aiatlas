@@ -2,7 +2,7 @@ import type { ToolGuide } from "./index";
 
 export const n8nGuide: ToolGuide = {
   title: "n8n: qué es, cuánto cuesta y cómo empezar",
-  seoTitle: "n8n: qué es, precio y primer flujo paso a paso",
+  seoTitle: "n8n: qué es, para qué sirve, precio y primer flujo",
   description: "Aprende qué es n8n y cuándo elegir la edición gratuita o Cloud. Crea un flujo de revisión de pedidos sin conectar cuentas ni usar una API de IA.",
   checked: "2026-11-25",
   evidence: "tested",
