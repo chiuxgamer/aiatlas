@@ -42,6 +42,11 @@ export default async function RankingPage({ params }: Props) {
       <h1 className="text-3xl font-bold sm:text-4xl">{title}</h1>
       <p className="mt-4 text-secondary">{description}</p>
       {slug === "trabajo" && (
+        <p className="mt-4 text-secondary">
+          Esta página trata de herramientas para el trabajo profesional. Si buscas IA para trabajos de clase, consulta <Link href="/rankings/estudiar" className="text-link">IA para estudiar y trabajos académicos</Link>.
+        </p>
+      )}
+      {slug === "trabajo" && (
         <section aria-labelledby="tareas-trabajo" className="mt-8">
           <h2 id="tareas-trabajo" className="text-2xl font-semibold">Qué probar según la tarea</h2>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -60,9 +65,29 @@ export default async function RankingPage({ params }: Props) {
         </section>
       )}
       {slug === "estudiar" && (
+        <section aria-labelledby="trabajos-academicos" className="mt-8 border-y border-rule py-6">
+          <h2 id="trabajos-academicos" className="text-2xl font-semibold">IA en trabajos académicos: documenta su uso</h2>
+          <p className="mt-3 leading-7 text-secondary">
+            Antes de elegir herramienta, comprueba qué permite tu centro y qué te pide tu profesorado. Como ejemplo de una universidad, la guía de la EHU explica que la forma correcta de documentar la IA depende del papel que haya tenido en el trabajo.
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-secondary">
+            <li><strong className="text-ink">Uso generativo</strong> (la IA crea o reescribe contenido que aparece en el trabajo): la guía indica citarla como software en estilo APA y declarar su uso de forma explícita.</li>
+            <li><strong className="text-ink">Uso auxiliar</strong> (traducción, corrección, mejora de estilo): la IA transforma contenido que ya existía y la guía lo trata aparte, con el ejemplo de un traductor automático.</li>
+            <li><strong className="text-ink">Tres maneras de dejar constancia</strong>: incluir el prompt en el texto, adjuntar la conversación en un anexo con fecha de consulta, herramienta, prompts, respuestas y una declaración, o compartir un enlace si la plataforma lo permite. Los enlaces pueden caducar.</li>
+            <li><strong className="text-ink">Guarda tus conversaciones</strong>: según la guía, algunas plataformas no permiten recuperarlas y, si las borras, desaparecen para siempre.</li>
+            <li><strong className="text-ink">Revisa siempre el resultado</strong>: la guía recuerda que las versiones cambian, que la IA puede inventar referencias y que no ofrece trazabilidad de sus fuentes reales, por lo que hay que complementarla con revisión crítica y bibliografía.</li>
+          </ul>
+          <p className="mt-4 text-sm text-secondary">
+            Fuente: <a className="text-link" href="https://www.ehu.eus/es/web/adimen-artifiziala/c%C3%B3mo-citar-el-uso-de-la-ia-generativa1" rel="noopener">EHU · Cómo citar el uso de la IA generativa</a>, leída el 29 de noviembre de 2026. La página no indica su fecha de publicación. Las normas de tu universidad pueden ser distintas.
+          </p>
+        </section>
+      )}
+      {slug === "estudiar" && (
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
           <Link className="text-accent underline" href="/blog/mejor-ia-para-estudiar">Tutorial para estudiar con IA</Link>
           <Link className="text-accent underline" href="/app/mejor-ia-para-estudiar">Qué IA usar según la tarea</Link>
+          <Link className="text-accent underline" href="/blog/mejores-ia-gratis">Planes gratuitos y sus límites</Link>
+          <Link className="text-accent underline" href="/recursos/recomendador-herramientas-ia">Recomendador por perfil y presupuesto</Link>
         </div>
       )}
       {slug === "trabajo" && <h2 className="mt-10 text-2xl font-semibold">Más herramientas del catálogo</h2>}
