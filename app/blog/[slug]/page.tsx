@@ -1,50 +1,24 @@
-import ArticleHero from "@/components/blog/article-hero";
-import BlogPost from "@/components/blog/blog-post";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
+import { EditorialPage, articleMetadata } from "@/components/blog/editorial-page";
 import { blogPosts } from "@/data/blog";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+export function generateStaticParams() {
+  return blogPosts.map(({ slug }) => ({ slug }));
+}
 
-  const post = blogPosts.find((p) => p.slug === slug);
+function getPost(slug: string) {
+  const post = blogPosts.find((entry) => entry.slug === slug);
+  if (!post) notFound();
+  return post;
+}
 
-  if (!post) {
-    return {
-      title: "Artículo no encontrado | AIAtlas",
-    };
-  }
-
-  return {
-    title: post.seoTitle,
-    description: post.seoDescription,
-  };
+export async function generateMetadata({ params }: Props) {
+  return articleMetadata(getPost((await params).slug));
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { slug } = await params;
-
-  const post = blogPosts.find((p) => p.slug === slug);
-
-  if (!post) {
-    notFound();
-  }
-
-  return (
-    <main className="mx-auto max-w-4xl px-6 py-16">
-      <ArticleHero
-  title={post.title}
-  description={post.excerpt}
-  category={post.category}
-  publishedAt={post.publishedAt}
-  readingTime={post.readingTime}
-/>
-
-<BlogPost content={post.content} />
-    </main>
-  );
+  return <EditorialPage post={getPost((await params).slug)} section={{ label: "Guías", href: "/blog" }} />;
 }

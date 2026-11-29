@@ -1,0 +1,6 @@
+AIAtlas · Práctica con datos ficticios · Acuerdo A05
+Fecha del documento: 5 de noviembre de 2026
+[A05.1] Se aprueban 12 plazas para el taller. Esta cifra sustituye las 18 plazas de la propuesta A03.
+[A05.2] El taller se celebrará el 12 de noviembre si la sala está disponible. El acuerdo no fija una hora.
+[A05.3] Se autorizan hasta 160 euros solo para materiales. Ese importe es un máximo, no un gasto efectuado.
+[A05.4] La decisión sobre el alquiler del proyector queda pendiente.

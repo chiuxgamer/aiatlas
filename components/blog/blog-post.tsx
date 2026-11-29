@@ -1,50 +1,52 @@
-type Section = {
-  heading: string;
-  paragraphs: string[];
-};
+import Link from "next/link";
+import type { EditorialPost } from "@/data/editorial";
+import TableOfContents from "./table-of-contents";
+import { ReadingProgress } from "./reading-progress";
 
-type BlogPostProps = {
-  content: Section[];
-};
-
-export default function BlogPost({ content }: BlogPostProps) {
+export default function BlogPost({ post }: { post: EditorialPost }) {
   return (
-    <article className="prose prose-lg dark:prose-invert max-w-none">
-      {content.map((section) => (
-        <section key={section.heading} className="mb-12">
-          <h2 className="text-3xl font-bold mb-6">
-            {section.heading}
-          </h2>
-
-          {section.paragraphs.map((paragraph, index) => (
-            <p
-              key={index}
-              className="mb-5 leading-8 text-zinc-700 dark:text-zinc-300"
-            >
-              {paragraph}
-            </p>
+    <div className="mt-9 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[14rem_minmax(0,1fr)]">
+      <aside className="lg:sticky lg:top-5 lg:self-start"><TableOfContents sections={post.content} /></aside>
+      <div className="min-w-0">
+        <div className="article-content space-y-9">
+          <ReadingProgress />
+          {post.content.map((section) => (
+            <section id={section.id} key={section.id}>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.details?.map(({ heading, text }) => <div key={heading}><h3>{heading}</h3><p>{text}</p></div>)}
+              {section.prompt && (
+                <pre className="mt-4 border-l-4 border-accent bg-surface p-4 font-mono text-sm leading-7">{section.prompt}</pre>
+              )}
+              {section.table && (
+                <div className="mt-4 overflow-x-auto" role="region" aria-label={`Tabla · ${section.heading}`} tabIndex={0}>
+                  <table className="w-full min-w-[22rem] text-sm">
+                    <thead><tr>{section.table.headers.map((head) => <th scope="col" key={head}>{head}</th>)}</tr></thead>
+                    <tbody>
+                      {section.table.rows.map(([label, ...cells]) => (
+                        <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {section.links && <ul className="mt-4 list-disc space-y-1 pl-5">{section.links.map(({ title, href }) => <li key={href}><Link href={href}>{title}</Link></li>)}</ul>}
+            </section>
           ))}
+        </div>
+        <section className="mt-10 border-t border-rule pt-6">
+          <h2 className="font-display text-2xl font-semibold">Fuentes</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            {post.sources.map(({ title, href }) => <li key={href}><a href={href} className="text-link">{title}</a></li>)}
+          </ul>
         </section>
-      ))}
-
-      <div className="mt-16 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-8">
-        <h2 className="text-2xl font-bold mb-4">
-          🚀 Descubre más herramientas de IA
-        </h2>
-
-        <p className="mb-6">
-          En AIAtlas analizamos decenas de herramientas de inteligencia
-          artificial para ayudarte a encontrar la mejor opción según tus
-          necesidades.
-        </p>
-
-        <a
-          href="/"
-          className="inline-flex rounded-xl bg-black px-5 py-3 text-white dark:bg-white dark:text-black font-medium"
-        >
-          Ver todas las herramientas →
-        </a>
+        <nav aria-label="Lee también" className="section-rule mt-10">
+          <h2 className="font-display text-2xl font-semibold">Lee también</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {post.related.map(({ title, href }) => <li key={href}><Link className="block h-full border border-rule bg-surface p-4 font-semibold hover:border-accent hover:text-accent" href={href}>{title}</Link></li>)}
+          </ul>
+        </nav>
       </div>
-    </article>
+    </div>
   );
 }

@@ -1,86 +1,25 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import type { Tool } from "@/data/tools";
+import { ToolLogo } from "./tool-logo";
 
-type ToolCardProps = {
-  tool: Tool;
+export type ToolCardData = Pick<Tool, "slug" | "name" | "category" | "tagline"> & {
+  verifiedFree?: boolean;
+  pricing?: string;
 };
 
-export function ToolCard({ tool }: ToolCardProps) {
-  const medals: Record<string, string> = {
-  chatgpt: "🥇",
-  claude: "🥈",
-  gemini: "🥉",
-};
+export function ToolCard({ tool, headingLevel = 2 }: { tool: ToolCardData; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <Link
-      href={`/herramienta/${tool.slug}`}
-      className="group rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition-all hover:border-violet-500/30 hover:bg-white/[0.06] hover:shadow-lg hover:shadow-violet-500/10"
-    >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-4">
- <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl bg-white p-2 shadow-lg">
-  <Image
-    src={`/logos/${tool.slug}.svg`}
-    alt={tool.name}
-    width={40}
-    height={40}
-    className="object-contain"
-    onError={(e) => {
-      e.currentTarget.style.display = "none";
-      const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
-      if (fallback) fallback.style.display = "flex";
-    }}
-  />
-
-  <div
-    style={{ display: "none" }}
-    className="h-full w-full items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 text-lg font-bold text-white"
-  >
-    {tool.logo}
-  </div>
-</div>
-  <div>
-    <h3 className="flex items-center gap-2 text-xl font-bold text-white">
-  {medals[tool.id] && (
-    <span className="text-2xl">{medals[tool.id]}</span>
-  )}
-
-  {tool.name}
-</h3>
-{tool.editorChoice && (
-  <span className="mt-2 inline-flex rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
-     👑 Selección del editor
-  </span>
-)}
-
-    <p className="text-sm text-zinc-400">
-      {tool.tagline}
-    </p>
-  </div>
-</div>
-
-        <span className="rounded-full bg-amber-400/10 px-3 py-1 text-sm font-semibold text-amber-400">
-          ⭐ {tool.rating}
-        </span>
+    <Link href={`/herramienta/${tool.slug}`} prefetch={false} className="group flex h-full min-w-0 items-start gap-3 rounded-xl border border-rule bg-surface p-4 hover:border-accent">
+      <ToolLogo name={tool.name} size="md" />
+      <div className="min-w-0 flex-1">
+        <p className="text-xs text-accent">{tool.category}</p>
+        <Heading className="mt-1 wrap-break-word font-display text-xl font-semibold group-hover:underline">{tool.name}</Heading>
+        <p className="mt-1 text-sm text-secondary">{tool.tagline}</p>
+        {tool.verifiedFree && <span className="mt-3 inline-block border border-rule px-2 py-1 text-xs font-semibold text-secondary">Plan gratuito verificado</span>}
       </div>
-
-    
-<div className="mt-5 flex items-center justify-between">
-  <div className="flex items-center gap-2">
-    <span className="rounded-lg bg-white/5 px-3 py-1 text-xs text-zinc-300">
-      {tool.category}
-    </span>
-
-    <span className="rounded-lg bg-violet-600 px-3 py-1 text-xs font-semibold text-white">
-      Free
-    </span>
-  </div>
-
-  <span className="text-sm font-medium text-violet-400">
-    → Ver análisis
-  </span>
-</div>
+      <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-accent" />
     </Link>
   );
 }

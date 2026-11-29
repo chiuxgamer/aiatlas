@@ -1,49 +1,27 @@
 import Image from "next/image";
-const GRADIENTS = [
-  "from-violet-500 to-purple-700",
-  "from-blue-500 to-cyan-600",
-  "from-emerald-500 to-teal-600",
-  "from-orange-500 to-red-600",
-  "from-pink-500 to-rose-600",
-  "from-indigo-500 to-blue-700",
-  "from-amber-500 to-orange-600",
-  "from-fuchsia-500 to-purple-600",
-];
 
-function getGradient(slug: string) {
-  const index = slug.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  return GRADIENTS[index % GRADIENTS.length];
-}
-
-type ToolLogoProps = {
-  logo: string;
-  name: string;
-  slug: string;
-  size?: "md" | "lg";
+const brandMarks: Partial<Record<string, { src: string; width: number; height: number; className: string }>> = {
+  n8n: { src: "/brands/n8n-symbol.svg", width: 240, height: 96, className: "w-3/4" },
+  ComfyUI: { src: "/brands/comfyui-logomark.svg", width: 142, height: 142, className: "w-3/4" },
 };
 
-export function ToolLogo({ logo, name, slug, size = "lg" }: ToolLogoProps) {
-  const gradient = getGradient(slug);
-  const sizeClasses =
-    size === "lg"
-      ? "h-28 w-28 text-3xl sm:h-32 sm:w-32 sm:text-4xl"
-      : "h-14 w-14 text-lg";
+export function ToolLogo({ name, size = "lg" }: { name: string; size?: "md" | "lg" }) {
+  const box = size === "lg" ? "size-20 text-3xl sm:size-24" : "size-12 text-base";
+  const brand = brandMarks[name];
+  if (brand) {
+    return (
+      <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-lg border border-rule bg-white ${box}`}>
+        <Image src={brand.src} alt="" width={brand.width} height={brand.height} className={`h-auto ${brand.className}`} />
+      </span>
+    );
+  }
+
+  const pieces = name.match(/[\p{L}\p{N}]+/gu) ?? [name];
+  const initials = pieces.length > 1 ? pieces.slice(0, 2).map((piece) => piece[0]).join("") : pieces[0].slice(0, 2);
 
   return (
-  <div
-    className={`flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} font-bold text-white shadow-2xl shadow-violet-500/20 ring-1 ring-white/10 transition-transform duration-300 hover:scale-105 overflow-hidden ${sizeClasses}`}
-    aria-label={`Logo de ${name}`}
-  >
-    <Image
-      src={`/logos/${slug}.svg`}
-      alt={name}
-      width={size === "lg" ? 80 : 40}
-      height={size === "lg" ? 80 : 40}
-      className="object-contain p-3"
-    
-    />
-
-    
-  </div>
-);
+    <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-lg border border-rule bg-paper font-display font-bold tracking-tight text-accent ${box}`}>
+      {initials.toLocaleUpperCase("es")}
+    </span>
+  );
 }

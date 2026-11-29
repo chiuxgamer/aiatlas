@@ -1,386 +1,110 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Calculator, PenLine } from "lucide-react";
+import { EditorialCard } from "@/components/blog/editorial-card";
 import { ToolCard } from "@/components/tool/tool-card";
-import { tools } from "@/data/tools";
-import { useState } from "react";
+import { JsonLd } from "@/components/ui/json-ld";
+import { blogPosts } from "@/data/blog";
+import { compareDocuments } from "@/data/guides/compare-documents";
+import { editorialTopics, formatEditorialDate, postPath } from "@/data/editorial";
+import { toolReviews } from "@/data/tool-reviews";
+import { latestNews } from "@/lib/news";
+import { pageMetadata, siteUrl } from "@/lib/seo";
+import { getToolBySlug } from "@/lib/tools";
+
+const [lead, ...otherNews] = latestNews;
+const featuredTools = ["gemini", "n8n", "notebooklm"].flatMap((slug) => {
+  const tool = getToolBySlug(slug);
+  return tool ? [{ ...tool, verifiedFree: Boolean(toolReviews[slug]) }] : [];
+});
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Noticias, guías y herramientas de inteligencia artificial",
+  description: "Últimas noticias de IA en español, comparativas con criterios reproducibles, guías prácticas y herramientas gratuitas.",
+});
+
 export default function Home() {
-  const [searchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("Todas");
-
-const filteredTools = tools.filter((tool) => {
-  const query = searchQuery.toLowerCase();
-
-  const matchesSearch =
-    tool.name.toLowerCase().includes(query) ||
-    tool.category.toLowerCase().includes(query) ||
-    tool.tagline.toLowerCase().includes(query) ||
-    tool.description.toLowerCase().includes(query) ||
-    tool.useCases.some((useCase) =>
-      useCase.toLowerCase().includes(query)
-    );
-
-  const matchesCategory =
-    selectedCategory === "Todas" ||
-    tool.category === selectedCategory;
-
-  return matchesSearch && matchesCategory;
-});
-const sortedTools = [...filteredTools].sort((a, b) => {
-  if (!!a.featured !== !!b.featured) {
-    return a.featured ? -1 : 1;
-  }
-
-  const order = [
-    "ChatGPT",
-    "Claude",
-    "Gemini",
-  ];
-
-  const aIndex = order.indexOf(a.name);
-  const bIndex = order.indexOf(b.name);
-
-  if (aIndex !== -1 && bIndex !== -1) {
-    return aIndex - bIndex;
-  }
-
-  if (aIndex !== -1) return -1;
-  if (bIndex !== -1) return 1;
-
-  return b.rating - a.rating;
-});
-
-const categoriesFilter = [
-  "Todas",
-  "Conversación",
-  "Programación",
-  "Diseño",
-  "Vídeo",
-  "Audio",
-  "Productividad",
-  "Búsqueda",
-];
-const categories = [
-    {
-      emoji: "🧠",
-      title: "IA para estudiar",
-      description:
-        "Resúmenes, flashcards, tutores virtuales y herramientas que te ayudan a aprender más rápido.",
-    },
-    {
-      emoji: "💻",
-      title: "IA para programar",
-      description:
-        "Asistentes de código, depuración inteligente y generación automática para acelerar tu desarrollo.",
-    },
-    {
-      emoji: "🎨",
-      title: "IA para diseño",
-      description:
-        "Generación de imágenes, edición creativa y prototipado visual con inteligencia artificial.",
-    },
-    {
-      emoji: "📈",
-      title: "IA para marketing",
-      description:
-        "Copywriting, análisis de datos y automatización de campañas para hacer crecer tu negocio.",
-    },
-  ];
-
-  const advantages = [
-    {
-      title: "Directorio completo",
-      description:
-        "Accede a cientos de herramientas de IA organizadas por categoría, caso de uso y popularidad.",
-    },
-    {
-      title: "Comparativas objetivas",
-      description:
-        "Compara funciones, precios y valoraciones para elegir la herramienta perfecta sin perder tiempo.",
-    },
-    {
-      title: "Siempre actualizado",
-      description:
-        "Nuestro catálogo se actualiza constantemente con las últimas novedades del ecosistema de IA.",
-    },
-  ];
-
   return (
-    <div className="flex min-h-full flex-col bg-zinc-950 font-sans text-zinc-100">
-      {/* Navbar */}
-      <header className="sticky top-0 z-50 border-b border-white/5 bg-zinc-950/80 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-violet-500/25">
-              AI
-            </span>
-            <span className="text-xl font-bold tracking-tight">
-              AI<span className="text-violet-400">Atlas</span>
-            </span>
-          </a>
-
-          <div className="flex items-center gap-3">
-            <a
-              href="#herramientas"
-              className="hidden rounded-lg px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:text-white sm:inline-block"
-            >
-              Explorar herramientas
-            </a>
-            <a
-              href="#comparativas"
-              className="rounded-lg bg-white/5 px-4 py-2 text-sm font-medium text-zinc-200 ring-1 ring-white/10 transition-all hover:bg-white/10 hover:ring-white/20"
-            >
-              Comparativas
-            </a>
+    <div className="site-wrap py-8 sm:py-11">
+      <JsonLd data={{ "@type": "WebSite", name: "AIAtlas", url: siteUrl, inLanguage: "es" }} />
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-4">
+        <h1 className="display-title text-[clamp(2.3rem,5vw,3.35rem)]">Inteligencia artificial, en contexto</h1>
+        <Link href="/noticias" className="flex min-h-9 items-center gap-2 text-sm font-semibold hover:text-accent">Toda la actualidad <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      </div>
+      {lead && <section aria-labelledby="portada-title" className="mt-4 grid rounded-2xl border border-rule bg-surface lg:grid-cols-[1.35fr_1fr]">
+        <Link href={postPath(lead)} className="block min-w-0" aria-label={lead.title} prefetch={false}>
+          <Image src={lead.image.src} width={lead.image.width} height={lead.image.height} alt="" sizes="(min-width: 1280px) 760px, (min-width: 1024px) 58vw, calc(100vw - 40px)" loading="eager" fetchPriority="high" className="aspect-video h-auto w-full rounded-t-2xl bg-rule object-cover lg:rounded-l-2xl lg:rounded-tr-none" />
+        </Link>
+        <div className="flex min-w-0 flex-col justify-center px-5 py-5 lg:px-8 lg:py-7">
+          <p className="kicker">{editorialTopics[lead.topics[0]]} · En portada</p>
+          <h2 id="portada-title" className="display-title mt-3 text-[clamp(1.85rem,3.3vw,2.7rem)]">
+            <Link href={postPath(lead)} className="hover:text-accent hover:underline">{lead.title}</Link>
+          </h2>
+          <p className="mt-4 max-w-lg leading-relaxed text-secondary">{lead.excerpt}</p>
+          <time dateTime={lead.publishedAt} className="mt-4 text-xs text-muted">{formatEditorialDate(lead.publishedAt)}</time>
+        </div>
+      </section>}
+      <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
+        <section aria-labelledby="ultimas" className="section-rule">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <h2 id="ultimas" className="font-display text-2xl leading-tight font-bold tracking-tight sm:text-3xl">Noticias recientes</h2>
+            <Link href="/noticias" className="text-link text-sm font-semibold">Ver todas</Link>
           </div>
-        </nav>
-      </header>
-
-      <main className="flex-1">
-        {/* Hero */}
-        <section className="relative overflow-hidden px-6 pb-24 pt-20 sm:pb-32 sm:pt-28">
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute left-1/2 top-0 h-[600px] w-[800px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[120px]" />
-            <div className="absolute right-0 top-1/3 h-[400px] w-[400px] rounded-full bg-indigo-600/10 blur-[100px]" />
-          </div>
-
-          <div className="relative mx-auto max-w-4xl text-center">
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-4 py-1.5 text-sm font-medium text-violet-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
-              El mapa definitivo de la inteligencia artificial
-            </p>
-
-            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
-              Encuentra la mejor IA para{" "}
-              <span className="bg-gradient-to-r from-violet-400 via-indigo-400 to-violet-300 bg-clip-text text-transparent">
-                cualquier tarea.
-              </span>
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400 sm:text-xl">
-              Descubre, compara y aprende sobre cientos de herramientas de
-              inteligencia artificial.
-            </p>
-
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a
-                href="#herramientas"
-                className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-8 text-base font-semibold text-white shadow-lg shadow-violet-500/25 transition-all hover:from-violet-500 hover:to-indigo-500 hover:shadow-violet-500/40 sm:w-auto"
-              >
-                Explorar herramientas
-              </a>
-              <a
-                href="#"
-                className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 px-8 text-base font-semibold text-zinc-200 transition-all hover:border-white/20 hover:bg-white/10 sm:w-auto"
-              >
-                Empezar gratis
-              </a>
-            </div>
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {otherNews.slice(0, 3).map((post) => <EditorialCard post={post} key={post.slug} />)}
           </div>
         </section>
-
-        {/* Categories */}
-        <section id="herramientas" className="px-6 py-20">
-          <div className="mx-auto max-w-6xl">
-            <div className="mb-12 text-center">
-     
-              <p className="mt-3 text-zinc-400">
-                Encuentra la herramienta ideal según lo que necesites hacer.
-              </p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {categories.map((category) => (
-                <article
-                  key={category.title}
-                  className="group rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition-all hover:border-violet-500/30 hover:bg-white/[0.06]"
-                >
-                  <span className="text-4xl" role="img" aria-hidden="true">
-                    {category.emoji}
-                  </span>
-                  <h3 className="mt-4 text-lg font-semibold">{category.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                    {category.description}
-                  </p>
-                </article>
-              ))}
-            </div>
+        <aside aria-labelledby="recursos-portada" className="self-start rounded-2xl bg-night p-6 text-white lg:p-7">
+          <h2 id="recursos-portada" className="font-display text-3xl font-semibold tracking-tight">Recursos prácticos</h2>
+          <ul className="mt-5 divide-y divide-stone-500">
+            <li className="py-4">
+              <Link href="/recursos/calculadora-coste-tokens" className="flex items-center gap-3 font-semibold underline-offset-4 hover:underline"><Calculator size={19} aria-hidden="true" /> Calculadora de coste de tokens</Link>
+              <p className="mt-2 text-sm text-stone-200">Compara dos tarifas y estima el coste por tarea y por mes.</p>
+            </li>
+            <li className="py-4">
+              <Link href="/recursos/generador-prompts" className="flex items-center gap-3 font-semibold underline-offset-4 hover:underline"><PenLine size={19} aria-hidden="true" /> Generador de prompts</Link>
+              <p className="mt-2 text-sm text-stone-200">Prepara instrucciones para estudiar, programar o trabajar.</p>
+            </li>
+          </ul>
+          <Link href="/recursos" className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4">Abrir recursos <ArrowRight size={16} aria-hidden="true" /></Link>
+        </aside>
+      </div>
+      <section aria-labelledby="guias-portada" className="section-rule mt-10">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="guias-portada" className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Guías y comparativas</h2>
+          <div className="flex gap-4 text-sm font-semibold">
+            <Link href="/blog" className="text-link">Ver guías</Link>
+            <Link href="/comparativas" className="text-link">Ver comparativas</Link>
           </div>
-        </section>
-
-        {/* Rankings populares */}
-<section className="px-6 pb-20">
-  <div className="mx-auto max-w-6xl">
-    <h2 className="text-3xl font-bold text-white">
-      🏆 Rankings más populares
-    </h2>
-
-    <p className="mt-3 text-zinc-400">
-      Descubre las mejores herramientas de IA para cada necesidad.
-    </p>
-
-    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {[
-        {
-          title: "Programar",
-          emoji: "💻",
-          href: "/rankings/programar",
-        },
-        {
-          title: "Estudiar",
-          emoji: "📚",
-          href: "/rankings/estudiar",
-        },
-        {
-          title: "Escribir",
-          emoji: "✍️",
-          href: "/rankings/escribir",
-        },
-        {
-          title: "Trabajo",
-          emoji: "💼",
-          href: "/rankings/trabajo",
-        },
-      ].map((item) => (
-        <a
-          key={item.href}
-          href={item.href}
-          className="rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition hover:border-violet-500/30 hover:bg-white/[0.06]"
-        >
-          <div className="text-5xl">{item.emoji}</div>
-
-          <h3 className="mt-4 text-xl font-bold text-white">
-            Mejor IA para {item.title.toLowerCase()}
-          </h3>
-
-          <p className="mt-2 text-sm text-zinc-400">
-            Ver ranking completo →
-          </p>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
-{/* Comparativas populares */}
-<section className="px-6 pb-20">
-  <div className="mx-auto max-w-6xl">
-    <h2 className="text-3xl font-bold text-white">
-      ⚔️ Comparativas populares
-    </h2>
-
-    <p className="mt-3 text-zinc-400">
-      Compara las herramientas de IA más populares.
-    </p>
-
-    <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {[
-        ["ChatGPT vs Claude", "/comparativas/chatgpt-vs-claude"],
-        ["ChatGPT vs Gemini", "/comparativas/chatgpt-vs-gemini"],
-        ["Claude vs Gemini", "/comparativas/claude-vs-gemini"],
-        ["Cursor vs GitHub Copilot", "/comparativas/cursor-vs-github-copilot"],
-        ["Midjourney vs Leonardo AI", "/comparativas/midjourney-vs-leonardo-ai"],
-        ["Suno vs Udio", "/comparativas/suno-vs-udio"],
-      ].map(([title, href]) => (
-        <a
-          key={href}
-          href={href}
-          className="rounded-2xl border border-white/5 bg-white/[0.03] p-6 transition hover:border-violet-500/30 hover:bg-white/[0.06]"
-        >
-          <h3 className="text-lg font-semibold text-white">{title}</h3>
-          <p className="mt-2 text-sm text-zinc-400">
-            Ver comparativa →
-          </p>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
-{/* Herramientas destacadas */}
-<section className="px-6 py-20">
-  <div className="mx-auto max-w-6xl">
-    <div className="mb-12 text-center">
-     
-      
- <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-  Herramientas destacadas
-</h2>
-
-<p className="mt-3 text-zinc-400">
-  Explora <span className="font-semibold text-white">{tools.length}</span>{" "}
-  herramientas de IA cuidadosamente seleccionadas.
-</p>
-
-<div className="mt-6 flex flex-wrap justify-center gap-3">
-  {categoriesFilter.map((category) => (
-    <button
-      key={category}
-      onClick={() => setSelectedCategory(category)}
-      className={`rounded-full px-4 py-2 transition ${
-        selectedCategory === category
-          ? "bg-violet-600 text-white"
-          : "bg-white/5 text-zinc-400 hover:bg-white/10"
-      }`}
-    >
-      {category}
-    </button>
-  ))}
-</div>
-  
-
-    </div>
-
- {filteredTools.length === 0 && (
-  <div className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center">
-    <h3 className="text-xl font-semibold text-white">
-      No hemos encontrado ninguna herramienta
-    </h3>
-
-    <p className="mt-2 text-zinc-400">
-      Prueba con otro nombre o categoría.
-    </p>
-  </div>
-)}
- {filteredTools.length > 0 && (
-  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-  {sortedTools.map((tool) => (
-  <ToolCard key={tool.id} tool={tool} />
-))}
-</div>
-)}
-  </div>
-</section>
-        {/* Why AIAtlas */}
-        <section id="comparativas" className="border-t border-white/5 px-6 py-20">
-          <div className="mx-auto max-w-6xl">
-            <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                ¿Por qué AIAtlas?
-              </h2>
-              <p className="mt-3 text-zinc-400">
-                Todo lo que necesitas para navegar el mundo de la IA con
-                confianza.
-              </p>
-            </div>
-
-            <div className="grid gap-8 md:grid-cols-3">
-              {advantages.map((advantage, index) => (
-                <div
-                  key={advantage.title}
-                  className="relative rounded-2xl border border-white/5 bg-gradient-to-b from-white/[0.04] to-transparent p-8"
-                >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-sm font-bold text-violet-400 ring-1 ring-violet-500/20">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-5 text-xl font-semibold">{advantage.title}</h3>
-                  <p className="mt-3 leading-relaxed text-zinc-400">
-                    {advantage.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-
-     
+        </div>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[...blogPosts, compareDocuments].map((post) => <EditorialCard post={post} key={post.slug} />)}
+        </div>
+      </section>
+      <section aria-labelledby="destacadas" className="section-rule mt-10">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="destacadas" className="font-display text-3xl font-semibold tracking-tight">Herramientas destacadas</h2>
+          <Link href="/herramientas" className="text-link text-sm font-semibold">Ver directorio</Link>
+        </div>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredTools.map((tool) => <li key={tool.slug}><ToolCard tool={tool} headingLevel={3} /></li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="explorar" className="section-rule mt-12">
+        <h2 id="explorar" className="font-display text-3xl font-semibold tracking-tight">Explora AIAtlas</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {[
+            ["/herramientas", "Directorio de herramientas", "Busca por nombre, tarea o categoría."],
+            ["/comparativas", "Comparativas", "Prueba dos herramientas con un mismo encargo."],
+            ["/rankings/trabajo", "IA para el trabajo", "Elige una herramienta y comprueba qué aporta a tu tarea."],
+          ].map(([href, title, description]) => (
+            <Link key={href} href={href} className="block border border-rule bg-surface p-5 hover:border-accent">
+              <h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm text-secondary">{description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

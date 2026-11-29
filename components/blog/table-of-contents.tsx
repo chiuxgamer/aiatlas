@@ -1,36 +1,12 @@
-type Section = {
-  heading: string;
-};
+import type { Section } from "@/data/editorial";
 
-type TableOfContentsProps = {
-  sections: Section[];
-};
-
-export default function TableOfContents({
-  sections,
-}: TableOfContentsProps) {
+export default function TableOfContents({ sections }: { sections: Section[] }) {
   return (
-    <aside className="sticky top-24 rounded-xl border p-5">
-      <h2 className="mb-4 text-lg font-semibold">
-        Índice
-      </h2>
-
-      <nav>
-        <ul className="space-y-2">
-          {sections.map((section) => (
-            <li key={section.heading}>
-              <a
-                href={`#${section.heading
-                  .toLowerCase()
-                  .replace(/\s+/g, "-")}`}
-                className="text-sm text-gray-600 hover:text-blue-600"
-              >
-                {section.heading}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </aside>
+    <nav aria-label="En este artículo" className="border-y border-rule py-4">
+      <h2 className="font-semibold">En este artículo</h2>
+      <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">
+        {sections.map(({ id, heading }) => <li key={id}><a className="text-link" href={`#${id}`}>{heading}</a></li>)}
+      </ol>
+    </nav>
   );
 }

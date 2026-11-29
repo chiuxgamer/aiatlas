@@ -15,7 +15,5 @@ export function getAllToolSlugs(): string[] {
 }
 
 export function getToolsByBestFor(bestFor: string): Tool[] {
-  return tools
-    .filter((tool) => tool.bestFor?.includes(bestFor))
-    .sort((a, b) => b.rating - a.rating);
+  return tools.filter((tool) => tool.bestFor?.includes(bestFor));
 }

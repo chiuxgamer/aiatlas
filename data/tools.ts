@@ -47,7 +47,7 @@ export const tools: Tool[] = [
   category: "Chatbots",
 
   description:
-    "ChatGPT es el asistente de inteligencia artificial desarrollado por OpenAI. Permite responder preguntas, generar textos, programar, resumir documentos, traducucir contenido, analizar imágenes y automatizar tareas. Es una de las herramientas de IA más utilizadas del mundo tanto por estudiantes como por empresas.",
+    "ChatGPT es el asistente de inteligencia artificial desarrollado por OpenAI. Permite responder preguntas, generar textos, programar, resumir documentos, traducir contenido, analizar imágenes y automatizar tareas. Es una de las herramientas de IA más utilizadas del mundo tanto por estudiantes como por empresas.",
 
   pricing: "Freemium",
   website: "https://chatgpt.com",
@@ -266,12 +266,12 @@ export const tools: Tool[] = [
 
   cons: [
     "El razonamiento todavía puede ser irregular",
-    "Algunas funciones solo están disponibles en Gemini Advanced",
-    "Menos preciso que ChatGPT en programación compleja",
+    "Los modelos y límites dependen de la cuenta y del plan",
+    "Es necesario comprobar resultados y referencias",
   ],
 
   features: [
-    "Gemini 2.5",
+    "Asistente multimodal",
     "Análisis de imágenes",
     "Google Workspace",
     "Carga de documentos",
@@ -302,6 +302,7 @@ export const tools: Tool[] = [
   ],
 
   relatedTools: [
+    "notebooklm",
     "chatgpt",
     "claude",
     "perplexity",
@@ -595,7 +596,7 @@ export const tools: Tool[] = [
   ],
 
   relatedTools: [
-    "kling-ai",
+    "kling",
     "pika",
     "luma-ai",
     "canva-ai",
@@ -826,7 +827,7 @@ export const tools: Tool[] = [
     "Microsoft Copilot es el asistente de inteligencia artificial de Microsoft. Está integrado en Windows, Microsoft 365, Edge y otras aplicaciones para ayudar a redactar documentos, analizar datos, crear presentaciones y mejorar la productividad diaria.",
 
   pricing: "Freemium",
-  website: "https://copilot.microsoft.com",
+  website: "https://copilot.com/",
   logo: "MC",
 
   rating: 4.7,
@@ -914,11 +915,11 @@ export const tools: Tool[] = [
   id: "poe",
   slug: "poe",
   name: "Poe",
-  tagline: "Accede a los mejores modelos de IA desde una sola aplicación",
+  tagline: "Consulta y compara bots de varios proveedores",
   category: "Chatbots",
 
   description:
-    "Poe es una plataforma desarrollada por Quora que reúne modelos de inteligencia artificial como ChatGPT, Claude, Gemini, Grok y muchos más. Permite comparar respuestas entre diferentes modelos y crear bots personalizados desde una única interfaz.",
+    "Poe reúne bots de distintos proveedores y usa puntos de cómputo. El coste y las funciones dependen del bot y del encargo.",
 
   pricing: "Freemium",
   website: "https://poe.com",
@@ -1007,11 +1008,11 @@ export const tools: Tool[] = [
   id: "adobe-firefly",
   slug: "adobe-firefly",
   name: "Adobe Firefly",
-  tagline: "La inteligencia artificial generativa integrada en Adobe",
+  tagline: "Retoca imágenes y explora funciones generativas de Adobe",
   category: "Diseño",
 
   description:
-    "Adobe Firefly es la plataforma de inteligencia artificial generativa de Adobe. Permite crear imágenes, efectos, ilustraciones y contenido gráfico directamente desde Photoshop, Illustrator y el resto de aplicaciones de Creative Cloud, convirtiéndose en una de las mejores opciones para diseñadores profesionales.",
+    "Adobe Firefly agrupa modelos y herramientas generativas. La aplicación ofrece retoque por selección y funciones de imagen, audio y vídeo según el plan.",
 
   pricing: "Freemium",
   website: "https://firefly.adobe.com",
@@ -1071,7 +1072,7 @@ export const tools: Tool[] = [
 
   relatedTools: [
     "midjourney",
-    "leonardo-ai",
+    "leonardo",
     "ideogram",
     "canva-ai",
   ],
@@ -1109,7 +1110,7 @@ export const tools: Tool[] = [
     "Flux es un modelo de generación de imágenes desarrollado por Black Forest Labs. Destaca por ofrecer imágenes muy realistas, una excelente calidad visual y una velocidad superior a muchos modelos de difusión tradicionales.",
 
   pricing: "Freemium",
-  website: "https://blackforestlabs.ai",
+  website: "https://bfl.ai/",
   logo: "FX",
 
   rating: 4.8,
@@ -1165,7 +1166,7 @@ export const tools: Tool[] = [
   relatedTools: [
     "midjourney",
     "stable-diffusion",
-    "leonardo-ai",
+    "leonardo",
     "ideogram",
   ],
 
@@ -1257,7 +1258,7 @@ export const tools: Tool[] = [
   relatedTools: [
     "flux",
     "midjourney",
-    "leonardo-ai",
+    "leonardo",
     "ideogram",
   ],
 
@@ -1349,7 +1350,7 @@ export const tools: Tool[] = [
 
   relatedTools: [
     "runway",
-    "kling-ai",
+    "kling",
     "luma-ai",
   ],
 
@@ -1440,10 +1441,10 @@ export const tools: Tool[] = [
   id: "gamma",
   slug: "gamma",
   name: "Gamma",
-  tagline: "Presentaciones creadas con IA",
+  tagline: "Crea presentaciones por tarjetas y comprueba su exportación",
   category: "Productividad",
   description:
-    "Gamma genera presentaciones, documentos y páginas web mediante inteligencia artificial.",
+    "Gamma permite preparar presentaciones, documentos y páginas. Admite borradores a partir de instrucciones o contenido propio.",
   pricing: "Freemium",
   website: "https://gamma.app",
   logo: "GA",
@@ -1667,7 +1668,7 @@ export const tools: Tool[] = [
   description:
     "Codeium ofrece autocompletado inteligente y asistencia para programadores en múltiples lenguajes.",
   pricing: "Freemium",
-  website: "https://codeium.com",
+  website: "https://windsurf.com/",
   logo: "CD",
   rating: 4.7,
   reviewCount: 6800,
@@ -1818,7 +1819,7 @@ export const tools: Tool[] = [
 
   relatedTools: [
     "runway",
-    "kling-ai",
+    "kling",
     "pika",
   ],
 
@@ -2214,15 +2215,15 @@ export const tools: Tool[] = [
   id: "kling",
   slug: "kling",
   name: "Kling AI",
-  tagline: "Genera vídeos hiperrealistas a partir de texto o imágenes mediante IA",
+  tagline: "Genera y anima planos de vídeo desde texto o una referencia visual",
 
   category: "Vídeo",
 
   description:
-    "Kling AI es un modelo de generación de vídeo desarrollado por Kuaishou. Permite crear vídeos de alta calidad a partir de texto o imágenes, destacando por su realismo, movimientos fluidos y excelente calidad visual.",
+    "Kling AI genera clips a partir de texto o imágenes y ofrece controles que dependen del modelo y la modalidad.",
 
   pricing: "Freemium",
-  website: "https://klingai.com",
+  website: "https://kling.ai/",
   logo: "KL",
 
   rating: 4.9,
@@ -2496,12 +2497,12 @@ export const tools: Tool[] = [
   id: "higgsfield",
   slug: "higgsfield",
   name: "Higgsfield AI",
-  tagline: "Genera vídeos cinematográficos con movimientos de cámara creados por IA",
+  tagline: "Genera planos con controles de movimiento de cámara",
 
   category: "Vídeo",
 
   description:
-    "Higgsfield AI es una plataforma de inteligencia artificial especializada en la generación de vídeos con calidad cinematográfica. Destaca por sus movimientos de cámara realistas, efectos visuales avanzados y la posibilidad de crear escenas profesionales a partir de texto o imágenes.",
+    "Higgsfield reúne herramientas de imagen y vídeo. Los controles de cámara y las condiciones de generación dependen del modelo y del plan.",
 
   pricing: "Freemium",
   website: "https://higgsfield.ai",
@@ -2684,15 +2685,15 @@ export const tools: Tool[] = [
   id: "notebooklm",
   slug: "notebooklm",
   name: "NotebookLM",
-  tagline: "El asistente de investigación con IA desarrollado por Google",
+  tagline: "Investiga con fuentes y revisa sus citas en Gemini Notebook",
 
   category: "Investigación",
 
   description:
-    "NotebookLM es una herramienta de inteligencia artificial desarrollada por Google que permite analizar documentos, PDFs, páginas web y notas para responder preguntas, resumir información y generar contenido basándose únicamente en tus propias fuentes. Es una de las mejores IA para estudiar, investigar y trabajar con grandes cantidades de información.",
+    "NotebookLM, ahora Gemini Notebook, organiza documentos y permite consultarlos desde un cuaderno. Las citas ayudan a verificar qué fragmentos respaldan cada respuesta.",
 
   pricing: "Freemium",
-  website: "https://notebooklm.google.com",
+  website: "https://notebook.google.com/",
   logo: "NL",
 
   rating: 4.9,
@@ -2872,12 +2873,12 @@ export const tools: Tool[] = [
   id: "n8n",
   slug: "n8n",
   name: "n8n",
-  tagline: "Automatiza tareas y conecta aplicaciones sin depender de la nube",
+  tagline: "Conecta aplicaciones y automatiza tareas con un editor visual",
 
   category: "Automatización",
 
   description:
-    "n8n es una plataforma de automatización de flujos de trabajo que permite conectar cientos de aplicaciones y servicios mediante inteligencia artificial. Destaca por ser open source, muy flexible y una de las herramientas favoritas para crear agentes de IA y automatizaciones avanzadas.",
+    "n8n conecta aplicaciones y aplica reglas a los datos de un flujo. Ofrece una edición autohospedada sujeta a su licencia y planes Cloud gestionados por el proveedor.",
 
   pricing: "Freemium",
   website: "https://n8n.io",
@@ -2893,16 +2894,15 @@ export const tools: Tool[] = [
   freePlan: "Sí",
 
   pros: [
-    "Open source",
-    "Más de 500 integraciones",
-    "Ideal para agentes de IA",
+    "Permite inspeccionar los datos en cada nodo",
     "Puede alojarse en tu propio servidor",
+    "Admite flujos con reglas e integraciones de IA",
   ],
 
   cons: [
     "Curva de aprendizaje para principiantes",
     "Las automatizaciones complejas requieren conocimientos técnicos",
-    "Algunas integraciones avanzadas son de pago",
+    "El autohospedaje requiere mantenimiento y copias de seguridad",
   ],
 
   features: [
@@ -2964,12 +2964,12 @@ export const tools: Tool[] = [
   id: "comfyui",
   slug: "comfyui",
   name: "ComfyUI",
-  tagline: "Crea flujos de generación de imágenes mediante nodos con Stable Diffusion",
+  tagline: "Encadena operaciones de imagen y vídeo por nodos",
 
   category: "Imagen",
 
   description:
-    "ComfyUI es una interfaz de código abierto basada en nodos que permite crear flujos de trabajo avanzados para modelos de generación de imágenes como Stable Diffusion y FLUX. Es una de las herramientas favoritas de usuarios avanzados por su flexibilidad, rendimiento y capacidad de personalización.",
+    "ComfyUI es un motor y editor por nodos disponible en local y en la nube. Permite guardar y repetir flujos de imagen y vídeo.",
 
   pricing: "Gratis",
   website: "https://www.comfy.org",
@@ -3307,8 +3307,8 @@ export const tools: Tool[] = [
   relatedTools: [
     "runway",
     "pika",
-    "kling-ai",
-    "google-veo",
+    "kling",
+    "veo",
   ],
 
   featured: true,
@@ -3880,7 +3880,7 @@ export const tools: Tool[] = [
     "v0 es la herramienta de Vercel para generar interfaces web con inteligencia artificial. Convierte descripciones en componentes React y Next.js listos para usar, acelerando el desarrollo de aplicaciones modernas.",
 
   pricing: "Freemium",
-  website: "https://v0.dev",
+  website: "https://v0.app/",
   logo: "V0",
 
   rating: 4.9,
@@ -3934,7 +3934,7 @@ export const tools: Tool[] = [
   ],
 
   relatedTools: [
-    "bolt",
+    "bolt-new",
     "lovable",
     "cursor",
   ],
@@ -5328,7 +5328,7 @@ export const tools: Tool[] = [
     "Whisper es el modelo de reconocimiento de voz desarrollado por OpenAI. Permite convertir audio en texto con gran precisión, detectar idiomas y generar subtítulos automáticos para vídeos y podcasts.",
 
   pricing: "Gratis",
-  website: "https://openai.com/research/whisper",
+  website: "https://github.com/openai/whisper",
   logo: "WH",
 
   rating: 4.9,
@@ -5871,12 +5871,12 @@ export const tools: Tool[] = [
   slug: "capcut-ai",
   name: "CapCut AI",
 
-  tagline: "Edita vídeos con inteligencia artificial de forma rápida y profesional",
+  tagline: "Edita vídeo y corrige subtítulos automáticos",
 
   category: "Vídeo",
 
   description:
-    "CapCut AI incorpora herramientas de inteligencia artificial para editar vídeos automáticamente, eliminar fondos, generar subtítulos, crear avatares, mejorar el audio y producir contenido para redes sociales en pocos minutos.",
+    "CapCut reúne un editor de vídeo y herramientas asistidas. El acceso a funciones y recursos depende de la plataforma y el plan.",
 
   pricing: "Freemium",
   website: "https://www.capcut.com",
@@ -6027,7 +6027,7 @@ export const tools: Tool[] = [
   relatedTools: [
     "gamma",
     "canva-ai",
-    "copilot",
+    "microsoft-copilot",
   ],
 
   featured: true,
@@ -6417,5 +6417,3 @@ export const tools: Tool[] = [
   privacy: 4,
 },
 ];
-
-console.log("TOOLS:", tools.map(t => t.id));

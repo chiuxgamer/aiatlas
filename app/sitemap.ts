@@ -1,62 +1,40 @@
+import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
+import { founder, postPath, newsTopics } from "@/data/editorial";
+import { compareDocuments } from "@/data/guides/compare-documents";
+import { resources } from "@/data/resources";
 import { tools } from "@/data/tools";
-import { MetadataRoute } from "next";
-
-const BASE_URL = "https://aiatlas.es";
+import { toolGuides } from "@/data/tool-guides";
+import { categories, rankings } from "@/lib/catalog";
+import { publishedComparisons } from "@/lib/comparisons";
+import { latestNews, newsPageCount, newsPagePath, postsForTopic } from "@/lib/news";
+import { siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const toolPages = tools.map((tool) => ({
-    url: `${BASE_URL}/herramienta/${tool.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  const rankings = [
-    "programar",
-    "estudiar",
-    "escribir",
-    "trabajo",
-  ].map((slug) => ({
-    url: `${BASE_URL}/rankings/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-  const blogPages = blogPosts.map((post) => ({
-  url: `${BASE_URL}/blog/${post.slug}`,
-  lastModified: new Date(post.publishedAt),
-  changeFrequency: "monthly" as const,
-  priority: 0.7,
-}));
-
+  const paths = [
+    "/", "/herramientas", "/comparativas", "/blog", "/rankings", "/noticias", "/recursos",
+    "/app/mejor-ia-para-estudiar", "/sobre-nosotros", "/autores", founder.href, "/autores/redaccion", "/politica-editorial",
+    "/privacidad", "/cookies", "/terminos", "/contacto",
+    ...categories.map(({ slug }) => `/categorias/${slug}`),
+    ...rankings.map(({ slug }) => `/rankings/${slug}`),
+    ...publishedComparisons.filter(({ slug }) => slug !== compareDocuments.slug).map(({ slug }) => `/comparativas/${slug}`),
+    ...resources.map(({ href }) => href),
+    ...newsTopics.filter((topic) => postsForTopic(topic).length).map((topic) => `/noticias/temas/${topic}`),
+    ...Array.from({ length: newsPageCount - 1 }, (_, index) => newsPagePath(index + 2)),
+  ];
   return [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1,
-    },
-    {
-      url: `${BASE_URL}/herramientas`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/comparativas`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-
-    ...toolPages,
-    ...rankings,
+    ...paths.map((path) => ({ url: siteUrl + path })),
+    ...tools.map(({ slug }) => {
+      const guide = toolGuides[slug];
+      return {
+        url: `${siteUrl}/herramienta/${slug}`,
+        ...(guide && { lastModified: guide.checked, images: [siteUrl + guide.image.src] }),
+      };
+    }),
+    ...[...blogPosts, ...latestNews, compareDocuments].map((post) => ({
+      url: siteUrl + postPath(post),
+      lastModified: post.updatedAt ?? post.publishedAt,
+      images: [siteUrl + post.image.src],
+    })),
   ];
 }
