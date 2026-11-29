@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 const cards = tools
-  .map(({ slug, name, category, tagline, useCases }) => ({ slug, name, category, tagline, keywords: useCases.join(" "), verifiedFree: toolReviews[slug]?.access === "free" }))
+  .map(({ slug, name, category, tagline, useCases, pricing }) => ({ slug, name, category, tagline, pricing, keywords: useCases.join(" "), verifiedFree: toolReviews[slug]?.access === "free" }))
   .sort((a, b) => a.name.localeCompare(b.name, "es"));
 
 export default function HerramientasPage() {

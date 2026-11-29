@@ -5,6 +5,8 @@ import type { ToolGuide as Guide } from "@/data/tool-guides";
 import { ToolLogo } from "@/components/tool/tool-logo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { formatEditorialDate, newsroom } from "@/data/editorial";
+import { planPresets } from "@/data/subscription-plans";
+import { toolFacts } from "@/data/tool-facts";
 import { toolReviews } from "@/data/tool-reviews";
 import type { Tool } from "@/data/tools";
 
@@ -15,6 +17,8 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
   guide?: Guide;
 }) {
   const review = toolReviews[tool.slug];
+  const facts = toolFacts[tool.slug];
+  const plans = planPresets.filter(({ slug }) => slug === tool.slug);
   const overview = [
     ["Empresa", tool.company],
     ["Lanzamiento", tool.launchYear],
@@ -54,6 +58,30 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
               {tool.useCases.map((useCase) => <li key={useCase}>{useCase}</li>)}
             </ul>
           </section>
+          {facts && (
+            <section aria-labelledby="analisis" className="space-y-5 border-y border-rule py-6">
+              <h2 id="analisis" className="text-2xl font-semibold">Qué documenta el proveedor</h2>
+              <p className="leading-7 text-secondary">{facts.summary}</p>
+              <div>
+                <h3 className="font-semibold">Funciones documentadas</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-secondary">{facts.features.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <div>
+                <h3 className="font-semibold">Condiciones y límites</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-secondary">{facts.conditions.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <p className="text-secondary"><strong className="text-ink">Para quién, según el proveedor:</strong> {facts.audience}</p>
+              <p className="text-secondary"><strong className="text-ink">Cuándo tiene sentido:</strong> {facts.choose}</p>
+              {facts.note && <p className="border-l-2 border-accent pl-3 text-secondary"><strong className="text-ink">Aviso:</strong> {facts.note}</p>}
+              <p className="text-sm text-secondary">
+                Información contrastada el <time dateTime={facts.checked}>{formatEditorialDate(facts.checked)}</time> en fuentes del propio proveedor.
+                AIAtlas no ha probado esta herramienta con una cuenta propia. {facts.sources.map((source, index) => (
+                  <span key={source.href}>{index > 0 && " · "}<a className="text-link" href={source.href} rel="noopener">{source.title}</a></span>
+                ))}
+              </p>
+            </section>
+          )}
+          {!facts && (
           <div className="grid gap-4 sm:grid-cols-2">
             {[{ title: "Ventajas", items: tool.pros }, { title: "Límites a considerar", items: tool.cons }].map(({ title, items }) => (
               <section key={title} className="rounded-xl border border-rule p-5">
@@ -62,6 +90,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
               </section>
             ))}
           </div>
+          )}
           {tool.features && tool.features.length > 0 && (
             <section>
               <h2 className="text-xl font-semibold">Funciones</h2>
@@ -93,6 +122,21 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
               <a className="text-link mt-2 inline-block" href={review.source}>Consultar fuente oficial</a>
             </div>
           ) : <p className="mt-5 text-sm text-secondary">Consulta el proveedor para confirmar el precio y las condiciones del plan.</p>}
+          {plans.length > 0 && (
+            <div className="mt-5 border-t border-rule pt-4 text-sm text-secondary">
+              <h3 className="font-semibold text-ink">Precios publicados</h3>
+              <ul className="mt-2 space-y-2">
+                {plans.map((plan) => (
+                  <li key={plan.id}>
+                    <strong className="text-ink">{plan.plan}</strong>: {new Intl.NumberFormat("es-ES", { style: "currency", currency: plan.currency }).format(plan.monthly)} al mes. {plan.note}.
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2">Consultado el <time dateTime={plans[0].checked}>{formatEditorialDate(plans[0].checked)}</time>. El importe final depende de tu país, impuestos y promociones.</p>
+              <a className="text-link mt-2 inline-block" href={plans[0].source} rel="noopener">Consultar fuente oficial</a>
+              <Link className="text-link mt-2 block" href="/recursos/calculadora-suscripciones-ia">Calcular el coste anual</Link>
+            </div>
+          )}
         </aside>
       </div>
 

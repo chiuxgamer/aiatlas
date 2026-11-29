@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "AIAtlas",
   verification: { google: "YpsRdVN3yEN1f_fwNYUDoCVff-YYxPLmerkzjFwX8yg" },
+  other: { "google-adsense-account": "ca-pub-8609847753474556" },
   robots: { "max-image-preview": "large" },
   alternates: { types: { "application/rss+xml": "/noticias/rss.xml" } },
 };

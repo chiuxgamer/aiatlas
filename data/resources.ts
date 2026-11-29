@@ -9,4 +9,19 @@ export const resources = [
     title: "Generador de prompts en español",
     description: "Prepara un encargo que incluya objetivo, contexto, formato y una forma de revisar el resultado.",
   },
+  {
+    href: "/recursos/recomendador-herramientas-ia",
+    title: "Recomendador de herramientas de IA",
+    description: "Filtra el catálogo por perfil, tarea y presupuesto. Cada resultado explica por qué aparece.",
+  },
+  {
+    href: "/recursos/comparador-herramientas-ia",
+    title: "Comparador de herramientas de IA",
+    description: "Compara hasta tres herramientas lado a lado con la fuente del plan gratuito verificado.",
+  },
+  {
+    href: "/recursos/calculadora-suscripciones-ia",
+    title: "Calculadora de suscripciones de IA",
+    description: "Suma tus suscripciones y calcula el coste mensual y anual con precios oficiales con fuente.",
+  },
 ];

@@ -5,6 +5,7 @@ import { ToolLogo } from "./tool-logo";
 
 export type ToolCardData = Pick<Tool, "slug" | "name" | "category" | "tagline"> & {
   verifiedFree?: boolean;
+  pricing?: string;
 };
 
 export function ToolCard({ tool, headingLevel = 2 }: { tool: ToolCardData; headingLevel?: 2 | 3 }) {

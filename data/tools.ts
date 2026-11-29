@@ -47,7 +47,7 @@ export const tools: Tool[] = [
   category: "Chatbots",
 
   description:
-    "ChatGPT es el asistente de inteligencia artificial desarrollado por OpenAI. Permite responder preguntas, generar textos, programar, resumir documentos, traducucir contenido, analizar imágenes y automatizar tareas. Es una de las herramientas de IA más utilizadas del mundo tanto por estudiantes como por empresas.",
+    "ChatGPT es el asistente de inteligencia artificial desarrollado por OpenAI. Permite responder preguntas, generar textos, programar, resumir documentos, traducir contenido, analizar imágenes y automatizar tareas. Es una de las herramientas de IA más utilizadas del mundo tanto por estudiantes como por empresas.",
 
   pricing: "Freemium",
   website: "https://chatgpt.com",
@@ -596,7 +596,7 @@ export const tools: Tool[] = [
   ],
 
   relatedTools: [
-    "kling-ai",
+    "kling",
     "pika",
     "luma-ai",
     "canva-ai",
@@ -1072,7 +1072,7 @@ export const tools: Tool[] = [
 
   relatedTools: [
     "midjourney",
-    "leonardo-ai",
+    "leonardo",
     "ideogram",
     "canva-ai",
   ],
@@ -1166,7 +1166,7 @@ export const tools: Tool[] = [
   relatedTools: [
     "midjourney",
     "stable-diffusion",
-    "leonardo-ai",
+    "leonardo",
     "ideogram",
   ],
 
@@ -1258,7 +1258,7 @@ export const tools: Tool[] = [
   relatedTools: [
     "flux",
     "midjourney",
-    "leonardo-ai",
+    "leonardo",
     "ideogram",
   ],
 
@@ -1350,7 +1350,7 @@ export const tools: Tool[] = [
 
   relatedTools: [
     "runway",
-    "kling-ai",
+    "kling",
     "luma-ai",
   ],
 
@@ -1819,7 +1819,7 @@ export const tools: Tool[] = [
 
   relatedTools: [
     "runway",
-    "kling-ai",
+    "kling",
     "pika",
   ],
 
@@ -3307,8 +3307,8 @@ export const tools: Tool[] = [
   relatedTools: [
     "runway",
     "pika",
-    "kling-ai",
-    "google-veo",
+    "kling",
+    "veo",
   ],
 
   featured: true,
@@ -3934,7 +3934,7 @@ export const tools: Tool[] = [
   ],
 
   relatedTools: [
-    "bolt",
+    "bolt-new",
     "lovable",
     "cursor",
   ],
@@ -6027,7 +6027,7 @@ export const tools: Tool[] = [
   relatedTools: [
     "gamma",
     "canva-ai",
-    "copilot",
+    "microsoft-copilot",
   ],
 
   featured: true,

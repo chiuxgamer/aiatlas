@@ -1,6 +1,7 @@
 export type ToolReview = { checked: string; access: "free"; note: string; source: string };
 
 const checked = "2026-11-25";
+const checked2 = "2026-11-28";
 
 export const toolReviews: Partial<Record<string, ToolReview>> = {
   chatgpt: { checked, access: "free", note: "ChatGPT Free incluye un acceso limitado a carga de archivos y análisis de datos. Algunas herramientas tienen cupos separados.", source: "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq" },
@@ -15,4 +16,7 @@ export const toolReviews: Partial<Record<string, ToolReview>> = {
   poe: { checked, access: "free", note: "Las cuentas sin suscripción reciben puntos que se renuevan cada 24 horas. El coste depende del bot.", source: "https://help.poe.com/hc/es/articles/19944206309524-Preguntas-frecuentes-sobre-Poe" },
   gamma: { checked, access: "free", note: "El plan Free permite crear hasta diez diapositivas por instrucción y exportar en PDF y PPTX.", source: "https://gamma.app/es/pricing" },
   comfyui: { checked, access: "free", note: "El software local se distribuye con su código y licencia. Los modelos, extensiones y servicios alojados tienen sus propios requisitos.", source: "https://github.com/Comfy-Org/ComfyUI" },
+  elevenlabs: { checked: checked2, access: "free", note: "El plan Free incluye 10.000 créditos al mes y tres proyectos en Studio. Los planes de pago añaden licencia comercial y clonación de voz.", source: "https://elevenlabs.io/pricing" },
+  "mistral-ai": { checked: checked2, access: "free", note: "Le Chat tiene un nivel Free con mensajes, búsquedas web y sesiones de código limitados. Los límites exactos no se publican como cifra.", source: "https://mistral.ai/pricing" },
+  suno: { checked: checked2, access: "free", note: "El plan Free ofrece 50 créditos de canción al día, sin derechos de uso comercial ni descargas mensuales incluidas.", source: "https://suno.com/pricing" },
 };

@@ -12,17 +12,20 @@ export function ToolsSection({ tools, categories }: {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [freeOnly, setFreeOnly] = useState(false);
+  const [pricing, setPricing] = useState("");
   const results = tools.filter((tool) =>
     (!category || tool.category === category) &&
     (!freeOnly || tool.verifiedFree) &&
+    (!pricing || tool.pricing === pricing) &&
     matchesSearch(`${tool.name} ${tool.tagline} ${tool.category} ${tool.keywords}`, search),
   );
-  const canReset = Boolean(search || category || freeOnly);
+  const canReset = Boolean(search || category || freeOnly || pricing);
 
   function clearFilters() {
     setSearch("");
     setCategory("");
     setFreeOnly(false);
+    setPricing("");
   }
 
   return (
@@ -34,6 +37,13 @@ export function ToolsSection({ tools, categories }: {
           <select id="categoria-herramientas" className="field font-normal" value={category} onChange={(event) => setCategory(event.target.value)}>
             <option value="">Todas las categorías</option>
             {categories.map((name) => <option key={name}>{name}</option>)}
+          </select>
+        </div>
+        <div className="grid gap-2 text-sm font-semibold">
+          <label htmlFor="precio-herramientas">Modelo de precio (según el catálogo)</label>
+          <select id="precio-herramientas" className="field font-normal" value={pricing} onChange={(event) => setPricing(event.target.value)}>
+            <option value="">Todos</option>
+            {["Gratis", "Freemium", "De pago", "Pago por uso"].map((name) => <option key={name}>{name}</option>)}
           </select>
         </div>
         <label className="flex min-h-10 items-center gap-2 text-sm font-semibold">

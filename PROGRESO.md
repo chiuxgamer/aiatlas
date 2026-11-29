@@ -62,3 +62,12 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - Las nueve noticias se contrastaron con fuentes originales. Se corrigieron las fechas de anuncio de Terra y Hydrogen y se preservaron sus rutas.
 - Aviso legal y privacidad preparados para recibir del titular los datos destinados a publicación. Autoría colectiva y metodología enlazadas desde artículos, fichas y comparativas.
 - Preparada la configuración de Analytics con publicidad denegada y cookies de medición con caducidad fija. La propiedad real, los datos legales y la fecha de publicación efectiva siguen pendientes. [Guía de cierre, despliegue y recuperación](docs/CIERRE-PRODUCCION.md)
+
+## Herramientas de valor diferencial · 28 de noviembre de 2026
+
+- Nuevos recursos: `/recursos/calculadora-suscripciones-ia` (16 planes con precio oficial, fuente y fecha; totales por moneda sin conversión), `/recursos/recomendador-herramientas-ia` (perfil, tarea y presupuesto, con el motivo de cada resultado) y `/recursos/comparador-herramientas-ia` (hasta tres fichas, con la fuente del plan gratuito verificado). Filtro por modelo de precio en el directorio.
+- Verificación: tipos, ESLint, build y `npm test` correctos. Probados en Brave a 375 y 1440 px con axe, sin violaciones ni desbordes. El sitemap pasa a 142 rutas y conserva las 85 originales.
+- Metaetiqueta de verificación de AdSense sin cargar anuncios. Corregidos cinco enlaces relacionados rotos y una errata. Estado y bloqueos en [docs/ADSENSE.md](docs/ADSENSE.md).
+- Precios oficiales consultados el 28 de noviembre de 2026 y añadidos con fuente y fecha: Claude, ElevenLabs, Mistral Le Chat y Microsoft 365 (Personal, Familia, Premium y Pro). Se muestran en su ficha y alimentan la calculadora, que pasa a 25 planes. Plan gratuito verificado en ElevenLabs, Mistral y Suno.
+- No se incorporaron Cursor (la página mezclaba contenido de otro producto), Descript y Suno (promociones o periodo poco claro) ni Grammarly (moneda por región). Midjourney, Canva y Perplexity no se pudieron leer (403 o 404).
+
