@@ -40,6 +40,21 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
         <List items={profile.useCases} />
       </section>
 
+      {profile.specifics && profile.specifics.length > 0 && (
+        <section aria-labelledby="criterios">
+          <h2 id="criterios" className="text-2xl font-semibold">Criterios propios de {profile.kind ? profile.kind.toLowerCase() : "esta categoría"}</h2>
+          <p className="mt-2 text-sm text-secondary">Los puntos que más pesan al elegir una herramienta de este tipo, con lo que dicen sus páginas oficiales.</p>
+          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+            {profile.specifics.map((item) => (
+              <div key={item.label} className="rounded-xl border border-rule p-4">
+                <dt className="text-sm font-semibold text-ink">{item.label}</dt>
+                <dd className="mt-1 text-sm leading-6 text-secondary">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {profile.plans.length > 0 && (
         <section aria-labelledby="precios">
           <h2 id="precios" className="text-2xl font-semibold">Precios oficiales</h2>
@@ -118,7 +133,7 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
         <ul className="mt-3 space-y-2 text-secondary">
           {profile.alternatives.map(({ slug, why }) => {
             const tool = getToolBySlug(slug);
-            return <li key={slug}>{tool ? <Link className="text-link font-semibold" href={`/herramienta/${slug}`}>{tool.name}</Link> : slug}: {why}.</li>;
+            return <li key={slug}>{tool ? <Link className="text-link font-semibold" href={`/herramienta/${slug}`}>{tool.name}</Link> : slug}: {why.replace(/\.$/, "")}.</li>;
           })}
         </ul>
       </section>

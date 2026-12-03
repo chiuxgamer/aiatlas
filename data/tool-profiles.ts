@@ -3,8 +3,11 @@
 // «No consta» significa que la página leída no lo indica, no que no exista.
 export type ProfileSource = { title: string; href: string };
 export type ProfilePlan = { name: string; usd?: number; eur?: number; period?: string; note?: string };
+export type ProfileSpecific = { label: string; value: string };
 export type ToolProfile = {
   slug: string;
+  kind?: string;
+  specifics?: ProfileSpecific[];
   checked: string;
   does: string;
   forWho: string[];
@@ -29,7 +32,7 @@ export type ToolProfile = {
 const checked = "2026-12-03";
 const s = (title: string, href: string): ProfileSource => ({ title, href });
 
-export const toolProfiles: Record<string, ToolProfile> = {
+const baseProfiles: Record<string, ToolProfile> = {
   "github-copilot": {
     slug: "github-copilot", checked,
     does: "Asistente de programación de GitHub. Ofrece chat, agentes, autocompletado y sugerencias de la siguiente edición dentro del editor, revisión de código, un agente en la nube que abre pull requests, línea de comandos y aplicación de escritorio.",
@@ -237,4 +240,18 @@ export const toolProfiles: Record<string, ToolProfile> = {
     pending: ["Cómo desactivar el entrenamiento y los plazos de retención", "Propiedad de las salidas y uso comercial (términos no leídos)", "Precio en euros e impuestos aplicados en España", "Soporte oficial del español"],
     sources: [s("Claude · Precios", "https://claude.com/pricing"), s("Ayuda · Qué es el plan Pro", "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"), s("Ayuda · Límites de uso y de longitud", "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"), s("Ayuda · Primeros pasos con Claude", "https://support.claude.com/en/articles/8114491-getting-started-with-claude"), s("Ayuda · Plan Ultra", "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan")],
   },
+};
+
+import { audioProfiles } from "./profiles/audio.ts";
+import { videoProfiles } from "./profiles/video.ts";
+import { imageProfiles } from "./profiles/image.ts";
+import { codingProfiles } from "./profiles/coding.ts";
+import { localProfiles } from "./profiles/local.ts";
+import { apiProfiles } from "./profiles/api.ts";
+import { assistantProfiles } from "./profiles/assistants.ts";
+import { workProfiles } from "./profiles/work.ts";
+
+export const toolProfiles: Record<string, ToolProfile> = {
+  ...baseProfiles, ...audioProfiles, ...videoProfiles, ...imageProfiles, ...codingProfiles,
+  ...localProfiles, ...apiProfiles, ...assistantProfiles, ...workProfiles,
 };
