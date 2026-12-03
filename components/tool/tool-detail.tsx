@@ -7,6 +7,9 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { formatEditorialDate, newsroom } from "@/data/editorial";
 import { planPresets } from "@/data/subscription-plans";
 import { toolFacts } from "@/data/tool-facts";
+import { toolProfiles } from "@/data/tool-profiles";
+import { TrackedLink } from "@/components/tool/tracked-link";
+import { ToolProfileSection } from "@/components/tool/tool-profile";
 import { toolReviews } from "@/data/tool-reviews";
 import type { Tool } from "@/data/tools";
 
@@ -17,7 +20,8 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
   guide?: Guide;
 }) {
   const review = toolReviews[tool.slug];
-  const facts = toolFacts[tool.slug];
+  const profile = toolProfiles[tool.slug];
+  const facts = profile ? undefined : toolFacts[tool.slug];
   const plans = planPresets.filter(({ slug }) => slug === tool.slug);
   const overview = [
     ["Empresa", tool.company],
@@ -42,12 +46,13 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
             <Link href={`/categorias/${categorySlug}`} className={guide ? "mt-3 inline-block text-sm text-stone-200 underline" : "mt-3 inline-block text-sm text-accent underline"}>{tool.category}</Link>
           )}
         </div>
-        <a href={tool.website} className="primary-button">Web oficial de {tool.name}</a>
+        <TrackedLink href={tool.website} slug={tool.slug} className="primary-button">Web oficial de {tool.name}</TrackedLink>
       </header>
 
       {guide ? <ToolGuide guide={guide} related={relatedTools.length > 0} /> : (
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-8">
+          {profile ? <ToolProfileSection profile={profile} name={tool.name} /> : (<>
           <section>
             <h2 className="text-2xl font-semibold">Qué es {tool.name}</h2>
             <p className="mt-3 leading-7 text-secondary">{tool.description}</p>
@@ -58,6 +63,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
               {tool.useCases.map((useCase) => <li key={useCase}>{useCase}</li>)}
             </ul>
           </section>
+          </>)}
           {facts && (
             <section aria-labelledby="analisis" className="space-y-5 border-y border-rule py-6">
               <h2 id="analisis" className="text-2xl font-semibold">Qué documenta el proveedor</h2>
@@ -81,17 +87,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
               </p>
             </section>
           )}
-          {!facts && (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[{ title: "Ventajas", items: tool.pros }, { title: "Límites a considerar", items: tool.cons }].map(({ title, items }) => (
-              <section key={title} className="rounded-xl border border-rule p-5">
-                <h2 className="text-xl font-semibold">{title}</h2>
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-secondary">{items.map((item) => <li key={item}>{item}</li>)}</ul>
-              </section>
-            ))}
-          </div>
-          )}
-          {tool.features && tool.features.length > 0 && (
+          {!profile && tool.features && tool.features.length > 0 && (
             <section>
               <h2 className="text-xl font-semibold">Funciones</h2>
               <ul className="mt-3 flex flex-wrap gap-2">

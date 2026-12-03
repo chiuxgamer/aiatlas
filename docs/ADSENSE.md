@@ -25,7 +25,7 @@ Tras añadir precios verificados a cuatro fichas más, 61 de las 77 fichas del c
 5. Solo entonces activar anuncios. El mensaje de Google convive con la gestión propia de Analytics: si ambos están activos, hay que evitar que el usuario vea dos banners.
 
 ## Estado real de la cuenta (comprobado el 29 de noviembre de 2026)
-- Editor `pub-8609847753474556`. El sitio `aiatlas.es` figura como «Requiere su atención: Contenido de poco valor» desde la revisión del 8 de agosto de 2026. No hay solicitud pendiente.
+- Editor `pub-8609847753474556`. El sitio `aiatlas.es` figura como «Requiere su atención: Contenido de poco valor» desde la revisión del 8 de agosto de 2026. No hay solicitud pendiente según este documento; private-seo/REGISTRO.md (29-nov) dice «revisión solicitada, Preparando». Contradicción sin resolver el 3-dic-2026: el panel no cargó. Verificar en AdSense antes de pedir otra revisión.
 - Privacidad y mensajes: ya existe un mensaje europeo publicado para `aiatlas.es` (29 de julio de 2026, 32 idiomas). No hace falta crear otro.
 - Cargador del mensaje: `components/adsense-consent.tsx`, apagado por defecto. Se activa con `NEXT_PUBLIC_ADSENSE_CMP=on` en Vercel. Antes de activarlo, comprobar que el Auto ads del sitio está desactivado en AdSense, o aparecerán anuncios sin que se hayan colocado unidades.
 - La solicitud de revisión del sitio se hace desde AdSense > Sitios > aiatlas.es, una vez publicada la nueva versión.

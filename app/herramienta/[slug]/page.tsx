@@ -4,7 +4,8 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { newsroom } from "@/data/editorial";
 import { toolGuides } from "@/data/tool-guides";
 import { categories } from "@/lib/catalog";
-import { pageMetadata, siteUrl } from "@/lib/seo";
+import { clipDescription, pageMetadata, siteUrl } from "@/lib/seo";
+import { toolProfiles } from "@/data/tool-profiles";
 import { getAllToolSlugs, getRelatedTools, getToolBySlug } from "@/lib/tools";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,8 +27,8 @@ export async function generateMetadata({ params }: Props) {
   const guide = toolGuides[tool.slug];
   return pageMetadata({
     path: `/herramienta/${tool.slug}`,
-    title: guide?.seoTitle ?? `${tool.name}: ${tool.tagline}`,
-    description: guide?.description ?? tool.description,
+    title: guide?.seoTitle ?? (toolProfiles[tool.slug] ? `${tool.name}: precios, límites y alternativas` : `${tool.name}: qué es y para qué sirve`),
+    description: guide?.description ?? clipDescription(toolProfiles[tool.slug]?.does ?? tool.description),
     image: guide?.image,
   });
 }

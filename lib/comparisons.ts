@@ -5,13 +5,6 @@ import { getToolBySlug } from "@/lib/tools";
 type ComparisonTool = Pick<Tool, "name" | "tagline" | "website"> & { entry?: Tool };
 
 function comparisonTool(slug: string): ComparisonTool | undefined {
-  if (slug === "github-copilot") {
-    return {
-      name: "GitHub Copilot",
-      tagline: "Asistente de programación de GitHub",
-      website: "https://github.com/features/copilot",
-    };
-  }
   const entry = getToolBySlug(slug === "leonardo-ai" ? "leonardo" : slug);
   if (!entry) return;
   const { name, tagline, website } = entry;

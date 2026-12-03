@@ -2,10 +2,11 @@ export type ToolLite = {
   slug: string; name: string; category: string; tagline: string; pricing: string;
   bestFor: string[]; useCases: string[]; description: string;
   verifiedFree: boolean; freeNote?: string; freeSource?: string; checked?: string;
+  lowestPaidEur?: number; priceLine?: string; spanish?: string; commercial?: string; privacy?: string;
 };
 
 export type Profile = { id: string; label: string; tags: string[] };
-export type Budget = "verified-free" | "free-or-freemium" | "any";
+export type Budget = "verified-free" | "free-or-freemium" | "up-to-10" | "up-to-25" | "any";
 
 export const profiles: Profile[] = [
   { id: "estudiar", label: "Estudiante o investigación", tags: ["estudiar", "estudiantes", "investigar", "investigadores", "formación"] },
@@ -23,7 +24,13 @@ export function recommend(tools: ToolLite[], profileId: string, task: string, bu
   const profile = profiles.find(({ id }) => id === profileId);
   const words = normalize(task).split(/[^a-z0-9ñ]+/).filter((word) => word.length > 3);
   return tools
-    .filter((tool) => budget === "any" || (budget === "verified-free" ? tool.verifiedFree : tool.verifiedFree || ["Gratis", "Freemium"].includes(tool.pricing)))
+    .filter((tool) => {
+      if (budget === "any") return true;
+      if (budget === "verified-free") return tool.verifiedFree;
+      if (budget === "free-or-freemium") return tool.verifiedFree || ["Gratis", "Freemium"].includes(tool.pricing);
+      const limit = budget === "up-to-10" ? 10 : 25;
+      return tool.verifiedFree || (tool.lowestPaidEur !== undefined && tool.lowestPaidEur <= limit);
+    })
     .map((tool) => {
       const reasons: string[] = [];
       let score = 0;

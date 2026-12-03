@@ -71,3 +71,15 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - Precios oficiales consultados el 28 de noviembre de 2026 y añadidos con fuente y fecha: Claude, ElevenLabs, Mistral Le Chat y Microsoft 365 (Personal, Familia, Premium y Pro). Se muestran en su ficha y alimentan la calculadora, que pasa a 25 planes. Plan gratuito verificado en ElevenLabs, Mistral y Suno.
 - No se incorporaron Cursor (la página mezclaba contenido de otro producto), Descript y Suno (promociones o periodo poco claro) ni Grammarly (moneda por región). Midjourney, Canva y Perplexity no se pudieron leer (403 o 404).
 
+
+## Calidad P0/P1 para AdSense · 3 de diciembre de 2026 (rama `calidad/p0-p1-adsense`, sin publicar)
+
+- Catálogo: 78 fichas (alta de GitHub Copilot). Eliminados valoraciones, puntuaciones, pros/contras heredados y superlativos; la prueba `npm test` impide que vuelvan. Código muerto retirado (`trending-tools`, `star-rating`, `score-bars`, tablas antiguas, `data/conversation.ts`).
+- Perfiles verificados con fuentes oficiales y fecha 3-dic-2026 (`data/tool-profiles.ts`): GitHub Copilot, Suno, Windsurf, Codeium, Perplexity, DeepSeek, Cursor y Claude. Lo que no se pudo leer figura como «No consta». Análisis documental, sin pruebas propias.
+- Tres comparativas reales (`data/comparison-guides.ts`): ChatGPT vs Gemini, Claude vs Gemini, Cursor vs GitHub Copilot, sin ganador absoluto. Midjourney vs Leonardo y Suno vs Udio quedan «en preparación».
+- Categorías con criterios de selección y estado de los datos; rankings con metodología; Gemini ampliada sin cambiar URL ni título.
+- Calculadora con aproximación en euros (BCE 1,0856 del 2-dic-2026, sin impuestos), comparador y recomendador con precio, español, uso comercial y privacidad, presupuesto ≤10 y ≤25; histórico de precios desde hoy (`data/price-history.ts`, `scripts/price-diff.mjs`).
+- Analítica: eventos solo con consentimiento y valores en lista blanca (`lib/track.ts`). Sin propiedad GA real, sigue desactivada. Anuncios apagados.
+- Sitemap con `lastModified` solo cuando hay fecha real. Metadescripciones recortadas.
+- Verificación: tests, tsc, eslint y build correctos; Brave/Playwright en 19 rutas a 375 y 1440 px sin violaciones axe ni desbordes (se corrigió un desborde móvil en las fichas con tabla de precios).
+- Pendiente: ~59 fichas finas, noticias con contexto, 10 títulos de 66–70 caracteres, datos legales (municipio, CP), propiedad de Analytics, estado de AdSense (panel no cargó). Candidatas en `private-seo/CANDIDATAS-NOINDEX-FUSION-2026-12-03.md`.

@@ -91,6 +91,15 @@ export default async function RankingPage({ params }: Props) {
         </div>
       )}
       {slug === "trabajo" && <h2 className="mt-10 text-2xl font-semibold">Más herramientas del catálogo</h2>}
+      <section aria-labelledby="metodologia-seleccion" className="mt-8 rounded-lg border border-rule bg-surface p-5 text-sm leading-6 text-secondary">
+        <h2 id="metodologia-seleccion" className="text-lg font-semibold text-ink">Cómo se forma esta selección</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>Aparecen las fichas del catálogo cuyo campo «indicada para» incluye «{slug}». Ese campo describe el uso que el propio proveedor anuncia o que recoge la ficha.</li>
+          <li>El orden es alfabético. No hay puntuaciones ni posiciones: AIAtlas no ha probado estas herramientas con cuentas propias, salvo n8n y ComfyUI, que constan por separado en sus fichas.</li>
+          <li>Ninguna ficha paga por aparecer ni por su posición. No hay enlaces de afiliación activos.</li>
+          <li>Para decidir, usa los datos verificables: precios con fuente y fecha, límites del plan gratuito, privacidad y condiciones comerciales. Están en cada ficha y en el <Link className="text-link" href="/recursos/comparador-herramientas-ia">comparador</Link>.</li>
+        </ul>
+      </section>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {[...tools].sort((a, b) => a.name.localeCompare(b.name, "es")).map((tool) => (
           <li key={tool.slug}>

@@ -1,5 +1,5 @@
 // Solo precios publicados por el proveedor y recogidos en las guías de AIAtlas.
-// Cada fila enlaza a la fuente y a la fecha de la comprobación. No se convierten divisas.
+// Cada fila enlaza a la fuente y a la fecha de la comprobación. El importe oficial se muestra siempre en su moneda; la conversión a euros es orientativa y está separada (data/fx.ts).
 export type Currency = "EUR" | "USD";
 
 export type PlanPreset = {
@@ -41,4 +41,15 @@ export const planPresets: PlanPreset[] = [
   { id: "m365-familia", slug: "microsoft-copilot", tool: "Microsoft Copilot", plan: "Microsoft 365 Familia", monthly: 13, currency: "EUR", note: "De 1 a 6 personas; la IA es solo para propietarios de suscripciones", source: "https://www.microsoft.com/es-es/microsoft-copilot/for-individuals", checked: "2026-11-28" },
   { id: "m365-premium", slug: "microsoft-copilot", tool: "Microsoft Copilot", plan: "Microsoft 365 Premium", monthly: 22, currency: "EUR", note: "Precio habitual mensual; la página anuncia una oferta para el primer mes", source: "https://www.microsoft.com/es-es/microsoft-copilot/for-individuals", checked: "2026-11-28" },
   { id: "m365-pro", slug: "microsoft-copilot", tool: "Microsoft Copilot", plan: "Microsoft 365 Pro", monthly: 110, currency: "EUR", note: "Facturación solo mensual", source: "https://www.microsoft.com/es-es/microsoft-copilot/for-individuals", checked: "2026-11-28" },
+  { id: "copilot-pro", slug: "github-copilot", tool: "GitHub Copilot", plan: "Pro", monthly: 10, currency: "USD", note: "Por usuario y mes, en dólares; sin impuestos en la página", source: "https://github.com/features/copilot/plans", checked: "2026-12-03" },
+  { id: "copilot-proplus", slug: "github-copilot", tool: "GitHub Copilot", plan: "Pro+", monthly: 39, currency: "USD", note: "Por usuario y mes, en dólares; 7.000 créditos de IA al mes", source: "https://github.com/features/copilot/plans", checked: "2026-12-03" },
+  { id: "copilot-max", slug: "github-copilot", tool: "GitHub Copilot", plan: "Max", monthly: 100, currency: "USD", note: "Al mes, en dólares; 20.000 créditos de IA al mes", source: "https://github.com/features/copilot/plans", checked: "2026-12-03" },
+  { id: "suno-pro", slug: "suno", tool: "Suno", plan: "Pro", monthly: 10, currency: "USD", note: "Facturación mensual; 8 $/mes con pago anual de 96 $. La página muestra «$» sin código de moneda", source: "https://suno.com/pricing", checked: "2026-12-03" },
+  { id: "suno-premier", slug: "suno", tool: "Suno", plan: "Premier", monthly: 30, currency: "USD", note: "Facturación mensual; 24 $/mes con pago anual de 288 $. La página muestra «$» sin código de moneda", source: "https://suno.com/pricing", checked: "2026-12-03" },
+  { id: "suno-platinum", slug: "suno", tool: "Suno", plan: "Platinum", monthly: 120, currency: "USD", note: "Facturación mensual; 100 $/mes con pago anual de 1.200 $. La página muestra «$» sin código de moneda", source: "https://suno.com/pricing", checked: "2026-12-03" },
+  { id: "perplexity-pro", slug: "perplexity", tool: "Perplexity", plan: "Pro", monthly: 17, currency: "USD", note: "Importe mensual con facturación anual; la página no publica precio mensual", source: "https://www.perplexity.ai/hub/pricing", checked: "2026-12-03" },
+  { id: "perplexity-max", slug: "perplexity", tool: "Perplexity", plan: "Max", monthly: 167, currency: "USD", note: "Importe mensual con facturación anual; la página no publica precio mensual", source: "https://www.perplexity.ai/hub/pricing", checked: "2026-12-03" },
+  { id: "devin-pro", slug: "windsurf", tool: "Devin Desktop (antes Windsurf)", plan: "Pro", monthly: 20, currency: "USD", note: "Al mes; la página no indica moneda ni impuestos", source: "https://devin.ai/pricing", checked: "2026-12-03" },
+  { id: "devin-max", slug: "windsurf", tool: "Devin Desktop (antes Windsurf)", plan: "Max", monthly: 200, currency: "USD", note: "Al mes; la página no indica moneda ni impuestos", source: "https://devin.ai/pricing", checked: "2026-12-03" },
+  { id: "claude-ultra", slug: "claude", tool: "Claude", plan: "Ultra", monthly: 200, currency: "USD", note: "Solo mensual; antes Max 20x. La página muestra «$» y excluye impuestos", source: "https://claude.com/pricing", checked: "2026-12-03" },
 ];

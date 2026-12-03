@@ -14,4 +14,55 @@ assert.deepEqual(recommend(tools, "estudiar", "", "free-or-freemium").map((r) =>
 assert.equal(recommend(tools, "diseno", "", "any").length, 0);
 const t = totalsByCurrency([{ name: "x", monthly: 10, currency: "EUR" }, { name: "y", monthly: 5.5, currency: "EUR" }, { name: "z", monthly: 20, currency: "USD" }, { name: "n", monthly: -1, currency: "USD" }]);
 assert.deepEqual(t, [{ currency: "EUR", monthly: 15.5, yearly: 186 }, { currency: "USD", monthly: 20, yearly: 240 }]);
+
+// Presupuesto máximo: usa plan gratuito verificado o un plan de pago publicado por debajo del límite.
+const priced = [
+  { ...base, slug: "p1", name: "P1", bestFor: ["estudiantes"], pricing: "De pago", lowestPaidEur: 8 },
+  { ...base, slug: "p2", name: "P2", bestFor: ["estudiantes"], pricing: "De pago", lowestPaidEur: 20 },
+  { ...base, slug: "p3", name: "P3", bestFor: ["estudiantes"], pricing: "De pago" },
+];
+assert.deepEqual(recommend(priced, "estudiar", "", "up-to-10").map((r) => r.tool.slug), ["p1"]);
+assert.deepEqual(recommend(priced, "estudiar", "", "up-to-25").map((r) => r.tool.slug), ["p1", "p2"]);
+
+// Datos: fuentes, fechas, cálculos y ausencia de superlativos o valoraciones.
+const { tools: catalog } = await import("../data/tools.ts");
+const { planPresets } = await import("../data/subscription-plans.ts");
+const { toolProfiles } = await import("../data/tool-profiles.ts");
+const { comparisonGuides } = await import("../data/comparison-guides.ts");
+const { categoryGuides } = await import("../data/category-guides.ts");
+const { priceSnapshots, priceChanges } = await import("../data/price-history.ts");
+const { usdToEur, fx } = await import("../data/fx.ts");
+const iso = /^\d{4}-\d{2}-\d{2}$/;
+const slugs = new Set(catalog.map((tool) => tool.slug));
+assert.equal(slugs.size, catalog.length, "slugs duplicados");
+const banned = /\b(la mejor|el mejor|líder|más avanzad[oa]|más potente|más popular|increíble|perfect[oa]|excelente|revolucionari|extremadamente)\b/i;
+for (const tool of catalog) {
+  for (const key of ["rating", "reviewCount", "pros", "cons", "editorChoice", "featured"]) assert.equal(key in tool, false, `${tool.slug} conserva ${key}`);
+  assert.ok(!banned.test(`${tool.tagline} ${tool.description}`), `superlativo en ${tool.slug}`);
+}
+for (const plan of planPresets) {
+  assert.ok(slugs.has(plan.slug), `plan sin ficha: ${plan.id}`);
+  assert.ok(iso.test(plan.checked) && /^https:\/\//.test(plan.source), `plan sin fuente o fecha: ${plan.id}`);
+  assert.ok(plan.monthly >= 0 && ["EUR", "USD"].includes(plan.currency), `importe inválido: ${plan.id}`);
+}
+assert.equal(new Set(planPresets.map((plan) => plan.id)).size, planPresets.length, "ids de plan duplicados");
+for (const [slug, profile] of Object.entries(toolProfiles)) {
+  assert.ok(slugs.has(slug) && profile.slug === slug, `perfil sin ficha: ${slug}`);
+  assert.ok(iso.test(profile.checked) && profile.sources.length >= 2, `perfil sin fuentes: ${slug}`);
+  assert.ok(profile.sources.every((source) => /^https:\/\//.test(source.href)), `fuente no https: ${slug}`);
+  for (const alt of profile.alternatives) assert.ok(slugs.has(alt.slug), `alternativa inexistente ${slug} -> ${alt.slug}`);
+  assert.ok(profile.verdict.length > 80 && profile.pending.length > 0, `perfil sin conclusión o sin pendientes: ${slug}`);
+}
+for (const guide of Object.values(comparisonGuides)) {
+  assert.ok(guide.rows.length >= 6 && guide.scenarios.length >= 4 && guide.sources.length >= 4, `comparativa incompleta: ${guide.slug}`);
+  assert.ok(!guide.scenarios.every((scenario) => scenario.leaning === guide.scenarios[0].leaning), `ganador absoluto: ${guide.slug}`);
+}
+const categorySlugs = new Set(catalog.map((tool) => tool.category.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "-")));
+for (const slug of categorySlugs) assert.ok(categoryGuides[slug], `categoría sin criterios: ${slug}`);
+const last = priceSnapshots.at(-1);
+for (const plan of planPresets) assert.deepEqual(last.prices[plan.id], [plan.monthly, plan.currency], `instantánea desactualizada: ${plan.id}`);
+for (const change of priceChanges) assert.ok(last.prices[change.planId] && change.source, "cambio de precio sin plan o fuente");
+// Conversión orientativa: 20 USD con el tipo del BCE.
+assert.equal(Math.round(usdToEur(20) * 100) / 100, Math.round((20 / fx.usdPerEur) * 100) / 100);
+assert.ok(usdToEur(20) > 18 && usdToEur(20) < 19);
 console.log("ok");

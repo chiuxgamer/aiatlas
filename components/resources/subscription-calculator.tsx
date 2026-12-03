@@ -4,6 +4,9 @@ import { useState } from "react";
 import { planPresets, type Currency } from "@/data/subscription-plans";
 import { formatEditorialDate } from "@/data/editorial";
 import { totalsByCurrency } from "@/lib/subscriptions";
+import { trackEvent } from "@/lib/track";
+import { fx, usdToEur } from "@/data/fx";
+import { priceBaselineDate, priceChanges } from "@/data/price-history";
 
 type Row = { key: number; name: string; monthly: string; currency: Currency };
 const fmt = (value: number, currency: Currency) => new Intl.NumberFormat("es-ES", { style: "currency", currency }).format(value);
@@ -18,6 +21,7 @@ export function SubscriptionCalculator() {
 
   function addPreset() {
     const plan = planPresets.find(({ id }) => id === preset);
+    if (plan) trackEvent("add_plan", { tool: plan.slug });
     if (plan) setRows((current) => [...current, { key: ++counter, name: `${plan.tool} · ${plan.plan}`, monthly: String(plan.monthly), currency: plan.currency }]);
   }
   const update = (key: number, patch: Partial<Row>) => setRows((current) => current.map((row) => (row.key === key ? { ...row, ...patch } : row)));
@@ -69,6 +73,12 @@ export function SubscriptionCalculator() {
                 <dl className="mt-3 space-y-2 text-sm">
                   <div><dt>Al mes</dt><dd className="font-display text-2xl font-semibold">{fmt(monthly, currency)}</dd></div>
                   <div><dt>Al año (12 meses)</dt><dd className="font-display text-2xl font-semibold">{fmt(yearly, currency)}</dd></div>
+                  {currency === "USD" && (
+                    <div className="border-t border-rule pt-2 text-secondary">
+                      <dt>Orientativo en euros, sin impuestos</dt>
+                      <dd>≈ {fmt(usdToEur(monthly), "EUR")} al mes · ≈ {fmt(usdToEur(yearly), "EUR")} al año</dd>
+                    </div>
+                  )}
                 </dl>
               </section>
             ))}
@@ -81,6 +91,13 @@ export function SubscriptionCalculator() {
       )}
       <section>
         <h2 className="font-display text-2xl font-semibold">Precios publicados y fuentes</h2>
+        <p className="mt-2 text-sm text-secondary">
+          El importe oficial se muestra siempre en su moneda. El equivalente en euros de los importes en dólares es solo una referencia: usa el tipo del Banco Central Europeo del {formatEditorialDate(fx.date)} ({fx.usdPerEur} USD por euro) y no incluye IVA ni comisiones.
+          Los precios con facturación anual o promociones se indican en la columna de condiciones.
+        </p>
+        <p className="mt-2 text-sm text-secondary">
+          Seguimiento de precios: AIAtlas registra los cambios desde el {formatEditorialDate(priceBaselineDate)}, sin histórico anterior. {priceChanges.length === 0 ? "Hasta ahora no se ha registrado ningún cambio." : `${priceChanges.length} cambios registrados.`}
+        </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[34rem] text-left text-sm">
             <thead><tr className="border-b border-rule"><th className="py-2 pr-3">Plan</th><th className="py-2 pr-3">Precio</th><th className="py-2 pr-3">Condición</th><th className="py-2">Fuente</th></tr></thead>
@@ -88,7 +105,7 @@ export function SubscriptionCalculator() {
               {planPresets.map((plan) => (
                 <tr key={plan.id} className="border-b border-rule align-top">
                   <td className="py-2 pr-3">{plan.tool} · {plan.plan}</td>
-                  <td className="py-2 pr-3">{fmt(plan.monthly, plan.currency)}/mes</td>
+                  <td className="py-2 pr-3">{fmt(plan.monthly, plan.currency)}/mes{plan.currency === "USD" && <span className="block text-secondary">≈ {fmt(usdToEur(plan.monthly), "EUR")} sin impuestos</span>}</td>
                   <td className="py-2 pr-3 text-secondary">{plan.note}</td>
                   <td className="py-2"><a className="text-link" href={plan.source} rel="noopener">Oficial</a> · <time dateTime={plan.checked}>{formatEditorialDate(plan.checked)}</time></td>
                 </tr>

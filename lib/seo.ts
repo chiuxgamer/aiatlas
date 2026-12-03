@@ -3,6 +3,21 @@ import { postPath, type EditorialPost } from "@/data/editorial";
 
 export const siteUrl = "https://www.aiatlas.es";
 
+// Recorta un texto a una meta descripción: frases completas hasta max caracteres y, si la primera ya es larga, corte en palabra.
+export function clipDescription(text: string, max = 155) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sentences = clean.match(/[^.!?]+[.!?]+/g) ?? [clean];
+  let out = "";
+  for (const sentence of sentences) {
+    if ((out + sentence).trim().length > max) break;
+    out = (out + sentence).trim() + " ";
+  }
+  out = out.trim();
+  if (out.length >= 90) return out;
+  return clean.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+}
+
 export function pageMetadata({
   path,
   title,
