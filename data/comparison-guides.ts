@@ -1,5 +1,11 @@
 // Comparativas por decisión. Cada fila procede de páginas oficiales leídas el 3 de diciembre de 2026.
 // No hay ganador absoluto: se indica qué conviene según el perfil y qué datos no se pudieron verificar.
+import { fx, usdToEur } from "./fx.ts";
+
+// Equivalente orientativo en euros con el tipo del BCE de data/fx.ts, para que no se desfase al actualizarlo.
+const approxEur = (usd: number) => usdToEur(usd).toFixed(2).replace(".", ",") + " €";
+const fxDay = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "UTC" }).format(new Date(fx.date));
+
 export type GuideSource = { title: string; href: string };
 export type GuideRow = { criterion: string; left: string; right: string };
 export type GuideScenario = { profile: string; leaning: "left" | "right" | "depends"; why: string };
@@ -25,7 +31,7 @@ export const comparisonGuides: Record<string, ComparisonGuide> = {
     method: "Se comparan solo datos publicados por OpenAI y Google en sus páginas de precios, ayuda y términos. No se miden calidad de respuestas ni velocidad: esos resultados dependen de la tarea y del modelo, y AIAtlas no ha ejecutado pruebas con cuentas propias. Cuando un dato no aparece en la página leída se escribe «no consta».",
     rows: [
       { criterion: "Plan gratuito", left: "Mensajes de texto diarios sin límite fijo declarado, «sujetos a salvaguardas contra abusos». Imágenes, archivos y análisis de datos tienen límites aparte, sin cifras. Puede incluir anuncios en ciertos países.", right: "«Límites estándar» sin cifra. Ventana de contexto de 32.000 tokens." },
-      { criterion: "Precio de los planes de pago", left: "Plus: 20 USD al mes (≈18,43 € sin impuestos). Existen Go y Pro, pero su cifra no aparece en el texto leído. Solo facturación mensual: no hay plan anual.", right: "Google AI Plus 4,99 €/mes, AI Pro 21,99 €/mes, AI Ultra 99,99 € o 219,99 €/mes (precios para España; no consta si incluyen IVA). Solo se publica precio mensual." },
+      { criterion: "Precio de los planes de pago", left: `Plus: 20 USD al mes (≈${approxEur(20)} sin impuestos). Existen Go y Pro, pero su cifra no aparece en el texto leído. Solo facturación mensual: no hay plan anual.`, right: "Google AI Plus 4,99 €/mes, AI Pro 21,99 €/mes, AI Ultra 99,99 € o 219,99 €/mes (precios para España; no consta si incluyen IVA). Solo se publica precio mensual." },
       { criterion: "Cuánto más uso dan los planes de pago", left: "Plus: «puede incluir límites como topes de mensajes», sin cifras. Pro: uso «sin límite sujeto a salvaguardas» y tres niveles de uso.", right: "AI Plus: el doble que el estándar. AI Pro: cuatro veces. AI Ultra: 5 o 20 veces el de AI Pro. Los límites se renuevan cada 5 horas hasta alcanzar el semanal." },
       { criterion: "Documento largo (ventana de contexto publicada)", left: "Plus: 54.000 tokens en el modelo instantáneo y 256.000 en el de razonamiento. Pro: 128.000 y 400.000.", right: "Sin plan: 32.000. AI Plus: 128.000. AI Pro y AI Ultra: 1 millón. Los modelos de cada empresa son distintos: las cifras no son equivalentes en calidad." },
       { criterion: "Español", left: "Los menús admiten español de España y de Latinoamérica. Para respuestas en otro idioma se pide en el chat.", right: "No consta en las páginas leídas (la lista de idiomas está en una página que no se leyó). España figura en los países de los planes de pago." },
@@ -49,7 +55,7 @@ export const comparisonGuides: Record<string, ComparisonGuide> = {
       { profile: "Necesitas pagar por años", leaning: "depends", why: "Ninguno publica plan anual en las páginas leídas." },
       { profile: "Eres menor de 18 en la UE", leaning: "left", why: "Los planes de pago de Google exigen 18 en el EEE; ChatGPT admite desde 13 con permiso. En cualquier caso, hace falta autorización de tutores." },
     ],
-    caveats: ["Los modelos, los límites y los precios cambian. Revisa tu cuenta antes de pagar.", "Las cifras de límites son multiplicadores, no número de mensajes.", "La conversión de 20 USD a euros es orientativa (tipo del BCE del 2 de diciembre de 2026) y no incluye impuestos."],
+    caveats: ["Los modelos, los límites y los precios cambian. Revisa tu cuenta antes de pagar.", "Las cifras de límites son multiplicadores, no número de mensajes.", `La conversión de 20 USD a euros es orientativa (tipo del BCE del ${fxDay}) y no incluye impuestos.`],
     sources: [s("ChatGPT · Planes", "https://chatgpt.com/pricing"), s("OpenAI · Plan gratuito", "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"), s("OpenAI · ¿Qué es ChatGPT Plus?", "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"), s("OpenAI · Controles de datos", "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"), s("OpenAI · Chats temporales", "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"), s("OpenAI · Retención de chats", "https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt"), s("OpenAI · Idioma de los menús", "https://help.openai.com/en/articles/8357869-changing-the-language-of-chatgpts-menus-and-controls"), s("OpenAI · Términos de uso", "https://openai.com/policies/row-terms-of-use/"), s("Gemini · Suscripciones en España", "https://gemini.google/es/subscriptions/?gl=ES&hl=es"), s("Google · Límites de Gemini", "https://support.google.com/gemini/answer/16275805?hl=es"), s("Google · Privacidad de Gemini", "https://support.google.com/gemini/answer/13594961?hl=es"), s("Google · Términos del servicio", "https://policies.google.com/terms")],
   },
 
@@ -59,7 +65,7 @@ export const comparisonGuides: Record<string, ComparisonGuide> = {
     method: "Se comparan datos oficiales de Anthropic y Google. Anthropic no muestra euros en las páginas leídas y no se pudieron leer sus términos ni sus artículos de privacidad: esos puntos aparecen como «no consta». No se comparan resultados de calidad porque AIAtlas no ha probado ninguno con una cuenta propia.",
     rows: [
       { criterion: "Plan gratuito", left: "Límites por sesión (se reinician cada 5 horas) y semanales, «limitados» sin cifra. Opus no está incluido. Sin Claude Code.", right: "«Límites estándar» sin cifra. Ventana de contexto de 32.000 tokens." },
-      { criterion: "Precio de los planes de pago", left: "Pro: 20 USD al mes o 17 USD al mes con pago anual de 200 USD (≈18,43 € y 15,66 € sin impuestos). Max: 100 USD. Ultra: 200 USD, solo mensual. Importes sin impuestos.", right: "AI Plus 4,99 €, AI Pro 21,99 €, AI Ultra 99,99 € o 219,99 € al mes (España; no consta si incluyen IVA). Solo mensual." },
+      { criterion: "Precio de los planes de pago", left: `Pro: 20 USD al mes o 17 USD al mes con pago anual de 200 USD (≈${approxEur(20)} y ${approxEur(17)} sin impuestos). Max: 100 USD. Ultra: 200 USD, solo mensual. Importes sin impuestos.`, right: "AI Plus 4,99 €, AI Pro 21,99 €, AI Ultra 99,99 € o 219,99 € al mes (España; no consta si incluyen IVA). Solo mensual." },
       { criterion: "Límites de uso en planes de pago", left: "Límite cada 5 horas y semanal compartido entre claude.ai, Claude Code y Claude Desktop. Max: 5 veces Pro. Ultra: 10 veces el uso semanal de Pro.", right: "Multiplicadores sobre el estándar: 2 veces (Plus), 4 veces (Pro), 5 o 20 veces Pro (Ultra). Renovación cada 5 horas hasta el semanal." },
       { criterion: "Ventana de contexto publicada", left: "Hasta 1 millón de tokens en los modelos más recientes de los planes de pago; otros, 500.000 o 200.000.", right: "128.000 con AI Plus; 1 millón con AI Pro y AI Ultra." },
       { criterion: "Programación", left: "Claude Code está incluido en Pro, Max y Ultra y no en Free.", right: "No consta en las páginas leídas una herramienta de programación equivalente incluida en el plan." },

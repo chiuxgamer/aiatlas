@@ -21,6 +21,7 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
         <p className="mt-4 rounded-lg border border-rule bg-surface p-3 text-sm text-secondary">
           <strong className="text-ink">Tipo de análisis: documental.</strong> Información leída en páginas oficiales el {formatEditorialDate(profile.checked)}.
           AIAtlas no ha probado {name} con una cuenta propia. «No consta» significa que la página leída no lo indica, no que no exista.
+          {profile.corrected && <> <strong className="text-ink">Corregido el <time dateTime={profile.corrected.date}>{formatEditorialDate(profile.corrected.date)}</time>:</strong> {profile.corrected.scope}.</>}
         </p>
       </section>
 

@@ -6,6 +6,7 @@ import { ToolLogo } from "@/components/tool/tool-logo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { formatEditorialDate, newsroom } from "@/data/editorial";
 import { planPresets } from "@/data/subscription-plans";
+import { researchForTool } from "@/data/research";
 import { toolFacts } from "@/data/tool-facts";
 import { toolProfiles } from "@/data/tool-profiles";
 import { TrackedLink } from "@/components/tool/tracked-link";
@@ -138,6 +139,8 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
 
       )}
 
+      <ToolResearch slug={tool.slug} name={tool.name} />
+
       <nav aria-label="Seguir explorando" className="mt-12 border-t border-rule pt-6">
         <h2 className="text-xl font-semibold">Seguir explorando</h2>
         <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
@@ -157,5 +160,20 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
         </section>
       )}
     </article>
+  );
+}
+
+// Investigaciones propias que usan datos de esta herramienta: enlaces a análisis con método y fuentes, sin repetir su contenido.
+function ToolResearch({ slug, name }: { slug: string; name: string }) {
+  const pieces = researchForTool(slug);
+  if (!pieces.length) return null;
+  return (
+    <section aria-labelledby="investigaciones-ficha" className="mt-12 border-t border-rule pt-6">
+      <h2 id="investigaciones-ficha" className="text-xl font-semibold">{name} en las investigaciones de AIAtlas</h2>
+      <p className="mt-2 text-sm text-secondary">Análisis que comparan esta herramienta con otras con el mismo método y fuentes oficiales.</p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {pieces.map((piece) => <li key={piece.slug}><Link className="text-link" href={`/investigaciones/${piece.slug}`}>{piece.seoTitle}</Link></li>)}
+      </ul>
+    </section>
   );
 }

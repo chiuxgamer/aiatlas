@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/ui/json-ld";
 import { formatEditorialDate, newsroom } from "@/data/editorial";
-import { researchChecked, researchPieces } from "@/data/research";
+import { pricesRechecked, researchChecked, researchPieces } from "@/data/research";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -31,6 +31,7 @@ export default function ResearchIndexPage() {
         <h2 className="text-base font-semibold text-ink">Cómo se hacen</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>Datos leídos en páginas oficiales el <time dateTime={researchChecked}>{formatEditorialDate(researchChecked)}</time>. Las cifras se calculan a partir de esos datos, sin escribirlas a mano.</li>
+          <li>Las tarifas que más cambian (suscripciones y precios de API) se revalidaron el <time dateTime={pricesRechecked}>{formatEditorialDate(pricesRechecked)}</time>. Cada pieza indica qué se confirmó y qué no se pudo revalidar.</li>
           <li>Es análisis documental: AIAtlas no ha probado estas herramientas con una cuenta propia ni mide la calidad de sus resultados.</li>
           <li>Los importes en dólares se aproximan a euros con el tipo de referencia del BCE y no incluyen impuestos.</li>
           <li>Firma: <Link className="text-link" href={newsroom.href}>{newsroom.name}</Link>. Criterios en la <Link className="text-link" href="/politica-editorial#metodologia">metodología editorial</Link>.</li>

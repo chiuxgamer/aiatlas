@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/ui/json-ld";
 import { formatEditorialDate, newsroom } from "@/data/editorial";
-import { getResearch, researchPieces, type ResearchTable } from "@/data/research";
+import { getResearch, researchPieces, researchUpdated, type ResearchTable } from "@/data/research";
+import { tools as catalog } from "@/data/tools";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -32,7 +33,7 @@ export default async function ResearchPage({ params }: Props) {
         headline: piece.title,
         description: piece.description,
         mainEntityOfPage: url,
-        dateModified: piece.checked,
+        dateModified: researchUpdated(piece),
         author: { "@type": "Organization", name: newsroom.name, url: siteUrl + newsroom.href },
         publisher: { "@type": "Organization", name: "AIAtlas", url: siteUrl },
         citation: piece.sources.map(({ href }) => href),
@@ -54,6 +55,7 @@ export default async function ResearchPage({ params }: Props) {
       <p className="mt-4 text-lg text-secondary">{piece.description}</p>
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary">
         <span>Datos verificados el <time dateTime={piece.checked}>{formatEditorialDate(piece.checked)}</time></span>
+        {piece.rechecked && <span>Precios revalidados el <time dateTime={piece.rechecked.date}>{formatEditorialDate(piece.rechecked.date)}</time></span>}
         <Link href={newsroom.href} className="text-link">{newsroom.name}</Link>
         <Link href="/politica-editorial#metodologia" className="text-link">Metodología editorial</Link>
       </p>
@@ -68,6 +70,18 @@ export default async function ResearchPage({ params }: Props) {
       <section aria-labelledby="metodo" className="mt-10">
         <h2 id="metodo" className="text-2xl font-semibold">Método</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-secondary">{piece.method.map((item) => <li key={item}>{item}</li>)}</ul>
+        {piece.rechecked && (
+          <div className="mt-4 rounded-xl border border-rule bg-surface p-4 text-sm text-secondary">
+            <h3 className="font-semibold text-ink">Revalidación del {formatEditorialDate(piece.rechecked.date)}</h3>
+            <p className="mt-1">{piece.rechecked.summary}</p>
+            {piece.rechecked.notRechecked.length > 0 && (
+              <>
+                <p className="mt-2 font-semibold text-ink">No se pudo revalidar (se conserva el dato del {formatEditorialDate(piece.checked)}):</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5">{piece.rechecked.notRechecked.map((item) => <li key={item}>{item}</li>)}</ul>
+              </>
+            )}
+          </div>
+        )}
         <p className="mt-3 text-sm text-secondary">Las cifras de esta página se calculan automáticamente a partir de los datos verificados del catálogo de AIAtlas; si un dato de origen cambia, el cálculo se rehace con él.</p>
       </section>
 
@@ -75,6 +89,15 @@ export default async function ResearchPage({ params }: Props) {
         <h2 id="datos" className="text-2xl font-semibold">Datos</h2>
         {piece.tables.map((table, index) => <DataTable key={table.caption} table={table} id={`tabla-${index + 1}`} />)}
       </section>
+
+      {piece.example && (
+        <section aria-labelledby="ejemplo" className="mt-10 rounded-2xl border border-rule p-5 sm:p-7">
+          <h2 id="ejemplo" className="text-2xl font-semibold">Ejemplo reproducible</h2>
+          <h3 className="mt-2 font-semibold">{piece.example.title}</h3>
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-secondary">{piece.example.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+          <p className="mt-3 text-sm text-secondary">Puedes repetirlo con los precios de la tabla y la <Link className="text-link" href="/recursos/calculadora-suscripciones-ia">calculadora de suscripciones</Link>.</p>
+        </section>
+      )}
 
       <section aria-labelledby="limites" className="mt-10">
         <h2 id="limites" className="text-2xl font-semibold">Qué no se puede concluir</h2>
@@ -86,6 +109,16 @@ export default async function ResearchPage({ params }: Props) {
         <p className="mt-1">Consultadas el {formatEditorialDate(piece.checked)}. Si encuentras un dato desactualizado, escríbenos desde <Link className="text-link" href="/contacto">contacto y correcciones</Link>.</p>
         <ul className="mt-3 grid gap-1 sm:grid-cols-2">
           {piece.sources.map((source) => <li key={source.href} className="min-w-0 break-words"><a className="text-link" href={source.href} rel="noopener">{source.title}</a></li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="fichas" className="mt-10">
+        <h2 id="fichas" className="text-lg font-semibold">Fichas de las herramientas citadas ({piece.tools.length})</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          {piece.tools.map((slug) => {
+            const tool = catalog.find((item) => item.slug === slug);
+            return tool ? <li key={slug}><Link className="text-link" href={`/herramienta/${slug}`}>{tool.name}</Link></li> : null;
+          })}
         </ul>
       </section>
 

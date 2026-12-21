@@ -91,3 +91,11 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - Enlazadas desde el pie, `/recursos` y la portada.
 - Revisión de datos: retirada una afirmación sin fuente (escenarios por perfil), reescritos dos hallazgos de ecosistemas y uno de imagen por API para no mezclar unidades ni planes no verificados; precios unitarios con hasta cuatro decimales (antes «0,00 US$»); añadida la fuente de acceso de estudiantes a GitHub Copilot.
 - Verificación: `npm test` (con nuevas comprobaciones de las investigaciones), `tsc`, ESLint y `next build --webpack` correctos. Brave + axe a 375 y 1440 px en las 11 rutas, portada y recursos, sin violaciones ni desbordes. El build con Turbopack no resuelve `node_modules` enlazado desde el worktree; en el checkout principal no aplica.
+
+## Revalidación, integración y mejoras · 21 de diciembre de 2026 (misma rama, sin publicar)
+
+- Integrado `origin/main` (77e1957) en la rama con un merge local sin cambios de contenido: publicar sería un avance directo de `main`.
+- Tarifas volátiles revalidadas con fuentes oficiales y corregidas solo con prueba: API de imagen de Stability retirada, FLUX.1 [dev] fuera de la tabla de BFL, oferta de estudiantes de Mistral retirada y BCE 1,0707. Detalle en el [registro de pruebas](docs/FUENTES-Y-PRUEBAS.md).
+- Las investigaciones muestran qué se revalidó y qué no, un ejemplo de cálculo reproducible y enlaces a las fichas citadas; la de planes de pago añade una comparación homogénea (solo precio mensual simple). Las fichas de herramienta enlazan a las investigaciones que las citan. Las comparativas calculan el euro con el tipo compartido.
+- Campo `corrected` en perfiles para fechar correcciones parciales (FLUX, Stable Diffusion, Mistral) sin dar por releído el perfil entero; el sitemap usa esa fecha.
+- Lista de comprobación para publicar: [docs/PUBLICAR-INVESTIGACIONES.md](docs/PUBLICAR-INVESTIGACIONES.md).

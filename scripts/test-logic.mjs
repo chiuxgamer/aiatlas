@@ -49,6 +49,7 @@ assert.equal(new Set(planPresets.map((plan) => plan.id)).size, planPresets.lengt
 for (const [slug, profile] of Object.entries(toolProfiles)) {
   assert.ok(slugs.has(slug) && profile.slug === slug, `perfil sin ficha: ${slug}`);
   assert.ok(iso.test(profile.checked) && profile.sources.length >= 2, `perfil sin fuentes: ${slug}`);
+  if (profile.corrected) assert.ok(iso.test(profile.corrected.date) && profile.corrected.date >= profile.checked && profile.corrected.scope.length > 20, `corrección sin fecha o alcance: ${slug}`);
   assert.ok(profile.sources.every((source) => /^https:\/\//.test(source.href)), `fuente no https: ${slug}`);
   for (const alt of profile.alternatives) assert.ok(slugs.has(alt.slug), `alternativa inexistente ${slug} -> ${alt.slug}`);
   assert.ok(profile.verdict.length > 80 && profile.pending.length > 0, `perfil sin conclusión o sin pendientes: ${slug}`);
@@ -62,6 +63,10 @@ for (const slug of categorySlugs) assert.ok(categoryGuides[slug], `categoría si
 const last = priceSnapshots.at(-1);
 for (const plan of planPresets) assert.deepEqual(last.prices[plan.id], [plan.monthly, plan.currency], `instantánea desactualizada: ${plan.id}`);
 for (const change of priceChanges) assert.ok(last.prices[change.planId] && change.source, "cambio de precio sin plan o fuente");
+// Tarifas retiradas o sin fuente vigente (revalidación del 21-dic-2026): no deben volver a publicarse con precio.
+const retiredPlans = [["stable-diffusion", "Stable Image Core (API)"], ["stable-diffusion", "Stable Image Ultra (API)"], ["stable-diffusion", "SD 3.5 Large (API)"], ["flux", "FLUX.1 [dev] (API)"], ["mistral-ai", "Estudiantes Pro"]];
+for (const [slug, name] of retiredPlans) assert.ok(!toolProfiles[slug].plans.some((plan) => plan.name === name), `tarifa retirada publicada: ${slug} ${name}`);
+assert.ok(iso.test(fx.date) && fx.source.startsWith("https://www.ecb.europa.eu/"), "tipo de cambio sin fecha o fuente del BCE");
 // Conversión orientativa: 20 USD con el tipo del BCE.
 assert.equal(Math.round(usdToEur(20) * 100) / 100, Math.round((20 / fx.usdPerEur) * 100) / 100);
 assert.ok(usdToEur(20) > 18 && usdToEur(20) < 19);
@@ -84,7 +89,14 @@ for (const piece of researchPieces) {
   assert.ok(piece.method.length && piece.limitations.length && piece.findings.length && piece.tables.length, `investigación incompleta: ${piece.slug}`);
   for (const table of piece.tables) for (const row of table.rows) assert.equal(row.length, table.head.length, `fila descuadrada en ${piece.slug}: ${table.caption}`);
   for (const link of piece.related) assert.ok(internal.has(link.href), `enlace relacionado inexistente en ${piece.slug}: ${link.href}`);
-  const text = [...piece.findings, ...piece.tables.flatMap((table) => table.rows.flat())].join(" ");
+  for (const slug of piece.tools) assert.ok(slugs.has(slug), `herramienta citada sin ficha en ${piece.slug}: ${slug}`);
+  assert.equal(new Set(piece.tools).size, piece.tools.length, `herramientas repetidas en ${piece.slug}`);
+  if (piece.rechecked) {
+    assert.ok(iso.test(piece.rechecked.date) && piece.rechecked.date >= piece.checked, `revalidación con fecha inválida: ${piece.slug}`);
+    assert.ok(piece.rechecked.summary.length > 40, `revalidación sin resumen: ${piece.slug}`);
+  }
+  if (piece.example) assert.ok(piece.example.steps.length >= 2, `ejemplo incompleto: ${piece.slug}`);
+  const text = [...piece.findings, ...piece.tables.flatMap((table) => table.rows.flat()), ...(piece.example?.steps ?? [])].join(" ");
   assert.ok(!/NaN|undefined|Infinity|\b0,00 US\$/.test(text), `cálculo inválido en ${piece.slug}`);
   assert.ok(!banned.test([piece.title, piece.description, ...piece.findings].join(" ")), `superlativo en ${piece.slug}`);
 }

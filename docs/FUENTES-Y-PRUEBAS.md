@@ -145,3 +145,24 @@ Se contrastó el encabezado con fecha del proveedor y las afirmaciones principal
 Las portadas de estas noticias se cotejaron con el inventario de fotografías con licencia y sus atribuciones. Se mantuvieron las fotografías reales y el carácter ilustrativo. En las fichas, los ejercicios propuestos y los resultados ejecutados conservan sus etiquetas. Las capturas de la ficha de Gemini son `gemini-interfaz-publica.webp` (interfaz) y `gemini-ejercicio-pedidos.webp` (tabla ficticia de ejercicio propio). Su cubierta real es `gemini-google-escritorio.webp`, acreditada a [Kevin Bhagat](https://unsplash.com/photos/laptop-on-desk-edMu3cQKrho).
 
 La comprobación local conservó 139 canónicas. El rastreo verificó el acceso a la firma de Redacción y a la metodología desde todos los artículos, fichas y comparativas del sitemap. Se cotejaron las 26 imágenes editoriales referenciadas con el inventario. Aviso legal y privacidad renderizaron sus campos con datos ficticios. Brave y axe verificaron 46 rutas a 320 y 1440 px. Analytics se probó con el ID ficticio y terceros interceptados. Se comprobó que el consentimiento de publicidad queda denegado, que la cookie se configura con caducidad fija y que la retirada detiene la carga.
+
+## Revalidación de tarifas · 21 de diciembre de 2026
+
+Páginas oficiales leídas el 21-dic-2026 (texto servido y, cuando la página se genera con JavaScript, texto visible en Brave sin sesión). Solo se corrige lo que tiene prueba en la fuente oficial.
+
+| Resultado | Detalle | Fuente |
+| --- | --- | --- |
+| Sin cambios | Google AI Plus, Pro y Ultra (4,99 / 21,99 / 99,99 / 219,99 €; Ultra con límites de 5 y 20 veces los de Pro) | [Google](https://gemini.google/es/subscriptions/?gl=ES&hl=es) |
+| Sin cambios | ChatGPT Plus 20 USD; Claude Pro 20 (17 anual), Max 100, Ultra 200; ElevenLabs 6/22/99 USD | [OpenAI](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus) · [Claude](https://claude.com/pricing) · [ElevenLabs](https://elevenlabs.io/pricing) |
+| Sin cambios | Microsoft 365 Personal 10, Familia 13, Premium 22, Pro 110 € (ofertas del primer mes 7 y 15 €) | [Microsoft](https://www.microsoft.com/es-es/microsoft-copilot/for-individuals) |
+| Sin cambios | GitHub Copilot Pro 10, Pro+ 39, Max 100, Business 19 USD; Devin Pro 20, Max 200 USD | [GitHub](https://github.com/features/copilot/plans) · [Devin](https://devin.ai/pricing) |
+| Sin cambios | Primeros planes de pago y planes de equipo de 16 herramientas (Descript, Pika, HeyGen, Opus Clip, Bolt, v0, Tavily, Pinecone, Weaviate, Synthesia, Otter, Fireflies, Beautiful.ai, Jasper…) | Páginas de precios enlazadas en cada ficha |
+| Sin cambios | fal FLUX.1 [schnell] 0,003 USD por imagen de 1 MP; BFL FLUX 3 Image 1K 0,048, Klein 0,009, FLUX.2 [pro] 0,03 + 0,015, Kontext [pro] 0,04; Replicate flux-dev 0,025; Recraft V4.1 0,035 | [fal](https://fal.ai/pricing) · [BFL](https://bfl.ai/pricing) · [BFL docs](https://docs.bfl.ai/quick_start/pricing) · [Replicate](https://replicate.com/pricing) · [Recraft](https://www.recraft.ai/docs/api-reference/pricing) |
+| Sin cambios | AssemblyAI 0,21 / 0,15 / 0,30 USD por hora y 15 USD por millón de caracteres; Deepgram Nova-3 0,0043 y 0,0048 (promoción) USD por minuto, Aura-2 0,030 USD por mil caracteres | [AssemblyAI](https://www.assemblyai.com/pricing) · [Deepgram](https://deepgram.com/pricing) |
+| **Corregido** | Stability AI retiró su API de imagen (Core, Ultra, SD 3.5, edición y ampliación) el 10-dic-2026. Se retiran sus tarifas | [Notas de versión](https://docs.stability.ai/release-notes) |
+| **Corregido** | FLUX.1 [dev] ya no figura en la tabla de precios de Black Forest Labs. Se retira su tarifa en BFL (sigue en Replicate) | [BFL](https://bfl.ai/pricing) |
+| **Corregido** | Mistral ya no muestra «Estudiantes Pro» (5,99 USD); sus datos estructurados listan «Vibe Education» a 0 USD, sin confirmación en el texto visible. No se publica precio. Le Chat Pro pasa a llamarse Vibe Pro (14,99 USD) | [Mistral](https://mistral.ai/pricing) |
+| **Actualizado** | Tipo del BCE: 1,0707 USD por euro (21-dic-2026; antes 1,0856 del 2-dic). Todas las aproximaciones en euros se recalculan | [BCE](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml) |
+| Sin revalidar | Adobe Firefly (403), CapCut y Suno (precios de otro país según la conexión), MagicSchool (403), Perplexity (sin importes al cargar), Ideogram Plus (no muestra el importe), Lovable (muestra 25 € en vez de 25 USD) | Se conserva el dato anterior con su fecha |
+
+Verificación: `npm test`, `tsc`, ESLint y build con Webpack correctos; build con Turbopack correcto con `turbopack.root` temporal (no guardado). Brave + axe en 21 rutas a 375 px (CPU ×4 y red limitada) y 1440 px: sin violaciones, sin desbordes, CLS 0 y LCP local por debajo de 0,7 s.

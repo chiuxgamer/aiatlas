@@ -9,6 +9,8 @@ export type ToolProfile = {
   kind?: string;
   specifics?: ProfileSpecific[];
   checked: string;
+  /** Corrección parcial posterior (fecha y qué se revisó), sin implicar que se releyó todo el perfil. */
+  corrected?: { date: string; scope: string };
   does: string;
   forWho: string[];
   notFor: string[];

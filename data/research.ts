@@ -20,10 +20,17 @@ export type ResearchPiece = {
   limitations: string[];
   sources: { title: string; href: string }[];
   checked: string;
+  /** Fichas de herramienta citadas: sirven para enlazar en ambos sentidos. */
+  tools: string[];
+  /** Ejemplo de cálculo paso a paso, reproducible con los datos de la tabla. */
+  example?: { title: string; steps: string[] };
+  /** Revalidación posterior de las tarifas volátiles: fecha, alcance y lo que no se pudo confirmar. */
+  rechecked?: { date: string; summary: string; notRechecked: string[] };
   related: { label: string; href: string }[];
 };
 
 export const researchChecked = "2026-12-03";
+export const pricesRechecked = "2026-12-21";
 
 const eurFmt = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
 const usdFmt = new Intl.NumberFormat("es-ES", { style: "currency", currency: "USD" });
@@ -74,6 +81,9 @@ const sourcesFor = (slugs: string[], presetIds: string[] = []) => {
   for (const slug of slugs) for (const source of profile(slug).sources.slice(0, 2)) add(source.title, source.href);
   return list;
 };
+const rateText = String(fx.usdPerEur).replace(".", ",");
+const unique = (values: string[]) => [...new Set(values)];
+const toEurStep = (label: string, amountUsd: number) => `${label}: ${usdUnit(amountUsd)} ÷ ${rateText} = ${eur(usdToEur(amountUsd))}`;
 const fxNote = `Los importes en dólares se convierten con el tipo de referencia del BCE del ${fx.date} (${fx.usdPerEur} USD por euro). Es una aproximación: no incluye impuestos ni comisiones, y el proveedor aplica su propio cambio.`;
 const baseMethod = "Todos los datos proceden de páginas oficiales leídas el 3 de diciembre de 2026. Es un análisis documental: AIAtlas no ha probado estas herramientas con una cuenta propia.";
 const slugRelated = [
@@ -112,6 +122,18 @@ const annualCost: ResearchPiece = (() => {
       "Cada combinación suma el precio mensual de un plan de cada herramienta, tomado de la tabla de precios verificados de la calculadora de AIAtlas. Se usa facturación mensual: los descuentos por pago anual no se aplican.",
       fxNote,
     ],
+    tools: unique(stacks.flatMap((stack) => stack.ids.map((id) => preset(id).slug))),
+    example: (() => {
+      const stack = stackTotals[2];
+      return {
+        title: `Cómo sale el total de «${stack.name.toLowerCase()}»`,
+        steps: [
+          ...stack.ids.map((id) => preset(id).currency === "EUR" ? `${preset(id).tool} ${preset(id).plan}: ${original(id)} al mes, ya en euros` : toEurStep(`${preset(id).tool} ${preset(id).plan}`, preset(id).monthly)),
+          `Suma mensual: ${eur(stack.monthlyEur)}`,
+          `Por 12 meses: ${eur(stack.monthlyEur)} × 12 ≈ ${eur(stack.annualEur)} al año (el cálculo usa los importes sin redondear, por eso puede diferir en céntimos)`,
+        ],
+      };
+    })(),
     tables: [{
       caption: "Coste de cuatro combinaciones de herramientas",
       head: ["Combinación", "Planes incluidos (precio oficial mensual)", "Total al mes", "Total al año"],
@@ -130,6 +152,7 @@ const annualCost: ResearchPiece = (() => {
     ],
     sources: sourcesFor([], stacks.flatMap((stack) => stack.ids)),
     checked: researchChecked,
+    rechecked: { date: pricesRechecked, summary: "Precios de ChatGPT, Claude, ElevenLabs, GitHub Copilot, Devin, Google y Microsoft 365 revalidados sin cambios en sus páginas oficiales; el tipo de cambio se actualizó al del BCE de esa fecha.", notRechecked: ["Adobe Firefly Standard: la página oficial devolvió un error de acceso (403)", "CapCut Pro: la página muestra precios de otro país según la conexión, no los de España"] },
     related: [...slugRelated, { label: "Coste para estudiantes, autónomos y empresas", href: "/investigaciones/coste-ia-estudiantes-autonomos-empresas" }],
   };
 })();
@@ -190,6 +213,7 @@ const freePlans: ResearchPiece = (() => {
       "Se parte de las fichas verificadas que tienen un plan gratuito permanente. Para cada una se registran dos datos: si la página publica una cuota con cifra (por ejemplo, un número de mensajes o de créditos) y qué dicen las condiciones sobre el uso comercial en el plan gratuito.",
       "Regla de clasificación: «Para probar y uso personal» si las condiciones restringen el plan a uso personal o no comercial; «Utilizable en trabajo propio, con límites» si hay cuota con cifra y una licencia para uso personal o interno de empresa; «Comprobar antes de usarlo con clientes» en el resto, porque la página no aclara el uso comercial o no publica cuota.",
     ],
+    tools: freeOffers.map((offer) => offer.slug),
     tables: [{
       caption: "Planes gratuitos clasificados",
       head: ["Herramienta", "Plan gratuito", "Qué incluye (según la fuente)", "Cuota con cifra", "Uso comercial en el plan gratuito", "Clasificación"],
@@ -225,6 +249,9 @@ const paidVsFree: ResearchPiece = (() => {
   const over20 = items.filter((item) => item.monthlyUsd >= 20).length;
   const cheapest = sorted[0];
   const dearest = sorted[sorted.length - 1];
+  // Comparación homogénea: solo planes con precio mensual simple (sin facturación anual, puesto ni mínimo).
+  const monthlyOnly = sorted.filter((item) => item.basis === "mensual");
+  const monthlyMedian = median(monthlyOnly.map((item) => item.monthlyEur));
   return {
     slug: "plan-gratuito-o-de-pago-que-cambia",
     seoTitle: "Plan gratuito o de pago en IA: qué cambia y cuánto cuesta",
@@ -236,14 +263,29 @@ const paidVsFree: ResearchPiece = (() => {
       "Para cada herramienta con plan gratuito se toma el plan de pago más barato publicado y se convierte a euros por mes. La columna «base del precio» recoge cómo lo expresa la fuente (mensual, anual, por persona…), porque no siempre son importes comparables.",
       fxNote,
     ],
+    tools: freeOffers.map((offer) => offer.slug),
+    example: {
+      title: "Cómo se convierte cada precio",
+      steps: [
+        toEurStep(`${nameOf(cheapest.slug)} ${cheapest.paid}`, cheapest.monthlyUsd) + " al mes",
+        `Mediana de las ${items.length} herramientas: se ordenan los ${items.length} importes en euros y se toma la media de los dos centrales, ${eur(med)}`,
+        `Mediana de los ${monthlyOnly.length} planes de precio mensual simple: ${eur(monthlyMedian)}`,
+      ],
+    },
     tables: [{
       caption: "Primer plan de pago de cada herramienta, de menor a mayor precio",
       head: ["Herramienta", "Primer plan de pago", "Precio oficial", "Aproximado al mes en euros", "Base del precio", "Qué incluye el plan gratuito", "Qué añade el plan de pago (según la fuente)"],
       rows: sorted.map((item) => [nameOf(item.slug), item.paid, usd(item.monthlyUsd), eur(item.monthlyEur), item.basis, item.p.free[0], item.p.paid[0]]),
+    }, {
+      caption: "Comparación homogénea: solo planes con precio mensual simple",
+      head: ["Herramienta", "Primer plan de pago", "Precio oficial al mes", "Aproximado al mes en euros"],
+      rows: monthlyOnly.map((item) => [nameOf(item.slug), item.paid, usd(item.monthlyUsd), eur(item.monthlyEur)]),
+      note: "Se excluyen los precios con facturación anual, por persona o puesto y los mínimos mensuales, que no se pueden comparar en la misma base.",
     }],
     findings: [
       `El primer escalón de pago cuesta entre ${eur(cheapest.monthlyEur)} (${nameOf(cheapest.slug)}) y ${eur(dearest.monthlyEur)} (${nameOf(dearest.slug)}) al mes; la mediana es ${eur(med)}.`,
       `${cheap} de ${items.length} herramientas ofrecen su primer plan de pago por 10 USD al mes o menos y ${over20} lo ponen en 20 USD o más.`,
+      `Comparando solo los ${monthlyOnly.length} planes con precio mensual simple, el primer escalón va de ${eur(monthlyOnly[0].monthlyEur)} (${nameOf(monthlyOnly[0].slug)}) a ${eur(monthlyOnly[monthlyOnly.length - 1].monthlyEur)} (${nameOf(monthlyOnly[monthlyOnly.length - 1].slug)}), con una mediana de ${eur(monthlyMedian)}.`,
       "El salto entre gratuito y de pago casi nunca es solo «más de lo mismo»: la columna final muestra qué se añade en cada caso (más cuota, más modelos, uso comercial, colaboración).",
       "Antes de pasar a pago conviene agotar la cuota gratuita en una tarea real y comprobar cuánto te falta, en lugar de contratar por si acaso.",
     ],
@@ -254,6 +296,7 @@ const paidVsFree: ResearchPiece = (() => {
     ],
     sources: sourcesFor(freeOffers.map((offer) => offer.slug)),
     checked: researchChecked,
+    rechecked: { date: pricesRechecked, summary: "Primer plan de pago revalidado sin cambios en 16 de las 20 herramientas (GitHub Copilot, Claude, ElevenLabs, Descript, Pika, HeyGen, Opus Clip, Bolt, v0, Tavily, Pinecone, Weaviate, Devin Desktop, Synthesia, Otter y Fireflies).", notRechecked: ["Perplexity Pro: la página no mostró importes al cargarla", "Suno Pro: la página muestra la moneda local según la conexión", "MagicSchool Plus: la página devolvió un error de acceso (403)", "Lovable Pro: la página muestra 25 € con idioma español, no 25 USD; la moneda queda sin confirmar"] },
     related: [{ label: "Planes gratuitos que sirven para trabajar", href: "/investigaciones/planes-gratuitos-de-ia-que-sirven-para-trabajar" }, ...slugRelated],
   };
 })();
@@ -337,6 +380,7 @@ const commercialRights: ResearchPiece = (() => {
       "Se clasifica lo que dicen las condiciones leídas en una de ocho categorías: el usuario conserva o recibe la titularidad, el proveedor dice no reclamar la propiedad, licencia sin titularidad, licencia abierta, depende del modelo o del plan, titularidad de un tercero, licencia limitada a uso personal o no comercial, o no consta.",
       "«No consta» significa que no se pudo leer o que el texto leído no lo indica. No equivale a que esté permitido ni a que esté prohibido.",
     ],
+    tools: rights.map((row) => row.slug),
     tables: [{
       caption: "Titularidad del resultado y uso comercial según las condiciones oficiales",
       head: ["Herramienta", "Qué documentan las condiciones", "Dato relevante"],
@@ -414,6 +458,7 @@ const spanishSupport: ResearchPiece = (() => {
       "Se busca en las páginas oficiales leídas cualquier mención al español o a idiomas admitidos. Se distinguen tres niveles: el español figura en las fuentes; la herramienta se declara multilingüe sin nombrar el español; o no consta.",
       "No se mide la calidad en español: solo si el proveedor lo documenta. Una herramienta puede funcionar bien en español sin decirlo.",
     ],
+    tools: spanish.map((row) => row.slug),
     tables: [{
       caption: "Soporte del español documentado por el proveedor",
       head: ["Herramienta", "Nivel documentado", "Qué dice la fuente"],
@@ -467,6 +512,15 @@ const freeAlternatives: ResearchPiece = (() => {
       "El «ahorro» es el coste anual de la suscripción de referencia si se sustituye por completo. Es un máximo teórico: una opción gratuita casi nunca cubre lo mismo.",
       fxNote,
     ],
+    tools: unique(["chatgpt", "github-copilot", "otter-ai", "ideogram", "pinecone", ...groups.flatMap((group) => group.alts.map((alt) => alt.slug))]),
+    example: (() => {
+      const group = groups[2];
+      const monthly = usdAmount("otter-ai", "Pro");
+      return {
+        title: `Cómo se calcula el coste anual de referencia en «${group.need.toLowerCase()}»`,
+        steps: [toEurStep(`${group.refLabel}`, monthly) + " al mes", `Por 12 meses: ${eur(group.refAnnualEur)} al año, el máximo que te ahorrarías si una opción gratuita lo sustituyera del todo`],
+      };
+    })(),
     tables: [{
       caption: "Opciones gratuitas frente a la suscripción de referencia",
       head: ["Necesidad", "Suscripción de referencia", "Coste anual de la referencia", "Alternativa gratuita", "Qué incluye gratis (según la fuente)", "Limitación documentada"],
@@ -485,14 +539,13 @@ const freeAlternatives: ResearchPiece = (() => {
     ],
     sources: sourcesFor(["claude", "perplexity", "github-copilot", "windsurf", "cline", "otter-ai", "fireflies-ai", "ideogram", "stable-diffusion", "pinecone", "weaviate"], ["chatgpt-plus", "copilot-pro"]),
     checked: researchChecked,
+    rechecked: { date: pricesRechecked, summary: "Precios de referencia de ChatGPT Plus, GitHub Copilot Pro, Otter Pro y Pinecone Standard revalidados sin cambios.", notRechecked: ["Ideogram Plus: la página ya no muestra el importe de la suscripción, solo los créditos incluidos; se conserva el dato del 3 de diciembre"] },
     related: [...slugRelated, { label: "Planes gratuitos que sirven para trabajar", href: "/investigaciones/planes-gratuitos-de-ia-que-sirven-para-trabajar" }],
   };
 })();
 
 // ───────── 6. Estudiantes, autónomos y empresas ─────────
 const personas: ResearchPiece = (() => {
-  const studentPaid = usdAmount("mistral-ai", "Estudiantes Pro");
-  const studentAnnual = usdToEur(studentPaid) * 12;
   const freelanceContent = ["claude-pro", "elevenlabs-starter", "firefly-standard"];
   const freelanceDev = ["claude-pro", "copilot-pro"];
   const contentMonthly = sum(freelanceContent.map(presetEur));
@@ -527,16 +580,24 @@ const personas: ResearchPiece = (() => {
       "Se usa el precio por puesto que publica cada fuente, sin descuentos por volumen ni impuestos, porque no se publican de forma comparable.",
       fxNote,
     ],
+    tools: unique(["claude", "grammarly", "github-copilot", "chatgpt", ...[...freelanceContent, ...freelanceDev].map((id) => preset(id).slug), ...teamPlans.map((plan) => plan.slug)]),
+    example: (() => {
+      const row = teamRows[0];
+      const totalUsd = row.seatUsd * seats * 12;
+      return {
+        title: `Cómo sale el coste anual de ${nameOf(row.slug)} ${row.plan} para ${seats} puestos`,
+        steps: [`${usdUnit(row.seatUsd)} por puesto y mes × ${seats} puestos × 12 meses = ${usd(totalUsd)}`, toEurStep("En euros", totalUsd) + " al año, sin impuestos ni descuentos por volumen"],
+      };
+    })(),
     tables: [
       {
         caption: "Estudiante",
         head: ["Opción", "Precio oficial", "Coste anual aproximado"],
         rows: [
           ["Plan gratuito (Claude Free, Grammarly Free, GitHub Copilot Free)", "Gratis", eur(0)],
-          [`Mistral · Estudiantes Pro (${planOf("mistral-ai", "Estudiantes Pro").note ?? "estudiantes verificados"})`, `${usd(studentPaid)} al mes`, eur(studentAnnual)],
           ["Referencia: ChatGPT Plus", `${original("chatgpt-plus")} al mes`, eur(presetEur("chatgpt-plus") * 12)],
         ],
-        note: "GitHub Copilot ofrece además acceso gratuito a estudiantes verificados.",
+        note: "GitHub Copilot ofrece además acceso gratuito a estudiantes verificados. Mistral anunciaba el 3 de diciembre un plan para estudiantes a 5,99 USD; el 21 de diciembre su tabla de precios ya no lo muestra, así que no se incluye.",
       },
       {
         caption: "Autónomo",
@@ -554,7 +615,7 @@ const personas: ResearchPiece = (() => {
       },
     ],
     findings: [
-      `Un estudiante puede trabajar con ${eur(0)} al año si se queda en los planes gratuitos, o con ${eur(studentAnnual)} si contrata el plan para estudiantes, frente a ${eur(presetEur("chatgpt-plus") * 12)} de la referencia general.`,
+      `Un estudiante puede trabajar con ${eur(0)} al año si se queda en los planes gratuitos y en el acceso para estudiantes de GitHub Copilot, frente a ${eur(presetEur("chatgpt-plus") * 12)} al año de la suscripción de referencia.`,
       `Un autónomo que crea contenido paga unos ${eur(contentMonthly * 12)} al año con tres herramientas; si programa, unos ${eur(devMonthly * 12)} con dos.`,
       `Para diez puestos, una sola herramienta de equipo cuesta entre ${eur(cheapTeam.annualEur)} y ${eur(dearTeam.annualEur)} al año (${nameOf(cheapTeam.slug)} frente a ${nameOf(dearTeam.slug)}), una diferencia de ${(dearTeam.annualEur / cheapTeam.annualEur).toFixed(1).replace(".", ",")} veces.`,
     ],
@@ -568,6 +629,7 @@ const personas: ResearchPiece = (() => {
       ...profile("github-copilot").sources.filter((source) => source.href.includes("set-up-for-students")),
     ],
     checked: researchChecked,
+    rechecked: { date: pricesRechecked, summary: "Precios de Claude, ElevenLabs, GitHub Copilot (Pro y Business), ChatGPT, Mistral Team, Otter, Fireflies, Beautiful.ai, Bolt, Descript y Jasper revalidados sin cambios. Se retiró el plan de estudiantes de Mistral, que ya no figura en su tabla de precios.", notRechecked: ["Adobe Firefly Standard: la página oficial devolvió un error de acceso (403)"] },
     related: [slugRelated[0], { label: "Cuánto cuesta al año trabajar con IA", href: "/investigaciones/coste-anual-de-trabajar-con-ia" }],
   };
 })();
@@ -579,7 +641,7 @@ const ecosystems: ResearchPiece = (() => {
     { name: "Microsoft (365 y Copilot)", ids: ["m365-personal", "m365-familia", "m365-premium", "m365-pro"] },
     { name: "OpenAI (ChatGPT)", ids: ["chatgpt-plus"] },
     { name: "Anthropic (Claude)", ids: ["claude-pro", "claude-max", "claude-ultra"] },
-    { name: "Mistral (Le Chat)", ids: ["mistral-pro"] },
+    { name: "Mistral (Vibe)", ids: ["mistral-pro"] },
   ];
   const summary = groups.map((group) => {
     const eurs = group.ids.map(presetEur);
@@ -592,7 +654,7 @@ const ecosystems: ResearchPiece = (() => {
   const list = (items: { name: string }[]) => items.map((item) => item.name).join(", ");
   return {
     slug: "ecosistemas-de-ia-comparados-por-precio",
-    seoTitle: "Precios de Gemini, Microsoft 365, ChatGPT, Claude y Le Chat",
+    seoTitle: "Precios de Gemini, Microsoft 365, ChatGPT, Claude y Mistral",
     title: "Cinco ecosistemas de IA comparados por precio: de la entrada al plan más alto",
     description: "Precio de entrada y de techo de los planes de Google, Microsoft, OpenAI, Anthropic y Mistral, en euros al mes y al año.",
     question: "¿Cuánto cuesta entrar y cuánto cuesta llegar al plan más alto en cada gran ecosistema de IA?",
@@ -602,6 +664,11 @@ const ecosystems: ResearchPiece = (() => {
       "Los ecosistemas no son equivalentes: Microsoft 365 incluye aplicaciones de ofimática, Google incluye almacenamiento y otros servicios, y los demás son sobre todo asistentes de chat. Se compara el precio, no el contenido.",
       fxNote,
     ],
+    tools: unique(groups.flatMap((group) => group.ids.map((id) => preset(id).slug))),
+    example: {
+      title: `Cómo se calcula el rango de ${widest.name}`,
+      steps: [`Plan de entrada: ${eur(widest.entry)} al mes; plan más alto: ${eur(widest.top)} al mes`, `${eur(widest.top)} ÷ ${eur(widest.entry)} = ${(widest.top / widest.entry).toFixed(1).replace(".", ",")} veces`],
+    },
     tables: [
       {
         caption: "Rango de precios por ecosistema",
@@ -622,11 +689,12 @@ const ecosystems: ResearchPiece = (() => {
     ],
     limitations: [
       "Solo se comparan precios publicados; no se mide el rendimiento de los modelos ni los límites de uso de cada plan.",
-      "Google publica dos importes para su plan Ultra; ambos figuran en el detalle.",
+      "Google publica dos importes para su plan Ultra, con límites de uso de 5 y 20 veces los de AI Pro; ambos figuran en el detalle.",
       "Los precios cambian con frecuencia y varían por país; los de Google y Microsoft son los de España.",
     ],
     sources: sourcesFor([], groups.flatMap((group) => group.ids)),
     checked: researchChecked,
+    rechecked: { date: pricesRechecked, summary: "Los 13 planes de la tabla se revalidaron sin cambios de precio en las páginas oficiales de Google, Microsoft, OpenAI, Anthropic y Mistral. Mistral presenta ahora su asistente como Vibe.", notRechecked: [] },
     related: [...slugRelated, { label: "Cuánto cuesta al año trabajar con IA", href: "/investigaciones/coste-anual-de-trabajar-con-ia" }],
   };
 })();
@@ -636,15 +704,11 @@ const imageApi: ResearchPiece = (() => {
   const items: { slug: string; plan: string; unit: string }[] = [
     { slug: "fal-ai", plan: "FLUX.1 [schnell] (API)", unit: "megapíxel" },
     { slug: "flux", plan: "FLUX 3 Image Klein (API) 1K", unit: "imagen" },
-    { slug: "flux", plan: "FLUX.1 [dev] (API)", unit: "imagen" },
     { slug: "replicate", plan: "flux-dev (modelo público)", unit: "imagen de salida" },
     { slug: "flux", plan: "FLUX.2 [pro] (API)", unit: "primer megapíxel" },
-    { slug: "stable-diffusion", plan: "Stable Image Core (API)", unit: "imagen" },
     { slug: "recraft", plan: "API V4.1 (imagen)", unit: "imagen" },
     { slug: "flux", plan: "FLUX.1 Kontext [pro] (API)", unit: "imagen" },
     { slug: "flux", plan: "FLUX 3 Image (API) 1K", unit: "imagen" },
-    { slug: "stable-diffusion", plan: "SD 3.5 Large (API)", unit: "imagen" },
-    { slug: "stable-diffusion", plan: "Stable Image Ultra (API)", unit: "imagen" },
   ];
   const priced = items.map((item) => {
     const price = usdAmount(item.slug, item.plan);
@@ -656,9 +720,9 @@ const imageApi: ResearchPiece = (() => {
   const perMp = priced.filter((item) => item.unit.includes("megapíxel"));
   return {
     slug: "coste-de-generar-imagenes-por-api",
-    seoTitle: "Coste de generar imágenes por API: 11 tarifas",
-    title: "Cuánto cuesta generar imágenes por API: coste por mil imágenes en once tarifas",
-    description: "Precio por imagen y por mil imágenes de once tarifas de API de generación de imagen, calculado con los precios oficiales.",
+    seoTitle: "Coste de generar imágenes por API: 7 tarifas vigentes",
+    title: "Cuánto cuesta generar imágenes por API: coste por mil imágenes en siete tarifas",
+    description: "Precio por imagen y por mil imágenes de siete tarifas vigentes de API de imagen, con precios oficiales revalidados el 21 de diciembre de 2026.",
     question: "¿Cuánto cuesta producir mil imágenes con cada tarifa de API de imagen documentada?",
     method: [
       baseMethod,
@@ -666,6 +730,24 @@ const imageApi: ResearchPiece = (() => {
       "El coste por mil es comparable solo entre tarifas con la misma unidad. Las de megapíxel dependen del tamaño de la imagen.",
       fxNote,
     ],
+    tools: unique([...items.map((item) => item.slug), "stable-diffusion"]),
+    example: (() => {
+      const klein = usdAmount("flux", "FLUX 3 Image Klein (API) 1K");
+      const proFirst = usdAmount("flux", "FLUX.2 [pro] (API)");
+      const extraMatch = planOf("flux", "FLUX.2 [pro] (API)").note?.match(/adicional ([\d,]+)/);
+      const proExtra = extraMatch ? Number(extraMatch[1].replace(",", ".")) : undefined;
+      return {
+        title: "Dos encargos calculados con las tarifas de la tabla",
+        steps: [
+          `1.000 imágenes a 1K con FLUX 3 Image Klein: ${usdUnit(klein)} × 1.000 = ${usd(klein * 1000)}`,
+          toEurStep("En euros", klein * 1000),
+          ...(proExtra !== undefined ? [
+            `500 imágenes de 2 megapíxeles con FLUX.2 [pro]: (${usdUnit(proFirst)} del primer megapíxel + ${usdUnit(proExtra)} del segundo) × 500 = ${usd((proFirst + proExtra) * 500)}`,
+            toEurStep("En euros", (proFirst + proExtra) * 500),
+          ] : []),
+        ],
+      };
+    })(),
     tables: [{
       caption: "Coste de mil unidades por tarifa, de menor a mayor",
       head: ["Herramienta", "Tarifa", "Unidad de cobro", "Precio por unidad", "Mil unidades (USD)", "Mil unidades (aprox. euros)"],
@@ -675,8 +757,8 @@ const imageApi: ResearchPiece = (() => {
     findings: [
       `Entre las ${perImage.length} tarifas que cobran por imagen, mil imágenes cuestan de ${usd(low.per1000)} (${nameOf(low.slug)}, ${low.plan}) a ${usd(high.per1000)} (${nameOf(high.slug)}, ${high.plan}): ${(high.price / low.price).toFixed(1).replace(".", ",")} veces más.`,
       `${perMp.length} tarifas cobran por megapíxel (${perMp.map((item) => `${item.plan}, ${usdUnit(item.price)}`).join("; ")}): su coste depende del tamaño de cada imagen y no se compara con las anteriores.`,
-      `Dentro de una misma familia, la tarifa de entrada y la más alta se diferencian mucho: en FLUX, ${usd(usdAmount("flux", "FLUX 3 Image Klein (API) 1K") * 1000)} frente a ${usd(usdAmount("flux", "FLUX 3 Image (API) 1K") * 1000)} por mil imágenes.`,
-      "Un mismo modelo puede tener precios distintos según el proveedor que lo aloja: compara la tarifa de FLUX.1 [dev] en el proveedor del modelo y en las plataformas que lo alojan.",
+      `Fuera de la API de Black Forest Labs, las tarifas por imagen documentadas son ${perImage.filter((item) => item.slug !== "flux").map((item) => `${nameOf(item.slug)} (${item.plan}): ${usd(item.per1000)} por mil`).join("; ")}.`,
+      "Stability AI retiró su API de imagen (Stable Image Core, Ultra y Stable Diffusion 3.5) el 10 de diciembre de 2026, según sus notas de versión: sus tarifas ya no figuran aquí. Si la usabas, tendrás que migrar a otro proveedor o autoalojar los pesos.",
       "El coste de la API es solo una parte: la licencia de uso comercial del modelo puede cambiar según el nivel contratado.",
     ],
     limitations: [
@@ -684,8 +766,9 @@ const imageApi: ResearchPiece = (() => {
       "Las tarifas por megapíxel y por imagen no son directamente comparables.",
       "No se incluyen impuestos, costes de infraestructura propia ni descuentos por volumen.",
     ],
-    sources: sourcesFor(["fal-ai", "flux", "replicate", "stable-diffusion", "recraft"]),
+    sources: sourcesFor(["fal-ai", "flux", "replicate", "recraft", "stable-diffusion"]),
     checked: researchChecked,
+    rechecked: { date: pricesRechecked, summary: "Las siete tarifas se revalidaron sin cambios. Se retiraron cuatro de la versión del 3 de diciembre: las tres de Stability AI, cuya API de imagen dejó de funcionar el 10 de diciembre, y FLUX.1 [dev] en la API de Black Forest Labs, que ya no figura en su tabla de precios (sigue disponible en Replicate).", notRechecked: [] },
     related: [{ label: "Calculadora de coste de tokens", href: "/recursos/calculadora-coste-tokens" }, { label: "Derechos de uso comercial", href: "/investigaciones/derechos-de-uso-comercial-herramientas-ia" }],
   };
 })();
@@ -721,6 +804,11 @@ const transcriptionApi: ResearchPiece = (() => {
       "Whisper es un modelo abierto con licencia MIT: no tiene tarifa, pero ejecutarlo tiene un coste de hardware y electricidad que no se calcula aquí.",
       fxNote,
     ],
+    tools: ["assemblyai", "deepgram", "whisper"],
+    example: {
+      title: "Cómo sale el coste de cien horas con Deepgram",
+      steps: [`${usdUnit(deepgramMin)} por minuto × 60 = ${usdUnit(deepgramHour)} por hora`, `${usdUnit(deepgramHour)} × 100 horas = ${usd(deepgramHour * 100)}`, toEurStep("En euros", deepgramHour * 100)],
+    },
     tables: [
       {
         caption: "Transcripción: coste por hora, cien y mil horas",
@@ -749,6 +837,7 @@ const transcriptionApi: ResearchPiece = (() => {
     ],
     sources: sourcesFor(["assemblyai", "deepgram", "whisper"]),
     checked: researchChecked,
+    rechecked: { date: pricesRechecked, summary: "Las tarifas de AssemblyAI y Deepgram se revalidaron sin cambios. La de Deepgram en streaming sigue siendo promocional (antes 0,0077 USD por minuto) y puede volver a su precio anterior.", notRechecked: [] },
     related: [{ label: "Español en herramientas de IA", href: "/investigaciones/espanol-en-herramientas-de-ia-que-documentan" }, { label: "Calculadora de coste de tokens", href: "/recursos/calculadora-coste-tokens" }],
   };
 })();
@@ -758,3 +847,5 @@ export const researchPieces: ResearchPiece[] = [
 ];
 
 export const getResearch = (slug: string) => researchPieces.find((piece) => piece.slug === slug);
+export const researchForTool = (slug: string) => researchPieces.filter((piece) => piece.tools.includes(slug));
+export const researchUpdated = (piece: ResearchPiece) => piece.rechecked?.date ?? piece.checked;

@@ -14,12 +14,12 @@ import { planPresets } from "@/data/subscription-plans";
 import { toolFacts } from "@/data/tool-facts";
 import { toolProfiles } from "@/data/tool-profiles";
 import { toolReviews } from "@/data/tool-reviews";
-import { researchChecked, researchPieces } from "@/data/research";
+import { researchPieces, researchUpdated } from "@/data/research";
 
 // lastModified solo se informa cuando hay una fecha real de revisión del contenido; el resto de páginas no declara fecha.
 const latest = (dates: (string | undefined)[]) => dates.filter((date): date is string => Boolean(date)).sort().at(-1);
 const toolDate = (slug: string) => latest([
-  toolGuides[slug]?.checked, toolProfiles[slug]?.checked, toolFacts[slug]?.checked, toolReviews[slug]?.checked,
+  toolGuides[slug]?.checked, toolProfiles[slug]?.checked, toolProfiles[slug]?.corrected?.date, toolFacts[slug]?.checked, toolReviews[slug]?.checked,
   ...planPresets.filter((plan) => plan.slug === slug).map((plan) => plan.checked),
 ]);
 const editorialUpdate = "2026-12-03";
@@ -41,8 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const dated = (path: string) => {
     if (path.startsWith("/categorias/") || path.startsWith("/rankings/")) return editorialUpdate;
     if (path.startsWith("/comparativas/")) return comparisonGuides[path.split("/")[2]]?.checked;
-    if (path === "/investigaciones") return researchChecked;
-    if (path.startsWith("/investigaciones/")) return researchPieces.find(({ slug }) => slug === path.split("/")[2])?.checked;
+    if (path === "/investigaciones") return latest(researchPieces.map(researchUpdated));
+    if (path.startsWith("/investigaciones/")) { const piece = researchPieces.find(({ slug }) => slug === path.split("/")[2]); return piece && researchUpdated(piece); }
     if (path === "/recursos/calculadora-suscripciones-ia") return latest(planPresets.map((plan) => plan.checked));
   };
   return [

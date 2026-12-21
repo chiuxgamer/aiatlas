@@ -165,6 +165,7 @@ export const apiProfiles: Record<string, ToolProfile> = {
   },
   "mistral-ai": {
     slug: "mistral-ai", checked, kind: "Modelos y API europeos",
+    corrected: { date: "2026-12-21", scope: "precios de Pro y Team revalidados; la oferta para estudiantes ya no figura en la tabla de precios" },
     does: "Ofrece modelos de lenguaje con API de pago por millón de tokens y el asistente Vibe en planes de pago. Algunos modelos abiertos pueden autoalojarse, con licencia distinta para uso comercial.",
     forWho: ["Empresas que quieren una API de modelos con contrato comercial y opt-out de entrenamiento", "Desarrolladores que programan desde terminal con la línea de comandos de Vibe"],
     notFor: ["Quien necesite un contrato de consumidor para API sin revisar los términos comerciales", "Quien necesite precios de API en euros publicados en estas páginas: no se leyeron"],
@@ -172,7 +173,6 @@ export const apiProfiles: Record<string, ToolProfile> = {
     plans: [
       { name: "Pro (Vibe y Le Chat)", usd: 14.99, period: "mes", note: "Excluye impuestos" },
       { name: "Team (Vibe y Le Chat)", usd: 24.99, period: "usuario y mes", note: "Excluye impuestos" },
-      { name: "Estudiantes Pro", usd: 5.99, period: "mes", note: "Estudiantes verificados; hasta 12 meses" },
     ],
     priceNote: "Precios visibles en dólares; las suscripciones excluyen impuestos. La API se factura por uso y los pagos no se reembolsan (cláusula 10.2). Un ejemplo de la FAQ: Mistral Large a 0,5 USD por millón de tokens de entrada y 1,5 de salida.",
     free: ["Plan gratuito: acceso limitado a Vibe, con mensajes, búsquedas web y sesiones de programación limitadas", "Generación y edición de imagen básica y más de 100 conectores", "No consta prueba gratuita de API"],
@@ -193,7 +193,7 @@ export const apiProfiles: Record<string, ToolProfile> = {
       { label: "SDK y compatibilidad", value: "Documentación aparte (no leída); Enterprise con SLA personalizado" },
     ],
     verdict: "Si tu caso es un asistente de uso personal, Free o Pro cubren el uso básico. Si tu caso es una API para un producto, rigen los términos comerciales y el DPA, que conviene revisar antes. Si manejas datos regulados, pide el centro de confianza y las certificaciones.",
-    pending: ["Precio en euros (la pestaña de euros no se leyó)", "Límites de la API y precios de modelos de laboratorio", "Términos de consumidor (Free y Pro), centro de confianza y documentación no leídos"],
+    pending: ["Oferta para estudiantes: el 3-dic-2026 figuraba «Estudiantes Pro» a 5,99 USD; el 21-dic-2026 la tabla visible ya no la muestra y los datos estructurados de la página listan «Vibe Education» a 0 USD para estudiantes verificados (hasta 12 meses). Sin confirmarlo en el texto visible, no se publica precio", "Precio en euros (la pestaña de euros no se leyó)", "Límites de la API y precios de modelos de laboratorio", "Términos de consumidor (Free y Pro), centro de confianza y documentación no leídos"],
     sources: [s("Mistral · Precios", "https://mistral.ai/pricing"), s("Mistral · Centro legal", "https://legal.mistral.ai/terms"), s("Mistral · Términos comerciales", "https://legal.mistral.ai/terms/commercial-terms-of-service")],
   },
   tavily: {
