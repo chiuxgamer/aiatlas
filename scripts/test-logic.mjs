@@ -204,6 +204,12 @@ assert.ok(mjGuide.sources.filter((source) => !source.supplied).every(({ href }) 
 assert.ok(!toolFacts.midjourney && !/wikipedia/i.test(JSON.stringify([midjourney, catalog.find(({ slug }) => slug === "midjourney")])), "Midjourney sigue dependiendo de Wikipedia");
 assert.ok(!planPresets.some(({ slug }) => slug === "midjourney" || slug === "leonardo"), "precios sin comprobar en la calculadora");
 
+const rightsPiece = researchPieces.find(({ slug }) => slug === "derechos-de-uso-comercial-herramientas-ia");
+const rightsCounts = {};
+for (const row of rightsPiece.tables[0].rows) rightsCounts[row[1]] = (rightsCounts[row[1]] ?? 0) + 1;
+const noConsta = rightsCounts["No consta en las páginas leídas"];
+assert.equal(rightsPiece.findings.join(" ").includes("Es la categoría más frecuente"), noConsta === Math.max(...Object.values(rightsCounts)), "la investigación afirma una categoría más frecuente que no lo es");
+
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
 assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));

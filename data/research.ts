@@ -391,7 +391,7 @@ const commercialRights: ResearchPiece = (() => {
     }],
     findings: [
       `En ${get("cedido")} de ${total} herramientas las condiciones atribuyen al usuario la titularidad del resultado, y en ${get("sin-reclamo")} más el proveedor solo dice no reclamar la propiedad, lo que no es lo mismo que cederla.`,
-      `En ${noReply} de ${total} herramientas no pudimos documentar la titularidad del resultado. Es la categoría más frecuente: antes de usar el resultado con clientes, hay que leer las condiciones del proveedor.`,
+      `En ${noReply} de ${total} herramientas no pudimos documentar la titularidad del resultado.${noReply === Math.max(...counts.values()) ? " Es la categoría más frecuente." : ""} Antes de usar el resultado con clientes, hay que leer las condiciones del proveedor.`,
       `${get("restringido")} herramientas limitan su licencia a uso personal o interno, lo que puede no cubrir la entrega a terceros.`,
       "Los planes gratuitos suelen llevar más restricciones que los de pago: en varias herramientas el uso comercial solo se concede en los planes de pago.",
       "Esta investigación no es asesoramiento jurídico. Si el uso comercial es importante para tu negocio, lee las condiciones y consulta con un profesional.",
