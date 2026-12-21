@@ -65,4 +65,28 @@ for (const change of priceChanges) assert.ok(last.prices[change.planId] && chang
 // Conversión orientativa: 20 USD con el tipo del BCE.
 assert.equal(Math.round(usdToEur(20) * 100) / 100, Math.round((20 / fx.usdPerEur) * 100) / 100);
 assert.ok(usdToEur(20) > 18 && usdToEur(20) < 19);
+// Investigaciones: rutas únicas, títulos cortos y únicos, fuentes https, fecha real y enlaces internos existentes.
+const { researchPieces, researchChecked } = await import("../data/research.ts");
+const { resources: resourceList } = await import("../data/resources.ts");
+assert.equal(researchPieces.length, 10, "deben existir diez investigaciones");
+const researchSlugs = new Set(researchPieces.map((piece) => piece.slug));
+assert.equal(researchSlugs.size, researchPieces.length, "slugs de investigación duplicados");
+assert.equal(new Set(researchPieces.map((piece) => piece.seoTitle)).size, researchPieces.length, "títulos SEO duplicados");
+assert.equal(new Set(researchPieces.map((piece) => piece.description)).size, researchPieces.length, "descripciones duplicadas");
+assert.ok(iso.test(researchChecked), "fecha de investigación inválida");
+const internal = new Set([...resourceList.map(({ href }) => href), ...[...researchSlugs].map((slug) => `/investigaciones/${slug}`)]);
+for (const piece of researchPieces) {
+  assert.ok(/^[a-z0-9-]+$/.test(piece.slug), `slug inválido: ${piece.slug}`);
+  assert.ok(piece.seoTitle.length <= 60, `título SEO largo: ${piece.slug}`);
+  assert.ok(piece.description.length >= 90 && piece.description.length <= 160, `descripción fuera de rango: ${piece.slug}`);
+  assert.ok(iso.test(piece.checked) && piece.sources.length >= 2, `investigación sin fecha o fuentes: ${piece.slug}`);
+  assert.ok(piece.sources.every((source) => /^https:\/\//.test(source.href)), `fuente no https: ${piece.slug}`);
+  assert.ok(piece.method.length && piece.limitations.length && piece.findings.length && piece.tables.length, `investigación incompleta: ${piece.slug}`);
+  for (const table of piece.tables) for (const row of table.rows) assert.equal(row.length, table.head.length, `fila descuadrada en ${piece.slug}: ${table.caption}`);
+  for (const link of piece.related) assert.ok(internal.has(link.href), `enlace relacionado inexistente en ${piece.slug}: ${link.href}`);
+  const text = [...piece.findings, ...piece.tables.flatMap((table) => table.rows.flat())].join(" ");
+  assert.ok(!/NaN|undefined|Infinity|\b0,00 US\$/.test(text), `cálculo inválido en ${piece.slug}`);
+  assert.ok(!banned.test([piece.title, piece.description, ...piece.findings].join(" ")), `superlativo en ${piece.slug}`);
+}
+
 console.log("ok");

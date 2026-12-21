@@ -83,3 +83,11 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - Sitemap con `lastModified` solo cuando hay fecha real. Metadescripciones recortadas.
 - Verificación: tests, tsc, eslint y build correctos; Brave/Playwright en 19 rutas a 375 y 1440 px sin violaciones axe ni desbordes (se corrigió un desborde móvil en las fichas con tabla de precios).
 - Pendiente: ~59 fichas finas, noticias con contexto, 10 títulos de 66–70 caracteres, datos legales (municipio, CP), propiedad de Analytics, estado de AdSense (panel no cargó). Candidatas en `private-seo/CANDIDATAS-NOINDEX-FUSION-2026-12-03.md`.
+
+## Rutas de investigaciones · 21 de diciembre de 2026 (rama `seo/research-pages-20261221`, sin publicar)
+
+- Nuevas `/investigaciones` y diez fichas `/investigaciones/[slug]` generadas desde `data/research.ts`: pregunta, hallazgos, método, tablas completas, límites, fuentes oficiales con fecha de verificación (3-dic-2026), JSON-LD `Article` y `BreadcrumbList`, y enlaces internos. Slug inexistente devuelve 404 (`dynamicParams = false`).
+- Títulos SEO propios de 60 caracteres o menos y descripciones únicas. Sitemap con las 11 rutas y `lastModified` igual a la fecha real de verificación (154 URL en total).
+- Enlazadas desde el pie, `/recursos` y la portada.
+- Revisión de datos: retirada una afirmación sin fuente (escenarios por perfil), reescritos dos hallazgos de ecosistemas y uno de imagen por API para no mezclar unidades ni planes no verificados; precios unitarios con hasta cuatro decimales (antes «0,00 US$»); añadida la fuente de acceso de estudiantes a GitHub Copilot.
+- Verificación: `npm test` (con nuevas comprobaciones de las investigaciones), `tsc`, ESLint y `next build --webpack` correctos. Brave + axe a 375 y 1440 px en las 11 rutas, portada y recursos, sin violaciones ni desbordes. El build con Turbopack no resuelve `node_modules` enlazado desde el worktree; en el checkout principal no aplica.

@@ -50,7 +50,7 @@ export function SiteFooter({ children }: { children: React.ReactNode }) {
         <nav aria-label="Explorar AIAtlas">
           <h2 className="mb-2 text-sm font-bold">Explorar</h2>
           <ul className="text-sm text-secondary">
-            {[...links, ["/rankings", "Selecciones por tarea"]].map(([href, label]) => (
+            {[...links, ["/investigaciones", "Investigaciones"], ["/rankings", "Selecciones por tarea"]].map(([href, label]) => (
               <li key={href}><Link href={href} className="inline-flex min-h-9 items-center hover:text-accent hover:underline">{label}</Link></li>
             ))}
           </ul>
