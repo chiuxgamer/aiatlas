@@ -80,6 +80,12 @@ assert.equal(new Set(researchPieces.map((piece) => piece.seoTitle)).size, resear
 assert.equal(new Set(researchPieces.map((piece) => piece.description)).size, researchPieces.length, "descripciones duplicadas");
 assert.ok(iso.test(researchChecked), "fecha de investigación inválida");
 const internal = new Set([...resourceList.map(({ href }) => href), ...[...researchSlugs].map((slug) => `/investigaciones/${slug}`)]);
+const { readFileSync, existsSync } = await import("node:fs");
+const catalogSource = readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
+const rankingSlugs = new Set([...catalogSource.matchAll(/\{ slug: "([a-z-]+)", title:/g)].map((m) => m[1]));
+for (const slug of rankingSlugs) internal.add(`/rankings/${slug}`);
+// Rutas estáticas: existen si hay un page.tsx en la misma ruta de app/.
+for (const piece of researchPieces) for (const { href } of piece.related) if (existsSync(new URL(`../app${href}/page.tsx`, import.meta.url))) internal.add(href);
 for (const piece of researchPieces) {
   assert.ok(/^[a-z0-9-]+$/.test(piece.slug), `slug inválido: ${piece.slug}`);
   assert.ok(piece.seoTitle.length <= 60, `título SEO largo: ${piece.slug}`);
@@ -100,5 +106,58 @@ for (const piece of researchPieces) {
   assert.ok(!/NaN|undefined|Infinity|\b0,00 US\$/.test(text), `cálculo inválido en ${piece.slug}`);
   assert.ok(!banned.test([piece.title, piece.description, ...piece.findings].join(" ")), `superlativo en ${piece.slug}`);
 }
+
+// URL antiguas: alias 301/308 solo hacia un destino equivalente y 404 para las que no lo tienen.
+const { urlAliases, goneWithoutEquivalent } = await import("../lib/url-aliases.ts");
+const aliasSources = new Set(urlAliases.map(({ source }) => source));
+assert.equal(aliasSources.size, urlAliases.length, "alias duplicados");
+assert.ok(readFileSync(new URL("../next.config.ts", import.meta.url), "utf8").includes("urlAliases.map"), "next.config.ts no usa la lista de alias");
+for (const alias of urlAliases) {
+  assert.ok(alias.source.startsWith("/") && alias.destination.startsWith("/"), `alias no relativo: ${alias.source}`);
+  assert.notEqual(alias.destination, "/", `alias a portada: ${alias.source}`);
+  assert.ok(!aliasSources.has(alias.destination), `cadena de redirecciones: ${alias.source}`);
+  assert.ok([301, 308].includes(alias.statusCode) && alias.reason.length > 20, `alias sin estado o motivo: ${alias.source}`);
+  const tool = alias.source.match(/^\/herramienta\/([a-z0-9-]+)$/)?.[1];
+  if (tool) assert.ok(!slugs.has(tool), `el alias ${alias.source} taparía una ficha existente`);
+  const target = alias.destination.match(/^\/herramienta\/([a-z0-9-]+)$/)?.[1];
+  if (target) assert.ok(slugs.has(target), `alias hacia ficha inexistente: ${alias.destination}`);
+  else assert.ok(existsSync(new URL(`../app${alias.destination}/page.tsx`, import.meta.url)), `alias hacia ruta inexistente: ${alias.destination}`);
+}
+assert.deepEqual(urlAliases.find(({ source }) => source === "/herramienta/codeium")?.destination, "/herramienta/windsurf");
+assert.equal(urlAliases.find(({ source }) => source === "/mejor-ia-para-estudiar")?.statusCode, 308, "la redirección histórica de estudio cambió de estado");
+for (const path of goneWithoutEquivalent) {
+  assert.ok(!aliasSources.has(path), `${path} no tiene equivalente: debe dar 404, no redirigir`);
+  assert.ok(!existsSync(new URL(`../app${path}`, import.meta.url)), `${path} tiene ruta propia`);
+}
+assert.ok(!existsSync(new URL("../app/[slug]", import.meta.url)), "una ruta dinámica en la raíz convertiría /5, /10 o /100 en páginas");
+// Codeium se fusionó con Windsurf: sin ficha ni referencias internas, y la ficha de Windsurf lo explica.
+assert.ok(!slugs.has("codeium") && !toolProfiles.codeium, "Codeium sigue en el catálogo");
+for (const tool of catalog) assert.ok(!(tool.relatedTools ?? []).includes("codeium"), `${tool.slug} enlaza a codeium`);
+assert.match(toolProfiles.windsurf.does, /Codeium/, "la ficha de Windsurf no explica el cambio de nombre");
+
+// Fechas de comparativas: «updated» solo para cambios reales posteriores a la verificación completa.
+const { guideModified } = await import("../data/comparison-guides.ts");
+for (const guide of Object.values(comparisonGuides)) {
+  if (guide.updated) assert.ok(iso.test(guide.updated.date) && guide.updated.date > guide.checked && guide.updated.scope.length > 20, `fecha de actualización inválida: ${guide.slug}`);
+  assert.equal(guideModified(guide), guide.updated?.date ?? guide.checked);
+}
+assert.equal(comparisonGuides["chatgpt-vs-gemini"].updated?.date, "2026-12-21");
+assert.equal(comparisonGuides["claude-vs-gemini"].updated?.date, "2026-12-21");
+assert.equal(comparisonGuides["cursor-vs-github-copilot"].updated, undefined, "Cursor vs Copilot no se revalidó");
+
+// Promociones y tarifas sin revalidar: visibles, con fecha y coherentes con la revalidación.
+const { pricesRechecked } = await import("../data/subscription-plans.ts");
+for (const plan of planPresets) {
+  if (plan.promo) {
+    assert.ok(plan.promo.text.length > 5, `promoción sin texto: ${plan.id}`);
+    if (plan.promo.until) assert.ok(iso.test(plan.promo.until) && plan.promo.until >= plan.checked, `fecha de fin de promoción inválida: ${plan.id}`);
+  }
+  if (plan.notRechecked) assert.ok(plan.checked < pricesRechecked && plan.notRechecked.length > 20, `marca de no revalidado incoherente: ${plan.id}`);
+  if (plan.checked === pricesRechecked) assert.ok(!plan.notRechecked, `${plan.id} está revalidado y marcado como no revalidado`);
+}
+assert.equal(planPresets.filter((plan) => plan.notRechecked).length, 10, "Firefly, CapCut, Suno y Perplexity deben avisar de que no se revalidaron");
+assert.equal(planPresets.find(({ id }) => id === "elevenlabs-starter").promo?.until, "2026-12-29");
+for (const profile of Object.values(toolProfiles)) if (profile.notRechecked) assert.ok(iso.test(profile.notRechecked.date) && profile.notRechecked.reason.length > 20, `aviso de precios sin revalidar inválido: ${profile.slug}`);
+for (const slug of ["suno", "perplexity", "ideogram", "lovable"]) assert.ok(toolProfiles[slug].notRechecked, `${slug} debe avisar de que sus precios no se revalidaron`);
 
 console.log("ok");

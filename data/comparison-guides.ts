@@ -1,4 +1,4 @@
-// Comparativas por decisión. Cada fila procede de páginas oficiales leídas el 3 de diciembre de 2026.
+// Comparativas por decisión. Cada fila procede de páginas oficiales leídas el 3 de diciembre de 2026; los precios de las dos guías con «updated» se revalidaron el 21 de diciembre.
 // No hay ganador absoluto: se indica qué conviene según el perfil y qué datos no se pudieron verificar.
 import { fx, usdToEur } from "./fx.ts";
 
@@ -12,6 +12,8 @@ export type GuideScenario = { profile: string; leaning: "left" | "right" | "depe
 export type ComparisonGuide = {
   slug: string;
   checked: string;
+  /** Cambio real posterior a la verificación completa: qué se revalidó y cuándo. */
+  updated?: { date: string; scope: string };
   decision: string;
   method: string;
   rows: GuideRow[];
@@ -22,11 +24,14 @@ export type ComparisonGuide = {
 };
 
 const checked = "2026-12-03";
+/** Fecha del último cambio real de una guía (para dateModified y el sitemap). */
+export const guideModified = (guide: ComparisonGuide) => guide.updated?.date ?? guide.checked;
 const s = (title: string, href: string): GuideSource => ({ title, href });
 
 export const comparisonGuides: Record<string, ComparisonGuide> = {
   "chatgpt-vs-gemini": {
     slug: "chatgpt-vs-gemini", checked,
+    updated: { date: "2026-12-21", scope: "precios de los planes y conversión a euros revalidados con el tipo del BCE del 21 de diciembre" },
     decision: "Qué asistente general te conviene si quieres empezar gratis, valorar un plan de pago en euros y saber qué pasa con tus conversaciones.",
     method: "Se comparan solo datos publicados por OpenAI y Google en sus páginas de precios, ayuda y términos. No se miden calidad de respuestas ni velocidad: esos resultados dependen de la tarea y del modelo, y AIAtlas no ha ejecutado pruebas con cuentas propias. Cuando un dato no aparece en la página leída se escribe «no consta».",
     rows: [
@@ -61,6 +66,7 @@ export const comparisonGuides: Record<string, ComparisonGuide> = {
 
   "claude-vs-gemini": {
     slug: "claude-vs-gemini", checked,
+    updated: { date: "2026-12-21", scope: "precios de los planes y conversión a euros revalidados con el tipo del BCE del 21 de diciembre" },
     decision: "Qué asistente conviene para trabajar con documentos largos y, si programas, si compensa pagar un plan, teniendo en cuenta precio, límites y privacidad.",
     method: "Se comparan datos oficiales de Anthropic y Google. Anthropic no muestra euros en las páginas leídas y no se pudieron leer sus términos ni sus artículos de privacidad: esos puntos aparecen como «no consta». No se comparan resultados de calidad porque AIAtlas no ha probado ninguno con una cuenta propia.",
     rows: [

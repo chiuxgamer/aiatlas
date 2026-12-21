@@ -1,7 +1,7 @@
 // Investigaciones propias de AIAtlas. Todas las cifras se calculan aquí a partir de los datos verificados del catálogo
 // (subscription-plans.ts y tool-profiles.ts); ninguna se escribe a mano. Es análisis documental: no hay pruebas de uso propias
 // y no se usan precios históricos. Cada pieza declara su método, sus cálculos y lo que no permite concluir.
-import { planPresets } from "./subscription-plans.ts";
+import { planPresets, pricesRechecked } from "./subscription-plans.ts";
 import { toolProfiles } from "./tool-profiles.ts";
 import { tools } from "./tools.ts";
 import { fx, usdToEur } from "./fx.ts";
@@ -30,7 +30,7 @@ export type ResearchPiece = {
 };
 
 export const researchChecked = "2026-12-03";
-export const pricesRechecked = "2026-12-21";
+export { pricesRechecked };
 
 const eurFmt = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
 const usdFmt = new Intl.NumberFormat("es-ES", { style: "currency", currency: "USD" });
@@ -477,7 +477,7 @@ const spanishSupport: ResearchPiece = (() => {
     ],
     sources: sourcesFor(spanish.map((row) => row.slug)),
     checked: researchChecked,
-    related: [{ label: "Derechos de uso comercial", href: "/investigaciones/derechos-de-uso-comercial-herramientas-ia" }, { label: "Recomendador de herramientas", href: "/recursos/recomendador-herramientas-ia" }],
+    related: [{ label: "Derechos de uso comercial", href: "/investigaciones/derechos-de-uso-comercial-herramientas-ia" }, { label: "Recomendador de herramientas", href: "/recursos/recomendador-herramientas-ia" }, { label: "IA para escribir", href: "/rankings/escribir" }],
   };
 })();
 
@@ -540,7 +540,7 @@ const freeAlternatives: ResearchPiece = (() => {
     sources: sourcesFor(["claude", "perplexity", "github-copilot", "windsurf", "cline", "otter-ai", "fireflies-ai", "ideogram", "stable-diffusion", "pinecone", "weaviate"], ["chatgpt-plus", "copilot-pro"]),
     checked: researchChecked,
     rechecked: { date: pricesRechecked, summary: "Precios de referencia de ChatGPT Plus, GitHub Copilot Pro, Otter Pro y Pinecone Standard revalidados sin cambios.", notRechecked: ["Ideogram Plus: la página ya no muestra el importe de la suscripción, solo los créditos incluidos; se conserva el dato del 3 de diciembre"] },
-    related: [...slugRelated, { label: "Planes gratuitos que sirven para trabajar", href: "/investigaciones/planes-gratuitos-de-ia-que-sirven-para-trabajar" }],
+    related: [...slugRelated, { label: "Planes gratuitos que sirven para trabajar", href: "/investigaciones/planes-gratuitos-de-ia-que-sirven-para-trabajar" }, { label: "IA para programar", href: "/rankings/programar" }],
   };
 })();
 
@@ -630,7 +630,7 @@ const personas: ResearchPiece = (() => {
     ],
     checked: researchChecked,
     rechecked: { date: pricesRechecked, summary: "Precios de Claude, ElevenLabs, GitHub Copilot (Pro y Business), ChatGPT, Mistral Team, Otter, Fireflies, Beautiful.ai, Bolt, Descript y Jasper revalidados sin cambios. Se retiró el plan de estudiantes de Mistral, que ya no figura en su tabla de precios.", notRechecked: ["Adobe Firefly Standard: la página oficial devolvió un error de acceso (403)"] },
-    related: [slugRelated[0], { label: "Cuánto cuesta al año trabajar con IA", href: "/investigaciones/coste-anual-de-trabajar-con-ia" }],
+    related: [slugRelated[0], { label: "Cuánto cuesta al año trabajar con IA", href: "/investigaciones/coste-anual-de-trabajar-con-ia" }, { label: "Qué IA usar para estudiar", href: "/app/mejor-ia-para-estudiar" }],
   };
 })();
 
@@ -787,7 +787,7 @@ const transcriptionApi: ResearchPiece = (() => {
     { label: "AssemblyAI · STT-3.7 pregrabado", perHour: assembly },
     { label: "Deepgram · Nova-3 pregrabado", perHour: deepgramHour },
     { label: "AssemblyAI · STT-3.7 en streaming (hora de sesión)", perHour: assemblyStream },
-    { label: "Deepgram · Nova-3 monolingüe en streaming", perHour: deepgramStreamHour },
+    { label: "Deepgram · Nova-3 monolingüe en streaming (precio promocional)", perHour: deepgramStreamHour },
   ].sort((a, b) => a.perHour - b.perHour);
   const ttsAssembly = usdAmount("assemblyai", "Síntesis de voz");
   const ttsDeepgram = usdAmount("deepgram", "Aura-2 (texto a voz)") * 1000;

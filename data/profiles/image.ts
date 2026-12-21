@@ -72,7 +72,7 @@ export const imageProfiles: Record<string, ToolProfile> = {
     sources: [s("Stability AI · Notas de versión (retirada de la API de imagen, 10-dic-2026)", "https://docs.stability.ai/release-notes"), s("Stability AI · Licencia", "https://stability.ai/license"), s("Stability AI · Acuerdo de licencia comunitaria", "https://stability.ai/community-license-agreement"), s("Stability AI · Términos", "https://stability.ai/terms-of-service"), s("Stability AI · Privacidad", "https://stability.ai/privacypolicy"), s("Stability AI · Precios de la API", "https://docs.stability.ai/pricing")],
   },
   ideogram: {
-    slug: "ideogram", checked, kind: "Generación de imagen y API",
+    slug: "ideogram", checked, notRechecked: { date: "2026-12-21", reason: "la página no mostró el importe del plan Plus" }, kind: "Generación de imagen y API",
     does: "Generador de imágenes con texto legible, edición por descripción y API por imagen. Ofrece también pesos de Ideogram 4 con licencia de pago para autoalojamiento comercial.",
     forWho: ["Creadores que necesitan texto legible dentro de la imagen", "Equipos de marca o comercio electrónico que generan variantes con créditos prioritarios", "Desarrolladores que integran generación o edición por API"],
     notFor: ["Quien necesite PNG o WebP sin plan de pago: esas descargas requieren plan o créditos de pago", "Quien necesite privacidad en el plan gratuito: sus imágenes son públicas"],

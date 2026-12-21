@@ -1034,7 +1034,7 @@ export const tools: Tool[] = [
       "bolt-new",
       "github-copilot"
     ],
-    "company": "Codeium",
+    "company": "Cognition (antes Codeium)",
     "launchYear": "2024",
     "platforms": "Windows, macOS, Linux",
     "api": "No",
@@ -1094,48 +1094,15 @@ export const tools: Tool[] = [
     ],
     "similarTech": [
       "Cursor",
-      "Codeium"
+      "Windsurf"
     ],
     "relatedTools": [
       "cursor",
-      "codeium"
+      "windsurf"
     ],
     "company": "Replit",
     "launchYear": "2023",
     "platforms": "Web",
-    "api": "Sí",
-    "freePlan": "Sí",
-    "bestFor": [
-      "programar"
-    ]
-  },
-  {
-    "id": "codeium",
-    "slug": "codeium",
-    "name": "Codeium",
-    "tagline": "Nombre anterior del asistente de código que hoy es Devin Desktop",
-    "category": "Programación",
-    "description": "Codeium no aparece como nombre de producto en la web oficial a la que enlaza esta ficha. El producto vigente es Devin Desktop, antes Windsurf. El nombre Codeium solo se conserva en dominios técnicos y en la ruta de configuración antigua.",
-    "pricing": "Freemium",
-    "website": "https://windsurf.com/",
-    "logo": "CD",
-    "useCases": [
-      "VS Code",
-      "Python",
-      "Java",
-      "C++"
-    ],
-    "similarTech": [
-      "GitHub Copilot",
-      "Cursor"
-    ],
-    "relatedTools": [
-      "github-copilot",
-      "cursor"
-    ],
-    "company": "Codeium",
-    "launchYear": "2022",
-    "platforms": "Windows, macOS, Linux",
     "api": "Sí",
     "freePlan": "Sí",
     "bestFor": [
@@ -2526,13 +2493,11 @@ export const tools: Tool[] = [
     ],
     "similarTech": [
       "Cursor",
-      "Windsurf",
-      "Codeium"
+      "Windsurf"
     ],
     "relatedTools": [
       "cursor",
-      "windsurf",
-      "codeium"
+      "windsurf"
     ],
     "seoTitle": "Cline: análisis, precio y opiniones (2026)",
     "seoDescription": "Descubre Cline, uno de los mejores asistentes de programación con inteligencia artificial para VS Code.",
@@ -2948,12 +2913,12 @@ export const tools: Tool[] = [
     "similarTech": [
       "Cursor",
       "Cline",
-      "Codeium"
+      "Windsurf"
     ],
     "relatedTools": [
       "cursor",
       "cline",
-      "codeium"
+      "windsurf"
     ],
     "seoTitle": "Continue: análisis, precio y opiniones (2026)",
     "seoDescription": "Descubre Continue, el asistente open source para programar con inteligencia artificial.",

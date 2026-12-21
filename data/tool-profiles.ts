@@ -11,6 +11,8 @@ export type ToolProfile = {
   checked: string;
   /** Corrección parcial posterior (fecha y qué se revisó), sin implicar que se releyó todo el perfil. */
   corrected?: { date: string; scope: string };
+  /** Intento de revalidar los precios que no pudo confirmarlos: se avisa y se conserva la fecha de lectura original. */
+  notRechecked?: { date: string; reason: string };
   does: string;
   forWho: string[];
   notFor: string[];
@@ -66,7 +68,7 @@ const baseProfiles: Record<string, ToolProfile> = {
   },
 
   suno: {
-    slug: "suno", checked,
+    slug: "suno", checked, notRechecked: { date: "2026-12-21", reason: "la página de precios mostró importes en moneda local y no se pudo confirmar la cifra en dólares" },
     does: "Genera canciones a partir de una descripción o de una letra. Según sus páginas oficiales incluye Suno Studio (planes Premier y Platinum), separación de pistas, remezclas, voces y modelos personalizados.",
     forWho: ["Creadores que necesitan música de fondo propia para vídeos o podcasts y tienen un plan de pago con derechos comerciales", "Aficionados que quieren experimentar con canciones sin publicarlas"],
     notFor: ["Quien quiera monetizar canciones creadas en el plan gratuito: Suno las limita a uso personal y no comercial", "Quien quiera evitar que su contenido se use para mejorar modelos: la política indica ese uso y no describe una opción de exclusión", "Quien necesite control detallado de mezcla: Suno genera piezas, no sustituye a una estación de audio digital"],
@@ -94,7 +96,7 @@ const baseProfiles: Record<string, ToolProfile> = {
 
   windsurf: {
     slug: "windsurf", checked,
-    does: "Editor de código con IA. Desde el 2 de junio de 2026 se llama Devin Desktop y lo publica Cognition. Incluye un Agent Command Center y Devin Local, el agente local que sucede a Cascade.",
+    does: "Editor de código con IA. Desde el 2 de junio de 2026 se llama Devin Desktop y lo publica Cognition. Incluye un Agent Command Center y Devin Local, el agente local que sucede a Cascade. Antes se llamó Codeium: codeium.com redirige de forma permanente a windsurf.com, y este a la página de Devin Desktop.",
     forWho: ["Programadores que quieren un editor con agentes locales y en la nube", "Equipos pequeños: el plan Teams es una tarifa fija para hasta 100 miembros"],
     notFor: ["Quien necesite cifras concretas de cuota gratuita antes de decidir: la documentación no las publica", "Quien use JetBrains y espere soporte activo: el plugin está en modo de mantenimiento"],
     useCases: ["Pedir a un agente cambios en varios archivos y revisar las diferencias", "Autocompletado con Tab y ediciones en línea", "Trabajar con reglas de proyecto en .devin/rules (se siguen leyendo .windsurfrules)"],
@@ -115,34 +117,12 @@ const baseProfiles: Record<string, ToolProfile> = {
     limits: ["Cuotas sin cifras públicas", "Cambios de marca y de agente recientes (Cascade se retira)", "Sin español documentado"],
     alternatives: [{ slug: "github-copilot", why: "Más integrado con GitHub y con más editores; precios y créditos publicados" }, { slug: "cursor", why: "Otro editor con agentes; precios no verificables hoy" }, { slug: "cline", why: "Agente de código abierto" }],
     verdict: "Si lo vas a evaluar, parte del plan gratuito y mide tú la cuota con tu uso real, porque no hay cifras públicas. Para equipos, 80 USD fijos al mes pueden compensar frente a tarifas por puesto, pero confirma antes cómo trata el código la política de Cognition.",
-    pending: ["Fecha y detalles de la adquisición por Cognition: no constan en las páginas leídas", "Retención de código y entrenamiento específicos del editor", "Moneda e impuestos"],
+    pending: ["Estado de la extensión Codeium para VS Code y su fecha de fin de soporte", "Fecha y detalles de la adquisición por Cognition: no constan en las páginas leídas", "Retención de código y entrenamiento específicos del editor", "Moneda e impuestos"],
     sources: [s("Anuncio del cambio de nombre", "https://devin.ai/blog/windsurf-is-now-devin-desktop"), s("Preguntas frecuentes de Devin Desktop", "https://docs.devin.ai/desktop/devin-desktop-faq"), s("Precios", "https://devin.ai/pricing"), s("Descarga y requisitos", "https://devin.ai/download"), s("Cuotas", "https://docs.devin.ai/desktop/accounts/quota.md"), s("Política de privacidad de Cognition", "https://cognition.com/legal/privacy-policy")],
   },
 
-  codeium: {
-    slug: "codeium", checked,
-    does: "Codeium es el nombre anterior del asistente de código que dio origen a Windsurf. Hoy codeium.com redirige permanentemente a windsurf.com, y este a su vez a la página de Devin Desktop.",
-    forWho: ["Quien conoce Codeium y busca el producto que lo sustituye"],
-    notFor: ["Quien busque información actual de precios o límites de «Codeium»: esos datos están en la ficha de Windsurf (Devin Desktop)"],
-    useCases: ["Orientarte si vienes de una extensión o referencia antigua de Codeium"],
-    plans: [],
-    priceNote: "Los planes vigentes son los de Devin Desktop; consulta la ficha de Windsurf.",
-    free: ["Consulta la ficha de Windsurf para el plan gratuito vigente"],
-    paid: ["Consulta la ficha de Windsurf"],
-    spanish: "No consta.",
-    platforms: "Consulta la ficha de Windsurf.",
-    privacy: ["Consulta la ficha de Windsurf y la política de Cognition"],
-    commercial: ["No consta"],
-    strengths: ["Esta ficha existe para que quien busque «Codeium» encuentre el producto vigente"],
-    limits: ["No se pudo comprobar en una página oficial el estado actual de la extensión de Codeium para VS Code ni su fecha de fin de soporte"],
-    alternatives: [{ slug: "windsurf", why: "Producto vigente (Devin Desktop)" }, { slug: "github-copilot", why: "Alternativa con planes y créditos publicados" }],
-    verdict: "Si buscabas Codeium, el producto vigente es Devin Desktop (antes Windsurf). Esta página se mantiene por las búsquedas que aún usan el nombre antiguo; en cuanto haya autorización, la decisión de fusionarla con Windsurf se tomará con los datos de tráfico delante.",
-    pending: ["Estado de la extensión Codeium para VS Code", "Fecha de la adquisición de Codeium por Cognition"],
-    sources: [s("Anuncio del cambio de nombre", "https://devin.ai/blog/windsurf-is-now-devin-desktop"), s("Preguntas frecuentes de Devin Desktop", "https://docs.devin.ai/desktop/devin-desktop-faq")],
-  },
-
   perplexity: {
-    slug: "perplexity", checked,
+    slug: "perplexity", checked, notRechecked: { date: "2026-12-21", reason: "la página de precios no mostró importes" },
     does: "Plataforma de búsqueda e investigación con IA. Sus términos la describen como una plataforma para buscar, investigar y ejecutar tareas dirigidas por el usuario; las respuestas incluyen citas en línea. Puede realizar acciones, como enviar formularios o hacer compras, que exigen revisión humana.",
     forWho: ["Estudiantes e investigadores que quieren respuestas con fuentes citadas para contrastar", "Profesionales que hacen búsquedas exploratorias antes de leer las fuentes originales"],
     notFor: ["Menores de 18 años: los términos exigen esa edad", "Quien busque asesoramiento médico, legal o financiero: los términos dicen que no se debe confiar en las respuestas como consejo profesional", "Quien quiera entrenar modelos propios con las respuestas: está prohibido"],

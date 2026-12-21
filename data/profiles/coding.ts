@@ -38,7 +38,7 @@ export const codingProfiles: Record<string, ToolProfile> = {
     sources: [s("Bolt · Inicio", "https://bolt.new"), s("Bolt · Planes y precios", "https://bolt.new/pricing"), s("StackBlitz · Términos", "https://stackblitz.com/terms-of-service"), s("StackBlitz · Privacidad", "https://stackblitz.com/privacy-policy")],
   },
   lovable: {
-    slug: "lovable", checked, kind: "Constructor de aplicaciones con IA",
+    slug: "lovable", checked, notRechecked: { date: "2026-12-21", reason: "la página mostró 25 € en lugar del importe en dólares leído antes, sin poder confirmar cuál aplica en España" }, kind: "Constructor de aplicaciones con IA",
     does: "Crea webs y aplicaciones desde un chat, con base de datos y autenticación opcionales (Lovable Cloud) y sincronización con Git.",
     forWho: ["Personas sin base técnica que quieren una web o aplicación funcional", "Equipos pequeños que comparten un espacio de trabajo y sus créditos"],
     notFor: ["Quien necesite un flujo de código local con control completo desde el inicio", "Quien trate datos sensibles sin plan Business o Enterprise"],

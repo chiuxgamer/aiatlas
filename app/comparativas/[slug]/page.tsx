@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { canonicalComparisonSlug, getComparison, publishedComparisons } from "@/lib/comparisons";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/json-ld";
-import { comparisonGuides } from "@/data/comparison-guides";
+import { comparisonGuides, guideModified } from "@/data/comparison-guides";
 import { toolProfiles } from "@/data/tool-profiles";
 import { formatEditorialDate } from "@/data/editorial";
 
@@ -89,13 +89,13 @@ function GuideBody({ guide, left, right }: { guide: (typeof comparisonGuides)[st
   const label = { left, right, depends: "Depende de tu caso" } as const;
   return (
     <div className="mt-8 space-y-10">
-      <JsonLd data={{ "@type": "Article", headline: `${left} vs ${right}`, dateModified: guide.checked, inLanguage: "es", citation: guide.sources.map(({ href }) => href), publisher: { "@type": "Organization", name: "AIAtlas", url: siteUrl } }} />
+      <JsonLd data={{ "@type": "Article", headline: `${left} vs ${right}`, dateModified: guideModified(guide), inLanguage: "es", citation: guide.sources.map(({ href }) => href), publisher: { "@type": "Organization", name: "AIAtlas", url: siteUrl } }} />
       <section className="rounded-2xl border border-rule bg-surface p-5 sm:p-7">
         <h2 className="text-xl font-bold">La decisión que ayuda a tomar</h2>
         <p className="mt-3 text-ink">{guide.decision}</p>
         <h3 className="mt-5 font-semibold">Cómo se ha hecho</h3>
         <p className="mt-2 text-secondary">{guide.method}</p>
-        <p className="mt-3 text-sm text-secondary">Datos verificados el <time dateTime={guide.checked}>{formatEditorialDate(guide.checked)}</time>. Análisis documental, sin pruebas de uso propias.</p>
+        <p className="mt-3 text-sm text-secondary">Datos verificados el <time dateTime={guide.checked}>{formatEditorialDate(guide.checked)}</time>{guide.updated && <>; {guide.updated.scope} el <time dateTime={guide.updated.date}>{formatEditorialDate(guide.updated.date)}</time></>}. Análisis documental, sin pruebas de uso propias.</p>
       </section>
       <section aria-labelledby="tabla">
         <h2 id="tabla" className="text-2xl font-semibold">Tabla comparativa con datos oficiales</h2>

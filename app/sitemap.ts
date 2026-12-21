@@ -9,7 +9,7 @@ import { categories, rankings } from "@/lib/catalog";
 import { publishedComparisons } from "@/lib/comparisons";
 import { latestNews, newsPageCount, newsPagePath, postsForTopic } from "@/lib/news";
 import { siteUrl } from "@/lib/seo";
-import { comparisonGuides } from "@/data/comparison-guides";
+import { comparisonGuides, guideModified } from "@/data/comparison-guides";
 import { planPresets } from "@/data/subscription-plans";
 import { toolFacts } from "@/data/tool-facts";
 import { toolProfiles } from "@/data/tool-profiles";
@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const dated = (path: string) => {
     if (path.startsWith("/categorias/") || path.startsWith("/rankings/")) return editorialUpdate;
-    if (path.startsWith("/comparativas/")) return comparisonGuides[path.split("/")[2]]?.checked;
+    if (path.startsWith("/comparativas/")) { const guide = comparisonGuides[path.split("/")[2]]; return guide && guideModified(guide); }
     if (path === "/investigaciones") return latest(researchPieces.map(researchUpdated));
     if (path.startsWith("/investigaciones/")) { const piece = researchPieces.find(({ slug }) => slug === path.split("/")[2]); return piece && researchUpdated(piece); }
     if (path === "/recursos/calculadora-suscripciones-ia") return latest(planPresets.map((plan) => plan.checked));

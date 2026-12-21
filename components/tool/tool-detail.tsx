@@ -6,7 +6,10 @@ import { ToolLogo } from "@/components/tool/tool-logo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { formatEditorialDate, newsroom } from "@/data/editorial";
 import { planPresets } from "@/data/subscription-plans";
+import { PlanFlags } from "@/components/resources/plan-flags";
 import { researchForTool } from "@/data/research";
+import { rankings } from "@/lib/catalog";
+import { publishedComparisons } from "@/lib/comparisons";
 import { toolFacts } from "@/data/tool-facts";
 import { toolProfiles } from "@/data/tool-profiles";
 import { TrackedLink } from "@/components/tool/tracked-link";
@@ -126,10 +129,11 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
                 {plans.map((plan) => (
                   <li key={plan.id}>
                     <strong className="text-ink">{plan.plan}</strong>: {new Intl.NumberFormat("es-ES", { style: "currency", currency: plan.currency }).format(plan.monthly)} al mes. {plan.note}.
+                    <PlanFlags plan={plan} />
                   </li>
                 ))}
               </ul>
-              <p className="mt-2">Consultado el <time dateTime={plans[0].checked}>{formatEditorialDate(plans[0].checked)}</time>. El importe final depende de tu país, impuestos y promociones.</p>
+              <p className="mt-2">Consultado el <time dateTime={plans[0].checked}>{formatEditorialDate(plans[0].checked)}</time>{plans.some(({ checked }) => checked !== plans[0].checked) && " (fecha del primer plan; cada aviso indica la suya)"}. El importe final depende de tu país, impuestos y promociones.</p>
               <a className="text-link mt-2 inline-block" href={plans[0].source} rel="noopener">Consultar fuente oficial</a>
               <Link className="text-link mt-2 block" href="/recursos/calculadora-suscripciones-ia">Calcular el coste anual</Link>
             </div>
@@ -148,6 +152,9 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
           <li><Link className="text-link" href="/recursos/recomendador-herramientas-ia">Recomendador por perfil</Link></li>
           <li><Link className="text-link" href="/recursos/calculadora-suscripciones-ia">Calculadora de suscripciones</Link></li>
           {categorySlug && <li><Link className="text-link" href={`/categorias/${categorySlug}`}>Más de {tool.category}</Link></li>}
+          {rankings.filter(({ slug }) => tool.bestFor?.includes(slug)).map(({ slug, title }) => <li key={slug}><Link className="text-link" href={`/rankings/${slug}`}>{title}</Link></li>)}
+          {tool.bestFor?.includes("estudiar") && <li><Link className="text-link" href="/app/mejor-ia-para-estudiar">Qué IA usar para estudiar</Link></li>}
+          {publishedComparisons.filter(({ left, right }) => left.entry?.slug === tool.slug || right.entry?.slug === tool.slug).map(({ slug, title }) => <li key={slug}><Link className="text-link" href={`/comparativas/${slug}`}>{title}</Link></li>)}
         </ul>
       </nav>
 
