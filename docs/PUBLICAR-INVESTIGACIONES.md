@@ -13,6 +13,11 @@
 
 `origin/main` es antecesor de la candidata: la publicación es un avance sin conflictos. Commits nuevos sobre `origin/main`, en orden: `b15a232`, `ec6a103`, `6cca580` (calidad P0/P1), `ac00bbb` (investigaciones), `b02f3c1` (integra `77e1957`), `982f2a2` (revalidación de tarifas), `7aeae06` (URL antiguas), `9947f48` (Suno vs Udio, promociones, páginas de alta intención), `b36a943` (usos de Udio) y el commit de este documento.
 
+## Producción no coincide con `main` (detectado el 21-dic)
+El despliegue de producción `dpl_C3T7CyWbCgDWDBxzVxhqGvMHuzy8` (30-nov, subido por CLI, sin metadatos de git) coincide con `75a0577` en los 90 archivos de `src/` que Vercel permitió listar (lista truncada). Ese commit endurece las cabeceras de seguridad y no estaba en `main`; se ha incorporado con `git cherry-pick -x` para no retirarlo al publicar.
+
+**Rollback:** el destino de Instant Rollback es `dpl_C3T7CyWbCgDWDBxzVxhqGvMHuzy8`. Un `git revert -m 1` del merge devolvería `main` a `77e1957`, que **no** lleva esas cabeceras: después habría que volver a aplicar `75a0577`.
+
 ## Fecha de los datos
 - Precios revalidados el 21-dic-2026 (`pricesRechecked`); tipo del BCE del 21-dic-2026 (1,0707 USD por euro).
 - Fichas y comparativas: 3-dic-2026, salvo las corregidas con fecha visible (21-dic).

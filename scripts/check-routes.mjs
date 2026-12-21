@@ -38,6 +38,11 @@ for (const path of [...goneWithoutEquivalent, ...urlAliases.map(({ source }) => 
   check("sitemap", () => assert.ok(!sitemapPaths.has(path), `${path} no debe estar en el sitemap`));
 }
 
+const home = await get("/");
+for (const [header, expected] of [["content-security-policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"], ["x-permitted-cross-domain-policies", "none"], ["x-frame-options", "DENY"], ["x-content-type-options", "nosniff"]]) {
+  check("cabeceras", () => assert.equal(home.headers.get(header), expected, header));
+}
+
 const robotsTxt = await (await get("/robots.txt")).text();
 check("robots.txt", () => assert.match(robotsTxt, /Allow: \//));
 check("robots.txt", () => assert.ok(!/Disallow: \/\s*$/m.test(robotsTxt), "bloquea todo el sitio"));
