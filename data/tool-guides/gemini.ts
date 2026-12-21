@@ -4,7 +4,7 @@ export const geminiGuide = {
   title: "Google Gemini: qué es, cómo usarlo y cuánto cuesta",
   seoTitle: "Gemini: precio en España, plan gratis y cómo usarlo",
   description: "Gemini gratis o con Google AI Plus desde 4,99 €/mes en España. Precios publicados por Google, diferencias entre planes y un ejercicio con PDF que puedes repetir.",
-  checked: "2026-11-25",
+  checked: "2026-12-03",
   image: {
     src: "/editorial/gemini-google-escritorio.webp", width: 1280, height: 720,
     alt: "Portátil y monitor externo sobre una mesa de trabajo",
@@ -92,6 +92,24 @@ export const geminiGuide = {
       ],
     },
     {
+      id: "limites-privacidad", heading: "Límites, privacidad y edad: lo que publica Google",
+      paragraphs: [
+        "Google no publica un número de mensajes por plan. Publica multiplicadores sobre los límites estándar: Google AI Plus ofrece el doble, AI Pro cuatro veces y AI Ultra entre 5 y 20 veces el límite de AI Pro, según la modalidad. Los límites se renuevan cada 5 horas hasta que alcanzas el semanal. Con un plan de pago, al agotar el límite puedes seguir con un modelo más ligero (Flash-Lite), y en Pro y Ultra puedes comprar puntos de IA adicionales.",
+        "La ventana de contexto, es decir, cuánto texto puede considerar a la vez, también depende del plan: 32.000 tokens sin plan de IA, 128.000 con AI Plus y 1 millón con AI Pro y AI Ultra. Un millón de tokens permite documentos muy largos, pero no garantiza que cada dato se recupere sin error: comprueba las cifras clave con el original.",
+        "Sobre tus conversaciones: con el Historial de las aplicaciones de Gemini activado, Google puede usarlo para entrenar modelos de IA generativa según tus ajustes, y lo elimina automáticamente a los 18 meses (puedes elegir 3 o 36 meses o conservarlo sin límite). Con el historial desactivado, tus futuras conversaciones no se usan para entrenar salvo que envíes comentarios, aunque se conservan unos 2 meses. Algunas conversaciones las revisan personas y esas copias se guardan hasta tres años, aunque las borres. Google recomienda no introducir información confidencial que no quieras que vea un revisor. Los chats temporales no se usan para entrenar.",
+        "Sobre la edad y la cuenta: para los planes de Google AI hace falta tener 13 años o la edad que fije tu país, y 18 en el EEE, Reino Unido y Suiza. Una cuenta gestionada con Family Link no puede acceder a la aplicación web. En una cuenta de trabajo o de un centro educativo, el administrador decide si el servicio está activo. Información contrastada en las páginas de ayuda de Google el 3 de diciembre de 2026.",
+      ],
+      table: {
+        headers: ["Plan", "Límite de uso frente al estándar", "Ventana de contexto"],
+        rows: [
+          ["Sin plan de IA", "Estándar", "32.000 tokens"],
+          ["Google AI Plus", "2 veces", "128.000 tokens"],
+          ["Google AI Pro", "4 veces", "1 millón de tokens"],
+          ["Google AI Ultra", "5 o 20 veces el de AI Pro", "1 millón de tokens"],
+        ],
+      },
+    },
+    {
       id: "elegir", heading: "Cuándo elegir Gemini y cuándo comparar una alternativa",
       paragraphs: [
         "Gemini merece una primera prueba si tu tarea ya ocurre en aplicaciones de Google que tu cuenta puede conectar. Valora lo que ahorras al reunir contexto o preparar un borrador y lo que tardas en validar la salida. Para estudiar con una colección de fuentes o revisar un documento largo, compara también un servicio que te permita comprobar citas en el texto original.",
@@ -104,6 +122,9 @@ export const geminiGuide = {
     },
   ] satisfies Section[],
   faq: [
+    { question: "¿Cuánto cuesta Gemini en España?", answer: "Google publica en su página para España: acceso gratuito con una cuenta de Google, Google AI Plus a 4,99 € al mes, Google AI Pro a 21,99 € al mes y Google AI Ultra a 99,99 € o 219,99 € al mes según el nivel. Los precios se muestran solo como mensuales y la página no indica si incluyen IVA. Comprueba el importe en el resumen de contratación." },
+    { question: "¿Gemini usa mis conversaciones para entrenar modelos?", answer: "Depende del Historial de las aplicaciones de Gemini. Con el historial activado, Google puede usarlo para entrenar según tus ajustes. Con el historial desactivado, las nuevas conversaciones no se usan para entrenar salvo que envíes comentarios, pero se guardan unos 2 meses. Algunas conversaciones las revisan personas y se conservan hasta tres años." },
+    { question: "¿Qué edad hace falta para usar Gemini?", answer: "Con una cuenta personal, 13 años o la edad que fije tu país. En el Espacio Económico Europeo, Reino Unido y Suiza, los planes de pago de Google AI exigen 18 años. Las cuentas gestionadas con Family Link no pueden usar la aplicación web, y en cuentas de trabajo o de estudios decide el administrador." },
     { question: "¿Google Gemini se puede usar gratis?", answer: "Sí. Google ofrece acceso sin coste a la aplicación con límites. Si necesitas archivos o una función concreta, abre tu cuenta y comprueba que aparece antes de organizar un trabajo alrededor de ella. Los límites dependen del modelo, la función y el tipo de cuenta." },
     { question: "¿La suscripción a Gemini incluye la API?", answer: "Consulta la API por separado en Google AI Studio. Para presupuestar una integración, identifica el modelo y la modalidad, mide cuántos tokens entran y salen y calcula la frecuencia de llamadas. No uses el precio mensual de la aplicación en lugar de esa estimación." },
     { question: "¿Se puede usar Gemini para estudiar un PDF?", answer: "Sí, si la carga de archivos está disponible para tu cuenta. Empieza con un extracto autorizado, pide referencias por encabezado y formula una pregunta cuya respuesta no figure en el material. Después contrasta las respuestas con el PDF antes de guardarlas como apuntes." },

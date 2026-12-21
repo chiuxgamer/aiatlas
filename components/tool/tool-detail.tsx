@@ -6,7 +6,15 @@ import { ToolLogo } from "@/components/tool/tool-logo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { formatEditorialDate, newsroom } from "@/data/editorial";
 import { planPresets } from "@/data/subscription-plans";
+import { PlanFlags } from "@/components/resources/plan-flags";
+import { dayIn } from "@/lib/promo";
+import { researchForTool } from "@/data/research";
+import { rankings } from "@/lib/catalog";
+import { publishedComparisons } from "@/lib/comparisons";
 import { toolFacts } from "@/data/tool-facts";
+import { toolProfiles } from "@/data/tool-profiles";
+import { TrackedLink } from "@/components/tool/tracked-link";
+import { ToolProfileSection } from "@/components/tool/tool-profile";
 import { toolReviews } from "@/data/tool-reviews";
 import type { Tool } from "@/data/tools";
 
@@ -17,7 +25,8 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
   guide?: Guide;
 }) {
   const review = toolReviews[tool.slug];
-  const facts = toolFacts[tool.slug];
+  const profile = toolProfiles[tool.slug];
+  const facts = profile ? undefined : toolFacts[tool.slug];
   const plans = planPresets.filter(({ slug }) => slug === tool.slug);
   const overview = [
     ["Empresa", tool.company],
@@ -42,12 +51,13 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
             <Link href={`/categorias/${categorySlug}`} className={guide ? "mt-3 inline-block text-sm text-stone-200 underline" : "mt-3 inline-block text-sm text-accent underline"}>{tool.category}</Link>
           )}
         </div>
-        <a href={tool.website} className="primary-button">Web oficial de {tool.name}</a>
+        <TrackedLink href={tool.website} slug={tool.slug} className="primary-button">Web oficial de {tool.name}</TrackedLink>
       </header>
 
       {guide ? <ToolGuide guide={guide} related={relatedTools.length > 0} /> : (
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-8">
+          {profile ? <ToolProfileSection profile={profile} name={tool.name} /> : (<>
           <section>
             <h2 className="text-2xl font-semibold">Qué es {tool.name}</h2>
             <p className="mt-3 leading-7 text-secondary">{tool.description}</p>
@@ -58,6 +68,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
               {tool.useCases.map((useCase) => <li key={useCase}>{useCase}</li>)}
             </ul>
           </section>
+          </>)}
           {facts && (
             <section aria-labelledby="analisis" className="space-y-5 border-y border-rule py-6">
               <h2 id="analisis" className="text-2xl font-semibold">Qué documenta el proveedor</h2>
@@ -81,17 +92,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
               </p>
             </section>
           )}
-          {!facts && (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[{ title: "Ventajas", items: tool.pros }, { title: "Límites a considerar", items: tool.cons }].map(({ title, items }) => (
-              <section key={title} className="rounded-xl border border-rule p-5">
-                <h2 className="text-xl font-semibold">{title}</h2>
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-secondary">{items.map((item) => <li key={item}>{item}</li>)}</ul>
-              </section>
-            ))}
-          </div>
-          )}
-          {tool.features && tool.features.length > 0 && (
+          {!profile && tool.features && tool.features.length > 0 && (
             <section>
               <h2 className="text-xl font-semibold">Funciones</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
@@ -129,10 +130,11 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
                 {plans.map((plan) => (
                   <li key={plan.id}>
                     <strong className="text-ink">{plan.plan}</strong>: {new Intl.NumberFormat("es-ES", { style: "currency", currency: plan.currency }).format(plan.monthly)} al mes. {plan.note}.
+                    <PlanFlags plan={plan} serverDay={dayIn()} />
                   </li>
                 ))}
               </ul>
-              <p className="mt-2">Consultado el <time dateTime={plans[0].checked}>{formatEditorialDate(plans[0].checked)}</time>. El importe final depende de tu país, impuestos y promociones.</p>
+              <p className="mt-2">Consultado el <time dateTime={plans[0].checked}>{formatEditorialDate(plans[0].checked)}</time>{plans.some(({ checked }) => checked !== plans[0].checked) && " (fecha del primer plan; cada aviso indica la suya)"}. El importe final depende de tu país, impuestos y promociones.</p>
               <a className="text-link mt-2 inline-block" href={plans[0].source} rel="noopener">Consultar fuente oficial</a>
               <Link className="text-link mt-2 block" href="/recursos/calculadora-suscripciones-ia">Calcular el coste anual</Link>
             </div>
@@ -142,6 +144,8 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
 
       )}
 
+      <ToolResearch slug={tool.slug} name={tool.name} />
+
       <nav aria-label="Seguir explorando" className="mt-12 border-t border-rule pt-6">
         <h2 className="text-xl font-semibold">Seguir explorando</h2>
         <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
@@ -149,6 +153,9 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
           <li><Link className="text-link" href="/recursos/recomendador-herramientas-ia">Recomendador por perfil</Link></li>
           <li><Link className="text-link" href="/recursos/calculadora-suscripciones-ia">Calculadora de suscripciones</Link></li>
           {categorySlug && <li><Link className="text-link" href={`/categorias/${categorySlug}`}>Más de {tool.category}</Link></li>}
+          {rankings.filter(({ slug }) => tool.bestFor?.includes(slug)).map(({ slug, title }) => <li key={slug}><Link className="text-link" href={`/rankings/${slug}`}>{title}</Link></li>)}
+          {tool.bestFor?.includes("estudiar") && <li><Link className="text-link" href="/app/mejor-ia-para-estudiar">Qué IA usar para estudiar</Link></li>}
+          {publishedComparisons.filter(({ left, right }) => left.entry?.slug === tool.slug || right.entry?.slug === tool.slug).map(({ slug, title }) => <li key={slug}><Link className="text-link" href={`/comparativas/${slug}`}>{title}</Link></li>)}
         </ul>
       </nav>
 
@@ -161,5 +168,20 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
         </section>
       )}
     </article>
+  );
+}
+
+// Investigaciones propias que usan datos de esta herramienta: enlaces a análisis con método y fuentes, sin repetir su contenido.
+function ToolResearch({ slug, name }: { slug: string; name: string }) {
+  const pieces = researchForTool(slug);
+  if (!pieces.length) return null;
+  return (
+    <section aria-labelledby="investigaciones-ficha" className="mt-12 border-t border-rule pt-6">
+      <h2 id="investigaciones-ficha" className="text-xl font-semibold">{name} en las investigaciones de AIAtlas</h2>
+      <p className="mt-2 text-sm text-secondary">Análisis que comparan esta herramienta con otras con el mismo método y fuentes oficiales.</p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {pieces.map((piece) => <li key={piece.slug}><Link className="text-link" href={`/investigaciones/${piece.slug}`}>{piece.seoTitle}</Link></li>)}
+      </ul>
+    </section>
   );
 }

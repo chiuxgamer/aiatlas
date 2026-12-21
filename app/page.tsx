@@ -68,6 +68,7 @@ export default function Home() {
             </li>
           </ul>
           <Link href="/recursos" className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4">Abrir recursos <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/investigaciones" className="mt-1 flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4">Investigaciones con precios oficiales <ArrowRight size={16} aria-hidden="true" /></Link>
         </aside>
       </div>
       <section aria-labelledby="guias-portada" className="section-rule mt-10">

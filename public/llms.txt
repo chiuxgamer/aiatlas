@@ -1,0 +1,19 @@
+# AIAtlas
+
+> Directorio y medio en español sobre herramientas de inteligencia artificial. Las fichas, comparativas e investigaciones se basan en páginas oficiales de cada proveedor, citadas con su fecha de lectura. Es análisis documental: salvo que una ficha diga lo contrario, AIAtlas no ha probado las herramientas con cuentas propias.
+
+Notas para su uso:
+- Los precios cambian. Cada importe lleva fuente y fecha; los que no se pudieron revalidar llevan el aviso «Sin revalidar».
+- «No consta» significa que la página oficial leída no lo indica, no que no exista.
+- No hay enlaces de afiliación ni posiciones pagadas.
+
+## Secciones principales
+- [Herramientas](https://www.aiatlas.es/herramientas): catálogo con fichas por herramienta (planes, privacidad, derechos de uso, fuentes).
+- [Comparativas](https://www.aiatlas.es/comparativas): comparaciones por decisión con tabla de datos oficiales.
+- [Investigaciones](https://www.aiatlas.es/investigaciones): análisis propios calculados a partir de precios y condiciones publicados.
+- [Recursos](https://www.aiatlas.es/recursos): calculadoras y comparadores (suscripciones, coste de tokens).
+- [Rankings por tarea](https://www.aiatlas.es/rankings): selecciones en orden alfabético, sin puntuaciones.
+
+## Metodología
+- [Política editorial](https://www.aiatlas.es/politica-editorial)
+- [Sobre AIAtlas](https://www.aiatlas.es/sobre-nosotros)

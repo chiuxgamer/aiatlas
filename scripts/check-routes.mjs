@@ -1,0 +1,101 @@
+// Comprueba rutas públicas contra un servidor en marcha (no arranca ni publica nada).
+// Uso: npx next start -p 3917 & BASE_URL=http://localhost:3917 npm run check:routes
+import assert from "node:assert/strict";
+import { goneWithoutEquivalent, urlAliases } from "../lib/url-aliases.ts";
+
+const base = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const siteUrl = "https://www.aiatlas.es";
+const canonicalRoutes = [
+  "/privacidad", "/comparativas", "/herramientas", "/herramienta/lovable", "/herramienta/windsurf", "/rankings/programar",
+  "/app/mejor-ia-para-estudiar", "/categorias/programacion", "/comparativas/suno-vs-udio", "/rankings/escribir",
+  "/recursos/calculadora-suscripciones-ia", "/investigaciones",
+];
+const failures = [];
+const check = (label, fn) => { try { fn(); } catch (error) { failures.push(`${label}: ${error.message}`); } };
+const get = (path, redirect = "follow") => fetch(base + path, { redirect });
+const canonicalOf = (html) => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+const robotsOf = (html) => html.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? "";
+
+for (const path of goneWithoutEquivalent) {
+  const res = await get(path, "manual");
+  const html = await res.text();
+  check(path, () => assert.equal(res.status, 404, `esperaba 404 y llegó ${res.status}`));
+  check(path, () => assert.match(robotsOf(html), /noindex/, "el 404 no lleva noindex"));
+}
+
+for (const { source, destination, statusCode } of urlAliases) {
+  const res = await get(source, "manual");
+  check(source, () => assert.equal(res.status, statusCode, `esperaba ${statusCode} y llegó ${res.status}`));
+  check(source, () => assert.equal(new URL(res.headers.get("location") ?? "", base).pathname, destination, "destino distinto"));
+}
+
+const sitemapXml = await (await get("/sitemap.xml")).text();
+const sitemap = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const sitemapPaths = new Set(sitemap.map((loc) => new URL(loc).pathname.replace(/(.)\/$/, "$1")));
+check("sitemap", () => assert.equal(sitemapPaths.size, sitemap.length, "URL repetidas"));
+check("sitemap", () => assert.ok(sitemap.every((loc) => loc.startsWith(siteUrl)), "URL fuera del dominio canónico"));
+for (const path of [...goneWithoutEquivalent, ...urlAliases.map(({ source }) => source)]) {
+  check("sitemap", () => assert.ok(!sitemapPaths.has(path), `${path} no debe estar en el sitemap`));
+}
+
+const home = await get("/");
+for (const [header, expected] of [["content-security-policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"], ["x-permitted-cross-domain-policies", "none"], ["x-frame-options", "DENY"], ["x-content-type-options", "nosniff"]]) {
+  check("cabeceras", () => assert.equal(home.headers.get(header), expected, header));
+}
+
+const robotsTxt = await (await get("/robots.txt")).text();
+check("robots.txt", () => assert.match(robotsTxt, /Allow: \//));
+check("robots.txt", () => assert.ok(!/Disallow: \/\s*$/m.test(robotsTxt), "bloquea todo el sitio"));
+check("robots.txt", () => assert.ok(robotsTxt.includes(`Sitemap: ${siteUrl}/sitemap.xml`), "sin sitemap"));
+for (const [, lastmod] of sitemapXml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) check("sitemap", () => assert.match(lastmod, /^\d{4}-\d{2}-\d{2}/, `lastmod inválido: ${lastmod}`));
+const llms = await get("/llms.txt");
+check("llms.txt", () => assert.equal(llms.status, 200));
+check("llms.txt", () => assert.ok(!sitemapPaths.has("/llms.txt"), "llms.txt no debe ir en el sitemap"));
+const llmsText = await llms.text();
+check("llms.txt", () => assert.ok(!/posicion(ar|amiento)|ranking garantizado/i.test(llmsText), "llms.txt no debe prometer posiciones"));
+
+const titles = new Map(), descriptions = new Map(), headings = new Map();
+const remember = (map, key, path) => map.set(key, [...(map.get(key) ?? []), path]);
+const linked = new Map();
+for (const path of new Set([...canonicalRoutes, ...sitemapPaths])) {
+  const res = await get(path, "manual");
+  const html = await res.text();
+  check(path, () => assert.equal(res.status, 200, `esperaba 200 y llegó ${res.status}`));
+  if (res.status !== 200) continue;
+  check(path, () => assert.equal(canonicalOf(html), siteUrl + (path === "/" ? "" : path), "canonical distinto"));
+  check(path, () => assert.ok(sitemapPaths.has(path), "página canónica fuera del sitemap"));
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+  const h1 = [...html.matchAll(/<h1[^>]*>/g)].length;
+  check(path, () => assert.ok(title.length >= 10 && title.length <= 75, `título de ${title.length} caracteres`));
+  check(path, () => assert.ok(description.length >= 70 && description.length <= 170, `descripción de ${description.length} caracteres`));
+  check(path, () => assert.equal(h1, 1, `${h1} H1`));
+  check(path, () => assert.ok(!/name="robots" content="noindex/.test(html), "noindex en una URL del sitemap"));
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) check(path, () => JSON.parse(json));
+  remember(titles, title, path); remember(descriptions, description, path);
+  const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "").trim();
+  if (heading) remember(headings, heading, path);
+  if (path === "/comparativas/suno-vs-udio") check(path, () => assert.ok(!html.includes("Comparativa en preparación") && html.includes("desactivada"), "Suno vs Udio sigue sin datos verificados"));
+  for (const [, href] of html.matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) {
+    const target = href.replace(/(.)\/$/, "$1");
+    if (!linked.has(target)) linked.set(target, path);
+  }
+}
+
+for (const [label, map] of [["título", titles], ["descripción", descriptions], ["H1", headings]]) {
+  for (const [value, paths] of map) if (paths.length > 1) failures.push(`${label} repetido en ${paths.join(", ")}: ${value.slice(0, 60)}`);
+}
+
+const aliasSources = new Set(urlAliases.map(({ source }) => source));
+for (const [target, from] of linked) {
+  check(`enlace ${target} (desde ${from})`, () => assert.ok(!aliasSources.has(target) && !goneWithoutEquivalent.includes(target), "enlace interno a una URL antigua"));
+  if (sitemapPaths.has(target) || /\.(?:xml|txt|png|jpe?g|webp|svg|ico)$/.test(target)) continue;
+  const res = await get(target, "manual");
+  check(`enlace ${target} (desde ${from})`, () => assert.equal(res.status, 200, `llegó ${res.status}`));
+}
+
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}
+console.log(`ok: ${sitemapPaths.size} URL del sitemap, ${linked.size} destinos enlazados, ${urlAliases.length} alias, ${goneWithoutEquivalent.length} rutas 404`);

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types scripts/test-logic.mjs"
+    "test": "node --experimental-strip-types scripts/test-logic.mjs",
+    "check:routes": "node --experimental-strip-types scripts/check-routes.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.26.0",

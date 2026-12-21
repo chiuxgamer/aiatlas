@@ -25,6 +25,11 @@ export default function ResourcesPage() {
           </li>
         ))}
       </ul>
+      <aside aria-labelledby="investigaciones-recursos" className="mt-10 border border-rule bg-surface p-5">
+        <h2 id="investigaciones-recursos" className="font-display text-2xl font-semibold">Investigaciones con los mismos datos</h2>
+        <p className="mt-2 text-secondary">Diez análisis propios calculados con los precios y condiciones verificados que usan estas herramientas: coste anual, planes gratuitos, uso comercial, español y tarifas de API.</p>
+        <Link href="/investigaciones" className="text-link mt-3 inline-block font-semibold">Ver las investigaciones</Link>
+      </aside>
     </section>
   );
 }

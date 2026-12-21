@@ -71,3 +71,49 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - Precios oficiales consultados el 28 de noviembre de 2026 y añadidos con fuente y fecha: Claude, ElevenLabs, Mistral Le Chat y Microsoft 365 (Personal, Familia, Premium y Pro). Se muestran en su ficha y alimentan la calculadora, que pasa a 25 planes. Plan gratuito verificado en ElevenLabs, Mistral y Suno.
 - No se incorporaron Cursor (la página mezclaba contenido de otro producto), Descript y Suno (promociones o periodo poco claro) ni Grammarly (moneda por región). Midjourney, Canva y Perplexity no se pudieron leer (403 o 404).
 
+
+## Calidad P0/P1 para AdSense · 3 de diciembre de 2026 (rama `calidad/p0-p1-adsense`, sin publicar)
+
+- Catálogo: 78 fichas (alta de GitHub Copilot). Eliminados valoraciones, puntuaciones, pros/contras heredados y superlativos; la prueba `npm test` impide que vuelvan. Código muerto retirado (`trending-tools`, `star-rating`, `score-bars`, tablas antiguas, `data/conversation.ts`).
+- Perfiles verificados con fuentes oficiales y fecha 3-dic-2026 (`data/tool-profiles.ts`): GitHub Copilot, Suno, Windsurf, Codeium, Perplexity, DeepSeek, Cursor y Claude. Lo que no se pudo leer figura como «No consta». Análisis documental, sin pruebas propias.
+- Tres comparativas reales (`data/comparison-guides.ts`): ChatGPT vs Gemini, Claude vs Gemini, Cursor vs GitHub Copilot, sin ganador absoluto. Midjourney vs Leonardo y Suno vs Udio quedan «en preparación».
+- Categorías con criterios de selección y estado de los datos; rankings con metodología; Gemini ampliada sin cambiar URL ni título.
+- Calculadora con aproximación en euros (BCE 1,0856 del 2-dic-2026, sin impuestos), comparador y recomendador con precio, español, uso comercial y privacidad, presupuesto ≤10 y ≤25; histórico de precios desde hoy (`data/price-history.ts`, `scripts/price-diff.mjs`).
+- Analítica: eventos solo con consentimiento y valores en lista blanca (`lib/track.ts`). Sin propiedad GA real, sigue desactivada. Anuncios apagados.
+- Sitemap con `lastModified` solo cuando hay fecha real. Metadescripciones recortadas.
+- Verificación: tests, tsc, eslint y build correctos; Brave/Playwright en 19 rutas a 375 y 1440 px sin violaciones axe ni desbordes (se corrigió un desborde móvil en las fichas con tabla de precios).
+- Pendiente: ~59 fichas finas, noticias con contexto, 10 títulos de 66–70 caracteres, datos legales (municipio, CP), propiedad de Analytics, estado de AdSense (panel no cargó). Candidatas en `private-seo/CANDIDATAS-NOINDEX-FUSION-2026-12-03.md`.
+
+## Rutas de investigaciones · 21 de diciembre de 2026 (rama `seo/research-pages-20261221`, sin publicar)
+
+- Nuevas `/investigaciones` y diez fichas `/investigaciones/[slug]` generadas desde `data/research.ts`: pregunta, hallazgos, método, tablas completas, límites, fuentes oficiales con fecha de verificación (3-dic-2026), JSON-LD `Article` y `BreadcrumbList`, y enlaces internos. Slug inexistente devuelve 404 (`dynamicParams = false`).
+- Títulos SEO propios de 60 caracteres o menos y descripciones únicas. Sitemap con las 11 rutas y `lastModified` igual a la fecha real de verificación (154 URL en total).
+- Enlazadas desde el pie, `/recursos` y la portada.
+- Revisión de datos: retirada una afirmación sin fuente (escenarios por perfil), reescritos dos hallazgos de ecosistemas y uno de imagen por API para no mezclar unidades ni planes no verificados; precios unitarios con hasta cuatro decimales (antes «0,00 US$»); añadida la fuente de acceso de estudiantes a GitHub Copilot.
+- Verificación: `npm test` (con nuevas comprobaciones de las investigaciones), `tsc`, ESLint y `next build --webpack` correctos. Brave + axe a 375 y 1440 px en las 11 rutas, portada y recursos, sin violaciones ni desbordes. El build con Turbopack no resuelve `node_modules` enlazado desde el worktree; en el checkout principal no aplica.
+
+## Revalidación, integración y mejoras · 21 de diciembre de 2026 (misma rama, sin publicar)
+
+- Integrado `origin/main` (77e1957) en la rama con un merge local sin cambios de contenido: publicar sería un avance directo de `main`.
+- Tarifas volátiles revalidadas con fuentes oficiales y corregidas solo con prueba: API de imagen de Stability retirada, FLUX.1 [dev] fuera de la tabla de BFL, oferta de estudiantes de Mistral retirada y BCE 1,0707. Detalle en el [registro de pruebas](docs/FUENTES-Y-PRUEBAS.md).
+- Las investigaciones muestran qué se revalidó y qué no, un ejemplo de cálculo reproducible y enlaces a las fichas citadas; la de planes de pago añade una comparación homogénea (solo precio mensual simple). Las fichas de herramienta enlazan a las investigaciones que las citan. Las comparativas calculan el euro con el tipo compartido.
+- Campo `corrected` en perfiles para fechar correcciones parciales (FLUX, Stable Diffusion, Mistral) sin dar por releído el perfil entero; el sitemap usa esa fecha.
+- Lista de comprobación para publicar: [docs/PUBLICAR-INVESTIGACIONES.md](docs/PUBLICAR-INVESTIGACIONES.md).
+
+## URL antiguas, fechas y avisos de precio · 21 de diciembre de 2026 (misma rama, sin publicar)
+- Clasificación de URL antiguas (local y producción, solo lectura): `/5`, `/10` y `/100` nunca tuvieron ruta en el historial → 404 legítimo con `noindex`. `/herramienta/codeium` → alias 301 a `/herramienta/windsurf` (mismo producto renombrado; codeium.com redirige a windsurf.com). `/privacidad`, `/comparativas`, `/herramientas`, `/herramienta/lovable`, `/herramienta/windsurf` y `/rankings/programar` son canónicas y siguen en 200. La redirección 308 existente de `/mejor-ia-para-estudiar` se conserva sin duplicar.
+- `lib/url-aliases.ts` es la única lista de alias (la usa `next.config.ts`) y la de rutas sin equivalente. Codeium sale del catálogo, de los perfiles y de los datos verificados; sus referencias pasan a Windsurf. Quedan 77 herramientas y 153 URL en el sitemap.
+- Comparativas: ChatGPT vs Gemini y Claude vs Gemini muestran «precios y conversión revalidados el 21 de diciembre» (campo `updated`, usado en `dateModified` y en el sitemap). Cursor vs Copilot no cambia.
+- Avisos visibles: promociones temporales (ElevenLabs hasta el 29-dic, Microsoft 365 primer mes sin fecha de fin, Deepgram en streaming) y tarifas que no se pudieron revalidar (Firefly, CapCut, Suno, Perplexity en la calculadora y las fichas; Suno, Perplexity, Ideogram y Lovable en los perfiles).
+- Enlaces internos: las fichas enlazan a sus rankings, a la guía de estudio (si sirven para estudiar) y a sus comparativas; tres investigaciones enlazan a `/app/mejor-ia-para-estudiar`, `/rankings/programar` y `/rankings/escribir`.
+- Pruebas: `npm test` amplía alias, 404, Codeium, fechas de comparativas y avisos de precio. Nuevo `npm run check:routes` (con `BASE_URL`) contra un servidor en marcha.
+
+## Suno vs Udio, auditoría técnica y páginas de alta intención · 21 de diciembre de 2026 (misma rama, sin publicar)
+- Suno vs Udio pasa de ejercicio «en preparación» a comparativa completa con 9 criterios, escenarios, ejercicio reproducible y 11 fuentes oficiales. Decisión documentada en `docs/FUENTES-Y-PRUEBAS.md`: se mantiene indexada. Perfiles de Suno y Udio corregidos con fecha; los precios de Suno quedan revalidados.
+- Promociones: `promo.until` es el último día incluido en hora peninsular española (`lib/promo.ts`). La promoción vencida se oculta al generar la página y también en el navegador aunque la página estática sea anterior; los textos de promoción salen de las notas de precio.
+- Páginas reforzadas: `/app/mejor-ia-para-estudiar`, `/rankings/escribir` y `/rankings/programar` con una tabla homogénea de datos ya verificados (plan gratuito, plan más barato, derechos, entrenamiento, fecha) y una prueba reproducible, sin resultados inventados. Fecha visible y `lastmod` del 21-dic.
+- Auditoría: robots.txt correcto; sitemap con 153 URL, `lastmod` solo con fecha real (29 sin fecha); canónicas propias, un H1 por página, títulos, descripciones y H1 únicos, JSON-LD válido. Corregidas tres descripciones fuera de rango. Nuevo `public/llms.txt` descriptivo, sin promesas de posicionamiento.
+- `npm run check:routes` comprueba además robots.txt, lastmod, llms.txt, longitudes, H1, duplicados y JSON-LD.
+
+## Cierre de versión · 21 de diciembre de 2026
+- Candidata `release/candidata-20261221` (local). `origin/main` sigue en `77e1957`. Compilación normal con Turbopack verificada en copia aislada. Plan de publicación y rollback en `docs/PUBLICAR-INVESTIGACIONES.md`. Usos de Udio sin sugerir descargas, que están desactivadas según su ayuda oficial.

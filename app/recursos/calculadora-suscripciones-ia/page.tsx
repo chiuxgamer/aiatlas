@@ -1,5 +1,6 @@
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SubscriptionCalculator } from "@/components/resources/subscription-calculator";
+import { dayIn } from "@/lib/promo";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -15,7 +16,7 @@ export default function Page() {
       <p className="kicker">Calculadora</p>
       <h1 className="display-title mt-3 text-5xl sm:text-7xl">Calculadora de suscripciones de IA</h1>
       <p className="mt-4 text-lg text-secondary">Suma tus suscripciones y descubre cuánto pagas al mes y al año. Usa precios oficiales con fuente o introduce el tuyo.</p>
-      <div className="section-rule mt-8"><SubscriptionCalculator /></div>
+      <div className="section-rule mt-8"><SubscriptionCalculator serverDay={dayIn()} /></div>
       <section className="article-content mt-9 border-t border-rule pt-6">
         <h2>Cómo se calcula</h2>
         <p>Coste anual = suma de los precios mensuales × 12. Los totales se separan por moneda porque AIAtlas no aplica tipos de cambio. El cálculo se hace en tu navegador y no se guarda ni se envía.</p>
