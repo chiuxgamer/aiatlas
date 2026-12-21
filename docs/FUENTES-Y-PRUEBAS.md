@@ -168,7 +168,7 @@ Páginas oficiales leídas el 21-dic-2026 (texto servido y, cuando la página se
 Verificación: `npm test`, `tsc`, ESLint y build con Webpack correctos; build con Turbopack correcto con `turbopack.root` temporal (no guardado). Brave + axe en 21 rutas a 375 px (CPU ×4 y red limitada) y 1440 px: sin violaciones, sin desbordes, CLS 0 y LCP local por debajo de 0,7 s.
 
 ## Suno vs Udio · decisión del 21 de diciembre de 2026
-**Decisión: completar y mantener indexada** (no `noindex`). Hay evidencia oficial suficiente para una decisión útil: Udio tiene la descarga desactivada desde el 17-feb-2026 y Suno solo da uso comercial a lo descargado con un plan de pago, con derechos perpetuos tras cancelar.
+**Decisión: completar y mantener indexada** (no `noindex`). Hay evidencia oficial suficiente para una decisión útil: Udio tiene la descarga desactivada desde el 17-feb-2026 y el uso comercial en Suno exige plan de pago y descarga permitida.
 
 | Dato | Fuente oficial | Estado |
 |---|---|---|
@@ -179,3 +179,14 @@ Verificación: `npm test`, `tsc`, ESLint y build con Webpack correctos; build co
 | Subida de audio, voces, prueba y cancelación en Udio | help.udio.com 10754328, 12055317, 13338649, 10739199 | Confirmado |
 | Precios de Udio | udio.com/pricing sin contenido legible | **No consta**; la ayuda solo los usa como ejemplo y así se indica |
 | Calidad musical | — | No comparada: sin pruebas propias. Se ofrece un ejercicio reproducible |
+
+### Cautela sobre derechos de Suno (revisión previa a publicar, 21-dic-2026)
+| Cuestión | Qué dice la fuente | Cómo se publica |
+|---|---|---|
+| Uso comercial | suno.com/terms lo liga a una descarga permitida por el plan; help 2425729 dice que lo creado gratis es no comercial | Se piden las dos comprobaciones: plan al crear y descarga permitida |
+| Derechos retroactivos | help 2425729: no por defecto; casos concretos, sin garantía | No se presumen |
+| Descargas | help 13926209: Free hasta 7 de prueba en total; Pro 20 y Premier 60 al mes. help 13876865 distingue cuentas anteriores y posteriores al 3-sep-2026 | Se indican las de prueba, solo uso personal |
+| Licencia y copyright | terms: cede derechos propios, sin garantizar que exista copyright | Se distinguen |
+| Contradicciones | La FAQ 13614785 sigue hablando de cambios «próximos» de septiembre de 2026 | Sin permisos absolutos; lectura prudente |
+
+Las páginas de ayuda no muestran fecha. Las cláusulas finales de las condiciones no se leyeron.

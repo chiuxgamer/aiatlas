@@ -315,7 +315,7 @@ const outputLabel: Record<Output, string> = {
 };
 const rights: { slug: string; output: Output; note: string }[] = [
   { slug: "github-copilot", output: "sin-reclamo", note: "La indemnización de propiedad intelectual solo figura en Business y Enterprise." },
-  { slug: "suno", output: "no-consta", note: "Uso comercial solo en planes de pago y solo para canciones descargadas mientras se está suscrito." },
+  { slug: "suno", output: "no-consta", note: "Uso comercial solo con plan de pago y descarga permitida; lo creado en el plan gratuito no lo tiene por defecto." },
   { slug: "elevenlabs", output: "cedido", note: "El plan Free es solo no comercial; los de pago permiten uso comercial." },
   { slug: "descript", output: "cedido", note: "Titularidad «en la medida protegible»; el derecho de autor de lo generado por IA puede no estar claro." },
   { slug: "assemblyai", output: "no-consta", note: "Licencia para fines internos del cliente; prohíbe usar el resultado para entrenar modelos competidores." },

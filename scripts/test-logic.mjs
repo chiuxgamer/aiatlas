@@ -181,6 +181,13 @@ assert.ok(toolProfiles.udio.corrected && toolProfiles.suno.corrected && !toolPro
 // Udio no permite descargar (ayuda oficial, 17-feb-2026): sus usos no deben sugerir un archivo para publicar fuera de udio.com.
 assert.ok(!catalog.find(({ slug }) => slug === "udio").useCases.some((useCase) => /publicidad|contenido|descarga/i.test(useCase)), "los usos de Udio sugieren una descarga no disponible");
 
+// Derechos de Suno: sin permisos absolutos; plan al crear, descarga permitida y licencia distinta de copyright.
+const sunoText = JSON.stringify([sunoUdio, toolProfiles.suno]);
+assert.ok(!/Free 0 descargas|son perpetuos|ni descargas ni uso comercial|no incluye descargas/.test(sunoText), "afirmación absoluta sobre Suno");
+assert.match(sunoText, /creaste la canción/);
+assert.match(sunoText, /derecho de autor/);
+for (const id of ["13876865", "13926209", "13614785", "2425729"]) for (const entry of [sunoUdio, toolProfiles.suno]) assert.ok(entry.sources.some(({ href }) => href.endsWith(id)), `falta la fuente de Suno ${id}`);
+
 // Guías por tarea: herramientas del catálogo y de su ranking, con prueba reproducible.
 const { taskGuides, taskGuidesUpdated } = await import("../data/task-guides.ts");
 assert.ok(iso.test(taskGuidesUpdated));
