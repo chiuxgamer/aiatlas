@@ -19,7 +19,7 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
         <h2 id="que-hace" className="text-2xl font-semibold">Qué hace {name}</h2>
         <p className="mt-3 leading-7 text-secondary">{profile.does}</p>
         <p className="mt-4 rounded-lg border border-rule bg-surface p-3 text-sm text-secondary">
-          <strong className="text-ink">Tipo de análisis: documental.</strong> {profile.supplied?.all ? "Ninguna página oficial se ha podido leer." : <>Información leída en páginas oficiales el {formatEditorialDate(profile.checked)}{profile.supplied ? ", salvo lo marcado como aportado" : ""}.</>}{profile.supplied && <> <strong className="text-ink">Datos aportados el <time dateTime={profile.supplied.date}>{formatEditorialDate(profile.supplied.date)}</time> y no comprobados:</strong> {profile.supplied.note}</>}
+          <strong className="text-ink">Tipo de análisis: documental.</strong> {profile.supplied?.all ? "Ninguna página oficial se ha podido leer." : <>Información leída en páginas oficiales el {formatEditorialDate(profile.checked)}{profile.supplied ? ", salvo lo marcado como aportado" : ""}.</>}{profile.supplied && <> <strong className="text-ink">Datos aportados el <time dateTime={profile.supplied.date}>{formatEditorialDate(profile.supplied.date)}</time> y no comprobados:</strong> {profile.supplied.note}</>}{" "}
           AIAtlas no ha probado {name} con una cuenta propia. «No consta» significa que la página leída no lo indica, no que no exista.
           {profile.corrected && <> <strong className="text-ink">Corregido el <time dateTime={profile.corrected.date}>{formatEditorialDate(profile.corrected.date)}</time>:</strong> {profile.corrected.scope}.</>}
           {profile.notRechecked && <> <strong className="text-ink">Precios sin revalidar:</strong> se intentó comprobarlos el <time dateTime={profile.notRechecked.date}>{formatEditorialDate(profile.notRechecked.date)}</time>, pero {profile.notRechecked.reason}. Confirma el importe en la web oficial antes de pagar.</>}
@@ -45,7 +45,7 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
       {profile.specifics && profile.specifics.length > 0 && (
         <section aria-labelledby="criterios">
           <h2 id="criterios" className="text-2xl font-semibold">Criterios propios de {profile.kind ? profile.kind.toLowerCase() : "esta categoría"}</h2>
-          <p className="mt-2 text-sm text-secondary">Los puntos que más pesan al elegir una herramienta de este tipo, con lo que dicen sus páginas oficiales.</p>
+          <p className="mt-2 text-sm text-secondary">Los puntos que más pesan al elegir una herramienta de este tipo, {profile.supplied ? "con lo que dicen las fuentes indicadas; las marcadas como aportadas no se han comprobado." : "con lo que dicen sus páginas oficiales."}</p>
           <dl className="mt-3 grid gap-3 sm:grid-cols-2">
             {profile.specifics.map((item) => (
               <div key={item.label} className="rounded-xl border border-rule p-4">
@@ -62,7 +62,7 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
           <h2 id="precios" className="text-2xl font-semibold">{profile.supplied ? "Precios (fuente aportada, sin comprobar)" : "Precios oficiales"}</h2>
           <div className="mt-3 overflow-x-auto" role="region" aria-label={`Precios de ${name}`} tabIndex={0}>
             <table className="w-full min-w-[32rem] text-left text-sm">
-              <thead><tr className="border-b border-rule"><th scope="col" className="py-2 pr-3">Plan</th><th scope="col" className="py-2 pr-3">Precio oficial</th>{hasUsd && <th scope="col" className="py-2">Equivalente orientativo en euros</th>}</tr></thead>
+              <thead><tr className="border-b border-rule"><th scope="col" className="py-2 pr-3">Plan</th><th scope="col" className="py-2 pr-3">{profile.supplied ? "Precio aportado" : "Precio oficial"}</th>{hasUsd && <th scope="col" className="py-2">Equivalente orientativo en euros</th>}</tr></thead>
               <tbody>
                 {profile.plans.map((plan) => (
                   <tr key={plan.name} className="border-b border-rule align-top">
@@ -121,11 +121,11 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
 
       <section className="grid gap-5 md:grid-cols-2" aria-label="Ventajas y limitaciones documentadas">
         <div className="rounded-xl border border-rule p-5">
-          <h2 className="text-xl font-semibold">Ventajas documentadas</h2>
+          <h2 className="text-xl font-semibold">{profile.supplied?.all ? "Ventajas según lo aportado" : "Ventajas documentadas"}</h2>
           <List items={profile.strengths} />
         </div>
         <div className="rounded-xl border border-rule p-5">
-          <h2 className="text-xl font-semibold">Limitaciones documentadas</h2>
+          <h2 className="text-xl font-semibold">{profile.supplied?.all ? "Limitaciones según lo aportado" : "Limitaciones documentadas"}</h2>
           <List items={profile.limits} />
         </div>
       </section>
