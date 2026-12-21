@@ -11,6 +11,7 @@ import { toolProfiles } from "@/data/tool-profiles";
 import { formatEditorialDate } from "@/data/editorial";
 
 type Props = { params: Promise<{ slug: string }> };
+type ComparisonSide = NonNullable<ReturnType<typeof getComparison>>["left"];
 
 export function generateStaticParams() {
   return publishedComparisons.map(({ slug }) => ({ slug }));
@@ -43,7 +44,7 @@ export default async function ComparativaPage({ params }: Props) {
         <Link href={newsroom.href} className="text-link">{newsroom.name}</Link>
         <Link href="/politica-editorial#metodologia" className="text-link">Metodología editorial</Link>
       </p>
-      {guide && <GuideBody guide={guide} left={left.name} right={right.name} />}
+      {guide && <GuideBody guide={guide} left={left} right={right} />}
       {!guide && (editorial ? (
         <section className="mt-8 rounded-2xl border border-rule bg-surface p-5 sm:p-7">
           <h2 className="text-xl font-bold">Prueba con el mismo encargo</h2>
@@ -76,7 +77,7 @@ function VerifiedSummary({ slug, name }: { slug: string; name: string }) {
   if (!profile) return <p className="mt-4 text-sm text-secondary"><strong className="text-ink">Sin verificar:</strong> AIAtlas no ha podido leer las condiciones oficiales de {name}, así que no compara su precio ni sus derechos de uso.</p>;
   return (
     <div className="mt-4 text-sm text-secondary">
-      <h3 className="font-semibold text-ink">Datos verificados el {formatEditorialDate(profile.checked)}</h3>
+      <h3 className="font-semibold text-ink">{profile.supplied?.all ? "Datos aportados, sin comprobar" : `Datos verificados el ${formatEditorialDate(profile.checked)}`}</h3>
       <ul className="mt-2 list-disc space-y-1 pl-5">
         {profile.plans.slice(0, 4).map((plan) => <li key={plan.name}>{plan.name}: {plan.usd === 0 ? "gratis" : plan.usd !== undefined ? `${plan.usd} USD ${plan.period ?? ""}` : "no consta"}</li>)}
         <li>Uso comercial: {profile.commercial[0]}</li>
@@ -85,20 +86,22 @@ function VerifiedSummary({ slug, name }: { slug: string; name: string }) {
   );
 }
 
-function GuideBody({ guide, left, right }: { guide: (typeof comparisonGuides)[string]; left: string; right: string }) {
+function GuideBody({ guide, left: leftTool, right: rightTool }: { guide: (typeof comparisonGuides)[string]; left: ComparisonSide; right: ComparisonSide }) {
+  const left = leftTool.name, right = rightTool.name;
   const label = { left, right, depends: "Depende de tu caso" } as const;
   return (
     <div className="mt-8 space-y-10">
-      <JsonLd data={{ "@type": "Article", headline: `${left} vs ${right}`, dateModified: guideModified(guide), inLanguage: "es", citation: guide.sources.map(({ href }) => href), publisher: { "@type": "Organization", name: "AIAtlas", url: siteUrl } }} />
+      <JsonLd data={{ "@type": "Article", headline: `${left} vs ${right}`, dateModified: guideModified(guide), inLanguage: "es", citation: guide.sources.filter((source) => !source.supplied).map(({ href }) => href), publisher: { "@type": "Organization", name: "AIAtlas", url: siteUrl } }} />
       <section className="rounded-2xl border border-rule bg-surface p-5 sm:p-7">
         <h2 className="text-xl font-bold">La decisión que ayuda a tomar</h2>
         <p className="mt-3 text-ink">{guide.decision}</p>
         <h3 className="mt-5 font-semibold">Cómo se ha hecho</h3>
         <p className="mt-2 text-secondary">{guide.method}</p>
-        <p className="mt-3 text-sm text-secondary">Datos verificados el <time dateTime={guide.checked}>{formatEditorialDate(guide.checked)}</time>{guide.updated && <>; {guide.updated.scope} el <time dateTime={guide.updated.date}>{formatEditorialDate(guide.updated.date)}</time></>}. Análisis documental, sin pruebas de uso propias.</p>
+        <p className="mt-3 text-sm text-secondary">{guide.supplied ? "Revisado el " : "Datos verificados el "}<time dateTime={guide.checked}>{formatEditorialDate(guide.checked)}</time>{guide.updated && <>; {guide.updated.scope} el <time dateTime={guide.updated.date}>{formatEditorialDate(guide.updated.date)}</time></>}. Análisis documental, sin pruebas de uso propias.</p>
+        {guide.supplied && <p className="mt-3 border-l-2 border-accent pl-3 text-sm text-secondary"><strong className="text-ink">Datos sin comprobar:</strong> {guide.supplied}</p>}
       </section>
       <section aria-labelledby="tabla">
-        <h2 id="tabla" className="text-2xl font-semibold">Tabla comparativa con datos oficiales</h2>
+        <h2 id="tabla" className="text-2xl font-semibold">{guide.supplied ? "Tabla comparativa" : "Tabla comparativa con datos oficiales"}</h2>
         <div className="mt-4 overflow-x-auto" role="region" aria-label="Tabla comparativa" tabIndex={0}>
           <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
             <caption className="sr-only">{left} frente a {right}</caption>
@@ -146,7 +149,8 @@ function GuideBody({ guide, left, right }: { guide: (typeof comparisonGuides)[st
       </section>
       <section aria-labelledby="fuentes-comp" className="text-sm text-secondary">
         <h2 id="fuentes-comp" className="text-lg font-semibold text-ink">Fuentes oficiales</h2>
-        <ul className="mt-2 grid gap-1 sm:grid-cols-2">{guide.sources.map((source) => <li key={source.href}><a className="text-link" href={source.href} rel="noopener">{source.title}</a></li>)}</ul>
+        <ul className="mt-2 grid gap-1 sm:grid-cols-2">{guide.sources.map((source) => <li key={source.href}><a className="text-link" href={source.href} rel="noopener">{source.title}</a>{source.supplied && " — aportada; AIAtlas no la ha podido leer"}</li>)}</ul>
+        <p className="mt-3">Fichas: {[leftTool, rightTool].map((tool, index) => <span key={tool.name}>{index > 0 && " y "}{tool.entry ? <Link className="text-link" href={`/herramienta/${tool.entry.slug}`}>{tool.name}</Link> : tool.name}</span>)}.</p>
         <p className="mt-3">Compara también con la <Link className="text-link" href="/recursos/calculadora-suscripciones-ia">calculadora de suscripciones</Link> y el <Link className="text-link" href="/recursos/comparador-herramientas-ia">comparador de herramientas</Link>.</p>
       </section>
     </div>

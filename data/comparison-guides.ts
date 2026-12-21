@@ -6,7 +6,7 @@ import { fx, usdToEur } from "./fx.ts";
 const approxEur = (usd: number) => usdToEur(usd).toFixed(2).replace(".", ",") + " €";
 const fxDay = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "UTC" }).format(new Date(fx.date));
 
-export type GuideSource = { title: string; href: string };
+export type GuideSource = { title: string; href: string; supplied?: true };
 export type GuideRow = { criterion: string; left: string; right: string };
 export type GuideScenario = { profile: string; leaning: "left" | "right" | "depends"; why: string };
 export type ComparisonGuide = {
@@ -16,6 +16,8 @@ export type ComparisonGuide = {
   updated?: { date: string; scope: string };
   /** Ejercicio reproducible para que el lector compare la calidad por su cuenta (AIAtlas no publica resultados propios). */
   practice?: { steps: string[]; observe: string };
+  /** Aviso cuando parte de los datos vienen de fuentes aportadas y no leídas. */
+  supplied?: string;
   decision: string;
   method: string;
   rows: GuideRow[];
@@ -29,6 +31,7 @@ const checked = "2026-12-03";
 /** Fecha del último cambio real de una guía (para dateModified y el sitemap). */
 export const guideModified = (guide: ComparisonGuide) => guide.updated?.date ?? guide.checked;
 const s = (title: string, href: string): GuideSource => ({ title, href });
+const aportada = (title: string, href: string): GuideSource => ({ title, href, supplied: true });
 
 export const comparisonGuides: Record<string, ComparisonGuide> = {
   "chatgpt-vs-gemini": {
@@ -164,5 +167,39 @@ export const comparisonGuides: Record<string, ComparisonGuide> = {
     },
     caveats: ["Los precios de Suno se muestran con «$» sin código de moneda y pueden aparecer en moneda local según la conexión.", "Las condiciones de Suno se leyeron en parte; las de Udio no se pudieron leer.", "Las páginas de Suno no coinciden del todo: las condiciones ligan el uso comercial a la descarga y la ayuda, además, al plan con el que creaste la canción; aquí se aplica la lectura más prudente. Algunas páginas de ayuda siguen hablando de cambios futuros de septiembre de 2026.", "Una licencia comercial no garantiza derecho de autor ni que la canción no afecte a derechos de terceros.", "La descarga en Udio puede volver a activarse: revisa su centro de ayuda antes de decidir.", "No se compara la calidad de las canciones."],
     sources: [s("Suno · Planes", "https://suno.com/pricing"), s("Suno · Condiciones (revisión del 10 de agosto de 2026)", "https://suno.com/terms"), s("Suno · Derechos con una suscripción de pago", "https://help.suno.com/en/articles/9601665"), s("Suno · Canciones del plan gratuito tras suscribirse", "https://help.suno.com/en/articles/2425729"), s("Suno · Cómo funcionan las descargas", "https://help.suno.com/en/articles/13876865"), s("Suno · Descargas incluidas en cada suscripción", "https://help.suno.com/en/articles/13926209"), s("Suno · Cambios en descargas y condiciones (FAQ)", "https://help.suno.com/en/articles/13614785"), s("Udio · Cambios por el acuerdo con Universal Music Group (17 de febrero de 2026)", "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership"), s("Udio · Acuerdo con Warner Music Group", "https://help.udio.com/en/articles/12874375-udio-warner-music-group-wmg-partnership"), s("Udio · Créditos y límites", "https://help.udio.com/en/articles/10739134-credits-and-credit-limits"), s("Udio · Crear música con tu audio", "https://help.udio.com/en/articles/10754328-create-music-with-your-own-audio"), s("Udio · Voces", "https://help.udio.com/en/articles/12055317-voices"), s("Udio · Prueba de suscripción", "https://help.udio.com/en/articles/13338649-the-subscription-trial"), s("Udio · Cambiar o cancelar la suscripción", "https://help.udio.com/en/articles/10739199-changing-or-canceling-your-subscription")],
+  },
+  "midjourney-vs-leonardo-ai": {
+    slug: "midjourney-vs-leonardo-ai", checked: "2026-12-22",
+    supplied: "Los datos de Midjourney y los precios y términos de Leonardo proceden de páginas oficiales aportadas el 22 de diciembre que AIAtlas no ha podido leer: sus webs rechazaron la lectura automática. Van marcados como «aportado».",
+    decision: "Cuál encaja si te importan, por este orden, de quién son las imágenes, si otros pueden verlas y cuánto pagas al mes.",
+    method: "Análisis documental. De Leonardo se leyeron dos artículos de ayuda (uso comercial y propiedad; imágenes públicas y privadas). El resto de datos de la tabla son aportados y están marcados. No se generó ninguna imagen ni se comparan calidad, velocidad o número de imágenes: los tokens de Leonardo y las horas de GPU de Midjourney no son equivalentes.",
+    rows: [
+      { criterion: "Precio mensual de entrada a pago", left: "10 USD; otros planes 30, 60 (Pro) y 120 (Mega). Aportado, sin impuestos confirmados.", right: "Essential 12 USD; Premium 30 y Ultimate 60. Aportado, sin impuestos; depende de la periodicidad y no consta a cuál corresponde cada cifra." },
+      { criterion: "Cómo se mide el uso", left: "Horas rápidas de GPU y modo relax según el plan (aportado; sin cifras comprobadas).", right: "Tokens en la aplicación; la API se cobra aparte en dólares." },
+      { criterion: "Probar sin pagar", left: "Sin prueba gratuita en web ni Discord; prueba limitada en niji journey para iOS y Android (aportado).", right: "150 tokens diarios (aportado). La ayuda confirma que existen generaciones gratuitas con tokens diarios." },
+      { criterion: "Imágenes privadas", left: "Modo Stealth solo en Pro y Mega; en espacios compartidos sigue siendo visible (aportado).", right: "La ayuda dice que cualquiera, también gratis, puede activar el modo privado; la tabla de precios aportada lo reserva a los planes de pago. Sin resolver." },
+      { criterion: "De quién es lo que generas", left: "Tuyo, con excepciones y un umbral de 1 M USD de ingresos anuales (aportado).", right: "De pago: tuyo mientras cumplas los términos. Gratis: de Leonardo.Ai." },
+      { criterion: "Uso comercial", left: "Sujeto a las condiciones y sus excepciones, no comprobadas.", right: "Permitido en todos los planes; en gratis, mediante licencia no exclusiva (ayuda oficial)." },
+      { criterion: "Derecho de autor", left: "La propiedad contractual no lo garantiza.", right: "La titularidad contractual no lo garantiza." },
+      { criterion: "Entrenamiento con tus imágenes", left: "No consta.", right: "Privadas: no sin tu consentimiento. Públicas: pueden usarse para entrenar (ayuda oficial)." },
+      { criterion: "Dónde se usa", left: "Web y Discord.", right: "Aplicación web; API aparte." },
+    ],
+    differences: [
+      "La diferencia documentada más clara es la titularidad en gratis: Leonardo se queda con las generaciones gratuitas y te da una licencia no exclusiva; en Midjourney no hay prueba gratuita en web ni Discord según lo aportado.",
+      "La privacidad no depende de lo mismo: en Midjourney, del plan y del espacio donde generes; en Leonardo, de activar el modo privado, con una contradicción abierta para el plan gratuito.",
+      "Los precios no se pueden comparar por imagen: ni las horas de GPU ni los tokens tienen una equivalencia comprobada.",
+    ],
+    scenarios: [
+      { profile: "Quieres probar antes de pagar", leaning: "right", why: "Leonardo tiene tokens diarios. Recuerda que lo generado gratis pertenece a Leonardo.Ai, aunque puedas usarlo comercialmente." },
+      { profile: "Encargo para un cliente que exige ser titular", leaning: "depends", why: "En Leonardo, genera con suscripción o tokens de pago. En Midjourney, lee las excepciones y el umbral de ingresos. En ambos, la propiedad por contrato no asegura derecho de autor: acláralo con el cliente." },
+      { profile: "Material confidencial antes de un lanzamiento", leaning: "depends", why: "Midjourney exige Pro o Mega y evitar canales compartidos. En Leonardo, activa el modo privado y comprueba en tu cuenta que está disponible antes de subir nada." },
+      { profile: "Integrar generación en tu producto", leaning: "right", why: "Leonardo tiene una API documentada de pago por uso, distinta de la suscripción. El catálogo no registra API para Midjourney." },
+    ],
+    practice: {
+      steps: ["Escribe tu caso en cuatro líneas: cuántas piezas al mes, si son confidenciales, si el cliente exige la titularidad y los ingresos anuales de tu empresa.", "Abre la página de precios de cada uno y anota importe, periodicidad, impuestos y qué incluye el plan que te serviría. No crees nada ni gastes créditos.", "En las condiciones, localiza con el buscador del navegador «own», «commercial», «public» y «private», y copia las frases que afectan a tu caso con su fecha.", "Marca cada requisito como cumplido, no cumplido o no consta. Si algo decisivo no consta, pregunta al soporte por escrito antes de pagar."],
+      observe: "Si la titularidad o la confidencialidad son obligatorias, decídelas primero: el precio y el estilo vienen después.",
+    },
+    caveats: ["Los datos aportados no se han comprobado: confírmalos en la fuente antes de decidir.", "No se compara calidad, velocidad ni número de imágenes.", "La titularidad contractual no es derecho de autor ni garantiza que una imagen no afecte a derechos de terceros.", "Esto no es asesoramiento jurídico."],
+    sources: [s("Leonardo.Ai · Uso comercial y propiedad (ayuda, leída el 22-dic-2026)", "https://intercom.help/leonardo-ai/en/articles/8044018-commercial-use-and-ownership"), s("Leonardo.Ai · Imágenes públicas y privadas (ayuda, leída el 22-dic-2026)", "https://intercom.help/leonardo-ai/en/articles/8044029-private-public-images"), aportada("Leonardo.Ai · Precios", "https://leonardo.ai/pricing"), aportada("Leonardo.Ai · Términos", "https://leonardo.ai/terms-of-service"), aportada("Midjourney · Comparación de planes", "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"), aportada("Midjourney · Condiciones del servicio", "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service"), aportada("Midjourney · Prueba gratuita", "https://docs.midjourney.com/hc/en-us/articles/27870399340173-Free-Trials")],
   },
 };

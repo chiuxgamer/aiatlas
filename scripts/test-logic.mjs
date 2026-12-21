@@ -188,6 +188,31 @@ assert.match(sunoText, /creaste la canción/);
 assert.match(sunoText, /derecho de autor/);
 for (const id of ["13876865", "13926209", "13614785", "2425729"]) for (const entry of [sunoUdio, toolProfiles.suno]) assert.ok(entry.sources.some(({ href }) => href.endsWith(id)), `falta la fuente de Suno ${id}`);
 
+// Imagen: discrepancia de Leonardo, precios sin mezclar y comparativa completa sin datos presentados como leídos.
+const { toolFacts } = await import("../data/tool-facts.ts");
+const mjGuide = comparisonGuides["midjourney-vs-leonardo-ai"];
+const { leonardo, midjourney } = toolProfiles;
+assert.ok(mjGuide && mjGuide.rows.length >= 7 && mjGuide.rows.length <= 10 && mjGuide.practice.steps.length >= 3 && mjGuide.supplied, "Midjourney vs Leonardo sigue en preparación");
+const privacyRow = mjGuide.rows.find(({ criterion }) => criterion === "Imágenes privadas");
+assert.ok(/cualquiera/.test(privacyRow.right) && /reserva a los planes de pago/.test(privacyRow.right) && /Sin resolver/.test(privacyRow.right), "se perdió la discrepancia del modo privado de Leonardo");
+assert.ok(/plan gratuito/.test(leonardo.specifics.find(({ label }) => label === "Imágenes públicas o privadas").value + leonardo.verdict));
+assert.deepEqual(midjourney.plans.map(({ usd }) => usd), [10, 30, 60, 120]);
+assert.deepEqual(leonardo.plans.map(({ usd }) => usd), [0, 12, 30, 60]);
+assert.ok(midjourney.supplied.all && midjourney.sources.every((source) => source.supplied), "Midjourney presenta como leídas fuentes que no se leyeron");
+assert.ok(leonardo.sources.filter((source) => source.supplied).every(({ href }) => href.startsWith("https://leonardo.ai/")));
+assert.ok(mjGuide.sources.filter((source) => !source.supplied).every(({ href }) => href.startsWith("https://intercom.help/leonardo-ai/")));
+assert.ok(!toolFacts.midjourney && !/wikipedia/i.test(JSON.stringify([midjourney, catalog.find(({ slug }) => slug === "midjourney")])), "Midjourney sigue dependiendo de Wikipedia");
+assert.ok(!planPresets.some(({ slug }) => slug === "midjourney" || slug === "leonardo"), "precios sin comprobar en la calculadora");
+
+// Utilidades de check:routes.
+const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
+assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));
+assert.ok(!metaNoindex('<meta name="robots" content="index, follow, max-image-preview:large"><meta name="description" content="noindex">'));
+assert.ok(headerNoindex("googlebot: noindex") && !headerNoindex("index, max-image-preview:none") && !headerNoindex(null));
+const okArticle = { "@type": "Article", author: { name: "R", url: "https://x/a" }, dateModified: "2026-12-21", mainEntityOfPage: "u" };
+assert.deepEqual(researchArticleIssues([okArticle], { url: "u", lastmod: "2026-12-21", today: "2026-12-22" }), []);
+assert.equal(researchArticleIssues([{ ...okArticle, author: undefined, dateModified: "2027-01-01" }], { url: "u", today: "2026-12-22" }).length, 2);
+
 // Guías por tarea: herramientas del catálogo y de su ranking, con prueba reproducible.
 const { taskGuides, taskGuidesUpdated } = await import("../data/task-guides.ts");
 assert.ok(iso.test(taskGuidesUpdated));

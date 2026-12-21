@@ -26,6 +26,8 @@ export type ResearchPiece = {
   example?: { title: string; steps: string[] };
   /** Revalidación posterior de las tarifas volátiles: fecha, alcance y lo que no se pudo confirmar. */
   rechecked?: { date: string; summary: string; notRechecked: string[] };
+  /** Actualización puntual de datos que no son precios. */
+  amended?: { date: string; summary: string };
   related: { label: string; href: string }[];
 };
 
@@ -355,7 +357,7 @@ const rights: { slug: string; output: Output; note: string }[] = [
   { slug: "deepseek", output: "no-consta", note: "No constan la licencia de los modelos ni el uso comercial en las páginas leídas." },
   { slug: "claude", output: "no-consta", note: "No se leyeron los términos de consumo ni los comerciales." },
   { slug: "udio", output: "no-consta", note: "El centro de ayuda describe créditos, no derechos sobre las canciones." },
-  { slug: "leonardo", output: "no-consta", note: "Los términos devolvieron un error de acceso." },
+  { slug: "leonardo", output: "depende", note: "De pago: el resultado es del usuario. Gratis: es de Leonardo.Ai, con licencia no exclusiva que permite uso comercial (ayuda oficial)." },
   { slug: "grok", output: "no-consta", note: "Los términos devolvieron un error de acceso (403)." },
   { slug: "microsoft-copilot", output: "no-consta", note: "Los términos de uso enlazados no se leyeron." },
   { slug: "groq", output: "no-consta", note: "El acuerdo de servicios de la nube no se leyó." },
@@ -371,6 +373,7 @@ const commercialRights: ResearchPiece = (() => {
   const sorted = [...rights].sort((a, b) => order.indexOf(a.output) - order.indexOf(b.output));
   return {
     slug: "derechos-de-uso-comercial-herramientas-ia",
+    amended: { date: "2026-12-22", summary: "Se actualizó solo la fila de Leonardo AI, con su artículo de ayuda sobre uso comercial y propiedad; antes figuraba como «no consta». El resto mantiene la lectura del 3 de diciembre." },
     seoTitle: "Uso comercial en herramientas de IA: qué dicen sus términos",
     title: "Derechos de uso comercial en herramientas de IA: qué dicen las condiciones y qué no",
     description: `Qué documentan las condiciones oficiales de ${total} herramientas sobre la titularidad del resultado y su uso comercial.`,
@@ -848,4 +851,4 @@ export const researchPieces: ResearchPiece[] = [
 
 export const getResearch = (slug: string) => researchPieces.find((piece) => piece.slug === slug);
 export const researchForTool = (slug: string) => researchPieces.filter((piece) => piece.tools.includes(slug));
-export const researchUpdated = (piece: ResearchPiece) => piece.rechecked?.date ?? piece.checked;
+export const researchUpdated = (piece: ResearchPiece) => [piece.checked, piece.rechecked?.date, piece.amended?.date].filter((date): date is string => Boolean(date)).sort().at(-1)!;

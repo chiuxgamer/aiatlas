@@ -35,7 +35,7 @@ export const comparisons = [
     slug: "midjourney-vs-leonardo-ai",
     left: "midjourney",
     right: "leonardo",
-    description: "Cómo comparar Midjourney y Leonardo AI con un encargo visual repetible.",
+    description: "Midjourney frente a Leonardo AI: titularidad, uso comercial, imágenes privadas y planes, con lo leído y lo no comprobado bien separados.",
     task: "Usa el mismo encargo de portada en ambos servicios. Pide una composición cuadrada con espacio libre arriba y repite con una sola variación de color.",
     criterion: "Compara el espacio utilizable para el texto y la consistencia entre versiones. Verifica por separado las condiciones de uso comercial de cada plan.",
   },

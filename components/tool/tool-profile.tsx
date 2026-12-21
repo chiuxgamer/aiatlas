@@ -19,7 +19,7 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
         <h2 id="que-hace" className="text-2xl font-semibold">Qué hace {name}</h2>
         <p className="mt-3 leading-7 text-secondary">{profile.does}</p>
         <p className="mt-4 rounded-lg border border-rule bg-surface p-3 text-sm text-secondary">
-          <strong className="text-ink">Tipo de análisis: documental.</strong> Información leída en páginas oficiales el {formatEditorialDate(profile.checked)}.
+          <strong className="text-ink">Tipo de análisis: documental.</strong> {profile.supplied?.all ? "Ninguna página oficial se ha podido leer." : <>Información leída en páginas oficiales el {formatEditorialDate(profile.checked)}{profile.supplied ? ", salvo lo marcado como aportado" : ""}.</>}{profile.supplied && <> <strong className="text-ink">Datos aportados el <time dateTime={profile.supplied.date}>{formatEditorialDate(profile.supplied.date)}</time> y no comprobados:</strong> {profile.supplied.note}</>}
           AIAtlas no ha probado {name} con una cuenta propia. «No consta» significa que la página leída no lo indica, no que no exista.
           {profile.corrected && <> <strong className="text-ink">Corregido el <time dateTime={profile.corrected.date}>{formatEditorialDate(profile.corrected.date)}</time>:</strong> {profile.corrected.scope}.</>}
           {profile.notRechecked && <> <strong className="text-ink">Precios sin revalidar:</strong> se intentó comprobarlos el <time dateTime={profile.notRechecked.date}>{formatEditorialDate(profile.notRechecked.date)}</time>, pero {profile.notRechecked.reason}. Confirma el importe en la web oficial antes de pagar.</>}
@@ -59,7 +59,7 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
 
       {profile.plans.length > 0 && (
         <section aria-labelledby="precios">
-          <h2 id="precios" className="text-2xl font-semibold">Precios oficiales</h2>
+          <h2 id="precios" className="text-2xl font-semibold">{profile.supplied ? "Precios (fuente aportada, sin comprobar)" : "Precios oficiales"}</h2>
           <div className="mt-3 overflow-x-auto" role="region" aria-label={`Precios de ${name}`} tabIndex={0}>
             <table className="w-full min-w-[32rem] text-left text-sm">
               <thead><tr className="border-b border-rule"><th scope="col" className="py-2 pr-3">Plan</th><th scope="col" className="py-2 pr-3">Precio oficial</th>{hasUsd && <th scope="col" className="py-2">Equivalente orientativo en euros</th>}</tr></thead>
@@ -152,10 +152,10 @@ export function ToolProfileSection({ profile, name }: { profile: ToolProfile; na
       </section>
 
       <section aria-labelledby="fuentes" className="text-sm text-secondary">
-        <h2 id="fuentes" className="text-lg font-semibold text-ink">Fuentes oficiales y fecha de verificación</h2>
-        <p className="mt-2">Verificado el <time dateTime={profile.checked}>{formatEditorialDate(profile.checked)}</time>. Los precios y las condiciones cambian: comprueba el importe final en la web del proveedor antes de contratar.</p>
+        <h2 id="fuentes" className="text-lg font-semibold text-ink">{profile.supplied ? "Fuentes oficiales y su estado de lectura" : "Fuentes oficiales y fecha de verificación"}</h2>
+        <p className="mt-2">{profile.supplied?.all ? <>Revisado el <time dateTime={profile.checked}>{formatEditorialDate(profile.checked)}</time> sin poder leer las fuentes</> : <>Verificado el <time dateTime={profile.checked}>{formatEditorialDate(profile.checked)}</time>{profile.supplied ? " (solo las fuentes sin marca de aportada)" : ""}</>}. Los precios y las condiciones cambian: comprueba el importe final en la web del proveedor antes de contratar.</p>
         <ul className="mt-2 space-y-1">
-          {profile.sources.map((source) => <li key={source.href}><a className="text-link" href={source.href} rel="noopener">{source.title}</a></li>)}
+          {profile.sources.map((source) => <li key={source.href}><a className="text-link" href={source.href} rel="noopener">{source.title}</a>{source.supplied && " — aportada; AIAtlas no la ha podido leer"}</li>)}
         </ul>
         <p className="mt-2">Si detectas un dato desactualizado, consulta cómo <Link className="text-link" href="/politica-editorial#correcciones">corregimos errores</Link>.</p>
       </section>
