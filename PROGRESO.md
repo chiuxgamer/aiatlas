@@ -117,3 +117,29 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 
 ## Cierre de versión · 21 de diciembre de 2026
 - Candidata `release/candidata-20261221` (local). `origin/main` sigue en `77e1957`. Compilación normal con Turbopack verificada en copia aislada. Plan de publicación y rollback en `docs/PUBLICAR-INVESTIGACIONES.md`. Usos de Udio sin sugerir descargas, que están desactivadas según su ayuda oficial.
+
+## Imagen: Midjourney y Leonardo · 22 de diciembre de 2026 (rama `seo/imagen-fichas-20261222`, solo local)
+Derivada de la candidata `d892dea`; el PR #4 no se ha tocado.
+
+- Fichas de Midjourney (nueva, sin Wikipedia) y Leonardo (aplicación separada de la API), comparativa completa con 9 criterios y ejercicio sin generar imágenes.
+- Fila de Leonardo en la investigación de derechos: de «no consta» a «depende del modelo o del plan».
+- Sin cambios en `subscription-plans.ts`: no hay precios comprobados que añadir.
+- `check:routes`: content-type de sitemap y robots, origen exacto, `noindex` en meta y `X-Robots-Tag` (`ROBOTS_MODE=preview` ignora la cabecera), Article de investigaciones.
+
+### Fuentes
+| Fuente | Estado el 22-dic-2026 |
+|---|---|
+| intercom.help/leonardo-ai 8044018 (uso comercial y propiedad) | Leída |
+| intercom.help/leonardo-ai 8044029 (públicas y privadas) | Leída |
+| leonardo.ai/pricing y /terms-of-service | Aportadas; 403 a la lectura automática |
+| docs.midjourney.com 27870484040333, 32083055291277, 27870399340173 | Aportadas; 403 a la lectura automática |
+
+**Antes de publicar:** abrir en un navegador las cinco páginas aportadas, confirmar cada dato y quitar o mantener la marca.
+
+### Pendiente propuesto: comparativas generadas automáticamente
+`/comparativas/a-vs-b` responde para cualquier par de herramientas del catálogo. Los pares que no están en `publishedComparisons` (p. ej. `chatgpt-vs-udio`, comprobado en producción) salen con `index, follow` y canonical propia, casi vacíos. Los órdenes invertidos de una comparativa publicada ya apuntan con canonical a la publicada.
+
+Propuesta, sin aplicar:
+1. Mirar en Search Console (Páginas, filtro `/comparativas/`) si algún par no publicado tiene impresiones.
+2. Poner `noindex, follow` a los pares no publicados, manteniendo el 200 y sin redirecciones. Excluir de la regla los que tengan impresiones y completarlos o revisarlos uno a uno.
+3. Dejar los órdenes invertidos como están (canonical). Hoy muestran la versión «en preparación», no la guía: pintarla exigiría intercambiar columnas.
