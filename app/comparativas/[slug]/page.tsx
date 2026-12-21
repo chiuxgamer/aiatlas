@@ -102,7 +102,7 @@ function GuideBody({ guide, left: leftTool, right: rightTool }: { guide: (typeof
       </section>
       <section aria-labelledby="tabla">
         <h2 id="tabla" className="text-2xl font-semibold">{guide.supplied ? "Tabla comparativa" : "Tabla comparativa con datos oficiales"}</h2>
-        <div className="mt-4 overflow-x-auto" role="region" aria-label="Tabla comparativa" tabIndex={0}>
+        <div className="mt-4 overflow-x-auto" role="region" aria-label="Tabla comparativa, desplazable en horizontal" tabIndex={0}>
           <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
             <caption className="sr-only">{left} frente a {right}</caption>
             <thead><tr className="border-b border-rule"><th scope="col" className="w-40 py-3 pr-3">Criterio</th><th scope="col" className="py-3 pr-3 font-display text-lg">{left}</th><th scope="col" className="py-3 font-display text-lg">{right}</th></tr></thead>
