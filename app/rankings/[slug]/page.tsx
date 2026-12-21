@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { rankings } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { getToolsByBestFor } from "@/lib/tools";
+import { taskGuides } from "@/data/task-guides";
+import { TaskPracticeSection, VerifiedToolTable } from "@/components/tool/verified-tool-table";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -90,6 +92,8 @@ export default async function RankingPage({ params }: Props) {
           <Link className="text-accent underline" href="/recursos/recomendador-herramientas-ia">Recomendador por perfil y presupuesto</Link>
         </div>
       )}
+      {(slug === "escribir" || slug === "programar") && <VerifiedToolTable guide={taskGuides[slug]} caption={`Datos verificados de herramientas de ${title}`} />}
+      {(slug === "escribir" || slug === "programar") && <TaskPracticeSection guide={taskGuides[slug]} />}
       {slug === "trabajo" && <h2 className="mt-10 text-2xl font-semibold">Más herramientas del catálogo</h2>}
       <section aria-labelledby="metodologia-seleccion" className="mt-8 rounded-lg border border-rule bg-surface p-5 text-sm leading-6 text-secondary">
         <h2 id="metodologia-seleccion" className="text-lg font-semibold text-ink">Cómo se forma esta selección</h2>

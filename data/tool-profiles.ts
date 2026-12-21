@@ -68,7 +68,7 @@ const baseProfiles: Record<string, ToolProfile> = {
   },
 
   suno: {
-    slug: "suno", checked, notRechecked: { date: "2026-12-21", reason: "la página de precios mostró importes en moneda local y no se pudo confirmar la cifra en dólares" },
+    slug: "suno", checked, corrected: { date: "2026-12-21", scope: "precios, descargas y derechos comerciales revalidados en la página de precios, en las condiciones (revisión del 10 de agosto de 2026, vigentes desde el 3 de septiembre de 2026) y en la ayuda" },
     does: "Genera canciones a partir de una descripción o de una letra. Según sus páginas oficiales incluye Suno Studio (planes Premier y Platinum), separación de pistas, remezclas, voces y modelos personalizados.",
     forWho: ["Creadores que necesitan música de fondo propia para vídeos o podcasts y tienen un plan de pago con derechos comerciales", "Aficionados que quieren experimentar con canciones sin publicarlas"],
     notFor: ["Quien quiera monetizar canciones creadas en el plan gratuito: Suno las limita a uso personal y no comercial", "Quien quiera evitar que su contenido se use para mejorar modelos: la política indica ese uso y no describe una opción de exclusión", "Quien necesite control detallado de mezcla: Suno genera piezas, no sustituye a una estación de audio digital"],
@@ -85,13 +85,13 @@ const baseProfiles: Record<string, ToolProfile> = {
     spanish: "No consta. La ayuda y la política de privacidad están en inglés.",
     platforms: "Web. Sus páginas enlazan aplicaciones para iOS y Android y mencionan Discord, además de MCP y Bridge en versión beta.",
     privacy: ["Suno dice que no vende tu información", "Declara usar datos para entrenar y mejorar los modelos que alimentan el servicio; no consta una opción de exclusión", "Conservas la titularidad de lo que envías, pero concedes una licencia amplia, mundial y sublicenciable", "La información biométrica de voces se conserva como máximo tres años", "Política actualizada el 23 de junio de 2026"],
-    commercial: ["Plan Free: solo uso personal y no comercial; las canciones no pueden monetizarse", "Pro, Premier y Platinum: uso comercial incluido, pero solo para canciones descargadas mientras estás suscrito", "Suscribirte después no concede licencia comercial retroactiva sobre lo creado en el plan gratuito", "Las condiciones vigentes son las de 3 de septiembre de 2026"],
+    commercial: ["Plan Free: solo uso personal y no comercial; las canciones no pueden monetizarse", "Pro, Premier y Platinum: uso comercial incluido, pero solo para canciones descargadas mientras estás suscrito", "Suscribirte después no concede licencia comercial retroactiva sobre lo creado en el plan gratuito", "Los derechos de una canción descargada son perpetuos: no se pierden al cancelar, bajar de plan o agotar las descargas", "Las remezclas de canciones de otros usuarios solo admiten uso personal y no comercial", "Suno asigna la titularidad de lo generado en Pro y Premier, pero no garantiza que exista derecho de autor sobre ello", "Las condiciones vigentes son las de 3 de septiembre de 2026"],
     strengths: ["Plan gratuito con créditos diarios para probar", "Derechos comerciales claros por plan en su página de precios", "Precio anual con descuento publicado"],
-    limits: ["Descargas limitadas por mes incluso en planes de pago", "El plan gratuito no sirve para publicar", "Sin opción de exclusión del entrenamiento documentada", "Sin español documentado"],
-    alternatives: [{ slug: "udio", why: "Otro generador de música; sus páginas oficiales no se pudieron leer, así que no se comparan precios ni derechos" }],
+    limits: ["Descargas limitadas por mes incluso en planes de pago", "El plan gratuito no sirve para publicar", "Sin opción de exclusión del entrenamiento documentada", "Prohibido crear un modelo de la voz de otra persona o presentar una canción como si fuera de otro artista", "Sin español documentado"],
+    alternatives: [{ slug: "udio", why: "Otro generador de música; desde febrero de 2026 tiene desactivada la descarga de audio, así que solo sirve para crear y compartir dentro de udio.com" }],
     verdict: "Prueba el plan gratuito solo para valorar si el resultado te sirve. Si vas a publicar la música, necesitas un plan de pago y descargar las canciones mientras estés suscrito. Antes de subir voces o material propio, lee la política de privacidad: Suno declara usar datos para entrenar y no documenta cómo excluirte.",
     pending: ["Las condiciones completas superan lo que se pudo leer: se leyó una parte y el resto solo como resumen", "No consta la moneda exacta ni el impuesto aplicado en España"],
-    sources: [s("Suno · Planes", "https://suno.com/pricing"), s("Suno · Condiciones", "https://suno.com/terms"), s("Suno · Privacidad", "https://suno.com/privacy"), s("Suno · Centro de ayuda", "https://help.suno.com")],
+    sources: [s("Suno · Planes", "https://suno.com/pricing"), s("Suno · Condiciones", "https://suno.com/terms"), s("Suno · Privacidad", "https://suno.com/privacy"), s("Suno · Centro de ayuda", "https://help.suno.com"), s("Suno · Derechos con una suscripción de pago", "https://help.suno.com/en/articles/9601665"), s("Suno · Derechos de canciones del plan gratuito tras suscribirse", "https://help.suno.com/en/articles/2425729")],
   },
 
   windsurf: {

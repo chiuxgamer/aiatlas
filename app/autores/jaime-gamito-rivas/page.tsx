@@ -6,7 +6,7 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 export const metadata = pageMetadata({
   path: founder.href,
   title: `${founder.name}, fundador de AIAtlas`,
-  description: founder.bio,
+  description: "Jaime Gamito Rivas, fundador y responsable editorial de AIAtlas: quién es, qué piezas firma y cómo trabaja la redacción.",
 });
 
 export default function FounderPage() {

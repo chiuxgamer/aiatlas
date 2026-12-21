@@ -1,4 +1,4 @@
-// Comparativas por decisión. Cada fila procede de páginas oficiales leídas el 3 de diciembre de 2026; los precios de las dos guías con «updated» se revalidaron el 21 de diciembre.
+// Comparativas por decisión. Cada fila procede de páginas oficiales leídas el 3 de diciembre de 2026 (Suno vs Udio: 21 de diciembre); los precios de las dos guías con «updated» se revalidaron el 21 de diciembre.
 // No hay ganador absoluto: se indica qué conviene según el perfil y qué datos no se pudieron verificar.
 import { fx, usdToEur } from "./fx.ts";
 
@@ -14,6 +14,8 @@ export type ComparisonGuide = {
   checked: string;
   /** Cambio real posterior a la verificación completa: qué se revalidó y cuándo. */
   updated?: { date: string; scope: string };
+  /** Ejercicio reproducible para que el lector compare la calidad por su cuenta (AIAtlas no publica resultados propios). */
+  practice?: { steps: string[]; observe: string };
   decision: string;
   method: string;
   rows: GuideRow[];
@@ -127,5 +129,40 @@ export const comparisonGuides: Record<string, ComparisonGuide> = {
     ],
     caveats: ["El estado de Cursor puede cambiar: su sitio indica que ahora es Grok Build.", "Los importes son de páginas oficiales de 3 de diciembre de 2026 y pueden variar.", "No se comparan calidad ni velocidad de las sugerencias."],
     sources: [s("GitHub Copilot · Planes", "https://github.com/features/copilot/plans"), s("GitHub · Documentación de planes", "https://docs.github.com/en/copilot/get-started/plans"), s("GitHub · Facturación individual", "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"), s("GitHub · Centro de confianza", "https://copilot.github.trust.page/faq"), s("Cursor · Condiciones de servicio", "https://cursor.com/terms-of-service"), s("Cursor · Uso de datos", "https://cursor.com/data-use"), s("Cursor · Seguridad", "https://cursor.com/security")],
+  },
+
+  "suno-vs-udio": {
+    slug: "suno-vs-udio", checked: "2026-12-21",
+    decision: "Qué generador de música te sirve si quieres publicar o monetizar lo que creas, y qué puedes hacer en cada uno sin pagar.",
+    method: "Se comparan la página de precios, las condiciones y la ayuda de Suno, y el centro de ayuda de Udio, leídos el 21 de diciembre de 2026. La página de precios y los términos de Udio no mostraron contenido legible, así que sus importes y su licencia aparecen como «no consta». No se compara la calidad musical: AIAtlas no ha generado canciones con cuentas propias. El ejercicio del final explica cómo comprobarla tú.",
+    rows: [
+      { criterion: "Descargar la canción", left: "Sí, con cupo mensual: Free 0 descargas, Pro 20, Premier 60 y Platinum 120.", right: "No. La ayuda indica que la descarga de audio, vídeo y pistas está desactivada desde el 17 de febrero de 2026. Las canciones se comparten con enlaces de udio.com." },
+      { criterion: "Uso comercial", left: "Free: solo uso personal y no comercial. Pro, Premier y Platinum: incluido para las canciones descargadas dentro del cupo del plan.", right: "No consta: los términos no mostraron contenido. La ayuda remite a unos términos de transición del 29 de octubre de 2025." },
+      { criterion: "Qué pasa al cancelar", left: "Los derechos de lo descargado son perpetuos: no se pierden al cancelar, bajar de plan o agotar las descargas.", right: "La cancelación surte efecto al final del ciclo y la cuenta vuelve a los límites gratuitos. No consta qué pasa con los derechos." },
+      { criterion: "Plan gratuito", left: "50 créditos de canción al día, sin descargas y sin uso comercial.", right: "10 créditos al día y 100 más al mes, con un máximo de tres canciones de 130 segundos al día." },
+      { criterion: "Precio de los planes de pago", left: "Pro 10 $ al mes (8 $ con pago anual de 96 $), Premier 30 $ (24 $; 288 $ al año) y Platinum 120 $ (100 $; 1.200 $ al año). La página muestra «$» sin código de moneda e indica que los impuestos se calculan al pagar.", right: "No consta en una tabla de precios. La ayuda usa como ejemplo Standard 10 USD al mes y Pro 30 USD al mes, y 96 USD más impuestos por un año en EE. UU. Sin revalidar como precio vigente." },
+      { criterion: "Créditos de pago", left: "Pro 2.500 créditos al mes, Premier 10.000 y Platinum 15.000 (más 20.000 visuales). No se acumulan; los créditos comprados aparte no caducan.", right: "Standard hasta 2.400 créditos al mes y Pro hasta 6.000. No se acumulan; los créditos a la carta no caducan." },
+      { criterion: "Subir audio propio", left: "Permitido si tienes todos los derechos sobre lo que subes.", right: "Solo suscriptores y solo con audio cuyos derechos tengas: no admite música comercial ni pistas con copyright." },
+      { criterion: "Voces", left: "Prohíbe crear un modelo de la voz de otra persona o presentar una canción como si fuera de otro artista.", right: "No admite subir tu propia voz; las voces salen de su biblioteca o de tus canciones creadas en Udio." },
+      { criterion: "Prueba de pago", left: "No consta una prueba gratuita en la página de precios.", right: "Hasta 7 días de Standard (no hay prueba de Pro), una sola vez. Si no cancelas, se cobra la suscripción elegida, anual por defecto." },
+    ],
+    differences: [
+      "Si necesitas el archivo para un vídeo, un pódcast o una plataforma de streaming, hoy solo Suno lo permite: Udio tiene la descarga desactivada.",
+      "En Suno el uso comercial depende de descargar la canción mientras estás suscrito y dentro del cupo del plan. Suscribirte después no da derechos sobre lo creado gratis, aunque Suno dice que puede ofrecerlos en algunos casos, sin garantía.",
+      "Suno asigna la titularidad de lo generado en Pro y Premier, pero advierte de que no garantiza que exista derecho de autor sobre ello. Las remezclas de canciones de otros usuarios solo admiten uso personal.",
+      "Udio firmó acuerdos con Universal y Warner para entrenar modelos nuevos con sus datos. Suno declara usar el contenido de los usuarios para mejorar sus modelos.",
+    ],
+    scenarios: [
+      { profile: "Música de fondo para vídeos que vas a monetizar", leaning: "left", why: "Necesitas descargar el archivo con licencia comercial: Suno lo permite en los planes de pago, dentro del cupo de descargas. Udio no permite descargar." },
+      { profile: "Probar ideas y compartirlas con amigos o con tu grupo", leaning: "depends", why: "Los dos tienen plan gratuito. En Udio se comparte con enlaces de udio.com; en Suno el plan gratuito no incluye descargas ni uso comercial." },
+      { profile: "Trabajar a partir de grabaciones propias", leaning: "depends", why: "Suno admite subir audio si tienes sus derechos. Udio también, pero solo con suscripción, y no permite descargar el resultado." },
+      { profile: "Usar la voz de un artista conocido", leaning: "depends", why: "Ninguno lo permite: Suno prohíbe imitar a otra persona y Udio no admite subir voces. Busca otra vía con licencia del artista." },
+    ],
+    practice: {
+      steps: ["Escribe una sola descripción para una pieza instrumental de 60 a 90 segundos, sin voz, con una entrada suave y un final claro, y úsala igual en los dos servicios.", "Genera dos versiones en cada uno con el plan gratuito y anota cuántos créditos gasta cada intento.", "Escucha las cuatro versiones en el navegador, a ciegas si puedes (que otra persona las ordene), y puntúa del 1 al 5 si el final se corta y si la pieza sirve para tu vídeo.", "Antes de pagar, comprueba en la página de precios y en la ayuda de cada servicio si podrás descargar el archivo y con qué licencia."],
+      observe: "Si la pieza se usará fuera de la web del servicio, la descarga y la licencia deciden antes que la calidad: hoy Udio no permite descargar y Suno solo da uso comercial a lo descargado con un plan de pago.",
+    },
+    caveats: ["Los precios de Suno se muestran con «$» sin código de moneda y pueden aparecer en moneda local según la conexión.", "Las condiciones de Suno se leyeron en parte; las de Udio no se pudieron leer.", "La descarga en Udio puede volver a activarse: revisa su centro de ayuda antes de decidir.", "No se compara la calidad de las canciones."],
+    sources: [s("Suno · Planes", "https://suno.com/pricing"), s("Suno · Condiciones (revisión del 10 de agosto de 2026)", "https://suno.com/terms"), s("Suno · Derechos con una suscripción de pago", "https://help.suno.com/en/articles/9601665"), s("Suno · Canciones del plan gratuito tras suscribirse", "https://help.suno.com/en/articles/2425729"), s("Udio · Cambios por el acuerdo con Universal Music Group (17 de febrero de 2026)", "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership"), s("Udio · Acuerdo con Warner Music Group", "https://help.udio.com/en/articles/12874375-udio-warner-music-group-wmg-partnership"), s("Udio · Créditos y límites", "https://help.udio.com/en/articles/10739134-credits-and-credit-limits"), s("Udio · Crear música con tu audio", "https://help.udio.com/en/articles/10754328-create-music-with-your-own-audio"), s("Udio · Voces", "https://help.udio.com/en/articles/12055317-voices"), s("Udio · Prueba de suscripción", "https://help.udio.com/en/articles/13338649-the-subscription-trial"), s("Udio · Cambiar o cancelar la suscripción", "https://help.udio.com/en/articles/10739199-changing-or-canceling-your-subscription")],
   },
 };

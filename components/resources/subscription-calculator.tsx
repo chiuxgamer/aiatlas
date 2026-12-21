@@ -13,7 +13,7 @@ type Row = { key: number; name: string; monthly: string; currency: Currency };
 const fmt = (value: number, currency: Currency) => new Intl.NumberFormat("es-ES", { style: "currency", currency }).format(value);
 let counter = 0;
 
-export function SubscriptionCalculator() {
+export function SubscriptionCalculator({ serverDay }: { serverDay: string }) {
   const [rows, setRows] = useState<Row[]>([]);
   const [preset, setPreset] = useState(planPresets[0].id);
   const subs = rows.map(({ name, monthly, currency }) => ({ name, monthly: Number(monthly), currency }));
@@ -107,7 +107,7 @@ export function SubscriptionCalculator() {
                 <tr key={plan.id} className="border-b border-rule align-top">
                   <td className="py-2 pr-3">{plan.tool} · {plan.plan}</td>
                   <td className="py-2 pr-3">{fmt(plan.monthly, plan.currency)}/mes{plan.currency === "USD" && <span className="block text-secondary">≈ {fmt(usdToEur(plan.monthly), "EUR")} sin impuestos</span>}</td>
-                  <td className="py-2 pr-3 text-secondary">{plan.note}<PlanFlags plan={plan} /></td>
+                  <td className="py-2 pr-3 text-secondary">{plan.note}<PlanFlags plan={plan} serverDay={serverDay} /></td>
                   <td className="py-2"><a className="text-link" href={plan.source} rel="noopener">Oficial</a> · <time dateTime={plan.checked}>{formatEditorialDate(plan.checked)}</time></td>
                 </tr>
               ))}

@@ -132,6 +132,14 @@ function GuideBody({ guide, left, right }: { guide: (typeof comparisonGuides)[st
           ))}
         </ul>
       </section>
+      {guide.practice && (
+        <section aria-labelledby="ejercicio" className="rounded-2xl border border-rule bg-surface p-5 sm:p-7">
+          <h2 id="ejercicio" className="text-2xl font-semibold">Compruébalo tú: el mismo encargo en los dos</h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 text-secondary">{guide.practice.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+          <p className="mt-4 text-ink">{guide.practice.observe}</p>
+          <p className="mt-3 text-sm text-secondary">Ejercicio propuesto por AIAtlas. No publicamos resultados porque no hemos hecho la prueba con cuentas propias.</p>
+        </section>
+      )}
       <section aria-labelledby="cautelas">
         <h2 id="cautelas" className="text-2xl font-semibold">Qué no se puede concluir</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-secondary">{guide.caveats.map((item) => <li key={item}>{item}</li>)}</ul>

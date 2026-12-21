@@ -166,3 +166,16 @@ Páginas oficiales leídas el 21-dic-2026 (texto servido y, cuando la página se
 | Sin revalidar | Adobe Firefly (403), CapCut y Suno (precios de otro país según la conexión), MagicSchool (403), Perplexity (sin importes al cargar), Ideogram Plus (no muestra el importe), Lovable (muestra 25 € en vez de 25 USD) | Se conserva el dato anterior con su fecha |
 
 Verificación: `npm test`, `tsc`, ESLint y build con Webpack correctos; build con Turbopack correcto con `turbopack.root` temporal (no guardado). Brave + axe en 21 rutas a 375 px (CPU ×4 y red limitada) y 1440 px: sin violaciones, sin desbordes, CLS 0 y LCP local por debajo de 0,7 s.
+
+## Suno vs Udio · decisión del 21 de diciembre de 2026
+**Decisión: completar y mantener indexada** (no `noindex`). Hay evidencia oficial suficiente para una decisión útil: Udio tiene la descarga desactivada desde el 17-feb-2026 y Suno solo da uso comercial a lo descargado con un plan de pago, con derechos perpetuos tras cancelar.
+
+| Dato | Fuente oficial | Estado |
+|---|---|---|
+| Planes, precios, créditos y descargas de Suno | suno.com/pricing | Confirmado. Muestra «$» sin código de moneda; en otra conexión mostró moneda local |
+| Uso comercial, titularidad, remezclas y voces de Suno | suno.com/terms (revisión 10-ago-2026, vigente 3-sep-2026), help.suno.com 9601665 y 2425729 | Confirmado; las condiciones se leyeron en parte |
+| Descarga desactivada en Udio | help.udio.com 12683565 (17-feb-2026) | Confirmado |
+| Términos de transición y acuerdos con Universal y Warner | help.udio.com 12874375 (19-nov-2025) | Confirmado; los términos no se pudieron leer |
+| Subida de audio, voces, prueba y cancelación en Udio | help.udio.com 10754328, 12055317, 13338649, 10739199 | Confirmado |
+| Precios de Udio | udio.com/pricing sin contenido legible | **No consta**; la ayuda solo los usa como ejemplo y así se indica |
+| Calidad musical | — | No comparada: sin pruebas propias. Se ofrece un ejercicio reproducible |

@@ -296,7 +296,7 @@ const paidVsFree: ResearchPiece = (() => {
     ],
     sources: sourcesFor(freeOffers.map((offer) => offer.slug)),
     checked: researchChecked,
-    rechecked: { date: pricesRechecked, summary: "Primer plan de pago revalidado sin cambios en 16 de las 20 herramientas (GitHub Copilot, Claude, ElevenLabs, Descript, Pika, HeyGen, Opus Clip, Bolt, v0, Tavily, Pinecone, Weaviate, Devin Desktop, Synthesia, Otter y Fireflies).", notRechecked: ["Perplexity Pro: la página no mostró importes al cargarla", "Suno Pro: la página muestra la moneda local según la conexión", "MagicSchool Plus: la página devolvió un error de acceso (403)", "Lovable Pro: la página muestra 25 € con idioma español, no 25 USD; la moneda queda sin confirmar"] },
+    rechecked: { date: pricesRechecked, summary: "Primer plan de pago revalidado sin cambios en 17 de las 20 herramientas (GitHub Copilot, Claude, ElevenLabs, Descript, Pika, HeyGen, Opus Clip, Bolt, v0, Tavily, Pinecone, Weaviate, Devin Desktop, Synthesia, Otter, Fireflies y Suno; en Suno, la página muestra «$» sin código de moneda y en otra conexión mostró la moneda local).", notRechecked: ["Perplexity Pro: la página no mostró importes al cargarla", "MagicSchool Plus: la página devolvió un error de acceso (403)", "Lovable Pro: la página muestra 25 € con idioma español, no 25 USD; la moneda queda sin confirmar"] },
     related: [{ label: "Planes gratuitos que sirven para trabajar", href: "/investigaciones/planes-gratuitos-de-ia-que-sirven-para-trabajar" }, ...slugRelated],
   };
 })();

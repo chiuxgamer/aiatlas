@@ -43,7 +43,7 @@ export const comparisons = [
     slug: "suno-vs-udio",
     left: "suno",
     right: "udio",
-    description: "Cómo comparar Suno y Udio para crear una pieza instrumental breve.",
+    description: "Suno frente a Udio con datos oficiales: descargas, uso comercial, planes, créditos y voces, y cómo probar los dos con la misma pieza.",
     task: "Pide una pieza sin voz, con una entrada suave y un final claro, para acompañar un vídeo de prueba propio.",
     criterion: "Comprueba si puedes editar o exportar el fragmento necesario y si la licencia del plan cubre tu uso previsto.",
   },

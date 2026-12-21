@@ -15,6 +15,7 @@ import { toolFacts } from "@/data/tool-facts";
 import { toolProfiles } from "@/data/tool-profiles";
 import { toolReviews } from "@/data/tool-reviews";
 import { researchPieces, researchUpdated } from "@/data/research";
+import { taskGuides, taskGuidesUpdated } from "@/data/task-guides";
 
 // lastModified solo se informa cuando hay una fecha real de revisión del contenido; el resto de páginas no declara fecha.
 const latest = (dates: (string | undefined)[]) => dates.filter((date): date is string => Boolean(date)).sort().at(-1);
@@ -39,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Array.from({ length: newsPageCount - 1 }, (_, index) => newsPagePath(index + 2)),
   ];
   const dated = (path: string) => {
+    if (path === "/app/mejor-ia-para-estudiar" || (path.startsWith("/rankings/") && path.split("/")[2] in taskGuides && path !== "/rankings/estudiar")) return taskGuidesUpdated;
     if (path.startsWith("/categorias/") || path.startsWith("/rankings/")) return editorialUpdate;
     if (path.startsWith("/comparativas/")) { const guide = comparisonGuides[path.split("/")[2]]; return guide && guideModified(guide); }
     if (path === "/investigaciones") return latest(researchPieces.map(researchUpdated));

@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { formatEditorialDate, newsroom } from "@/data/editorial";
 import { planPresets } from "@/data/subscription-plans";
 import { PlanFlags } from "@/components/resources/plan-flags";
+import { dayIn } from "@/lib/promo";
 import { researchForTool } from "@/data/research";
 import { rankings } from "@/lib/catalog";
 import { publishedComparisons } from "@/lib/comparisons";
@@ -129,7 +130,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
                 {plans.map((plan) => (
                   <li key={plan.id}>
                     <strong className="text-ink">{plan.plan}</strong>: {new Intl.NumberFormat("es-ES", { style: "currency", currency: plan.currency }).format(plan.monthly)} al mes. {plan.note}.
-                    <PlanFlags plan={plan} />
+                    <PlanFlags plan={plan} serverDay={dayIn()} />
                   </li>
                 ))}
               </ul>

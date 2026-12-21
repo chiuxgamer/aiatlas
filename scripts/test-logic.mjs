@@ -155,9 +155,40 @@ for (const plan of planPresets) {
   if (plan.notRechecked) assert.ok(plan.checked < pricesRechecked && plan.notRechecked.length > 20, `marca de no revalidado incoherente: ${plan.id}`);
   if (plan.checked === pricesRechecked) assert.ok(!plan.notRechecked, `${plan.id} está revalidado y marcado como no revalidado`);
 }
-assert.equal(planPresets.filter((plan) => plan.notRechecked).length, 10, "Firefly, CapCut, Suno y Perplexity deben avisar de que no se revalidaron");
+assert.equal(planPresets.filter((plan) => plan.notRechecked).length, 7, "Firefly, CapCut y Perplexity deben avisar de que no se revalidaron");
+assert.ok(planPresets.filter(({ slug }) => slug === "suno").every((plan) => plan.checked === pricesRechecked && !plan.notRechecked), "Suno se revalidó el 21-dic");
+for (const plan of planPresets) if (plan.promo) assert.ok(!/primer mes|oferta/i.test(plan.note), `la promoción de ${plan.id} también está en la nota y no caducaría`);
 assert.equal(planPresets.find(({ id }) => id === "elevenlabs-starter").promo?.until, "2026-12-29");
 for (const profile of Object.values(toolProfiles)) if (profile.notRechecked) assert.ok(iso.test(profile.notRechecked.date) && profile.notRechecked.reason.length > 20, `aviso de precios sin revalidar inválido: ${profile.slug}`);
-for (const slug of ["suno", "perplexity", "ideogram", "lovable"]) assert.ok(toolProfiles[slug].notRechecked, `${slug} debe avisar de que sus precios no se revalidaron`);
+for (const slug of ["perplexity", "ideogram", "lovable"]) assert.ok(toolProfiles[slug].notRechecked, `${slug} debe avisar de que sus precios no se revalidaron`);
+
+// Caducidad de promociones en hora peninsular española (último día incluido).
+const { dayIn, promoActive } = await import("../lib/promo.ts");
+assert.equal(dayIn(new Date("2026-12-29T22:59:00Z")), "2026-12-29");
+assert.equal(dayIn(new Date("2026-12-29T23:00:00Z")), "2026-12-30");
+assert.equal(dayIn(new Date("2027-07-01T21:59:00Z")), "2027-07-01", "horario de verano");
+const promo = { text: "x", until: "2026-12-29" };
+assert.ok(promoActive(promo, dayIn(new Date("2026-12-29T22:59:00Z"))));
+assert.ok(!promoActive(promo, dayIn(new Date("2026-12-29T23:00:00Z"))), "la promoción debe ocultarse el 30 a las 00:00 de Madrid");
+assert.ok(promoActive({ text: "sin fin" }, "2030-01-01") && !promoActive(undefined, "2026-01-01"));
+
+// Suno vs Udio: comparativa completa con fuentes oficiales y ejercicio, sin resultados propios.
+const sunoUdio = comparisonGuides["suno-vs-udio"];
+assert.ok(sunoUdio && sunoUdio.checked === "2026-12-21" && sunoUdio.rows.length >= 8 && sunoUdio.practice?.steps.length >= 3, "Suno vs Udio incompleta");
+assert.ok(sunoUdio.sources.length >= 8 && sunoUdio.sources.every(({ href }) => /^https:\/\/(suno\.com|help\.suno\.com|help\.udio\.com)\//.test(href)), "Suno vs Udio con fuentes no oficiales");
+assert.ok(sunoUdio.rows.some(({ right }) => /desactivada/.test(right)), "falta la descarga desactivada de Udio");
+assert.ok(toolProfiles.udio.corrected && toolProfiles.suno.corrected && !toolProfiles.suno.notRechecked);
+
+// Guías por tarea: herramientas del catálogo y de su ranking, con prueba reproducible.
+const { taskGuides, taskGuidesUpdated } = await import("../data/task-guides.ts");
+assert.ok(iso.test(taskGuidesUpdated));
+for (const [task, guide] of Object.entries(taskGuides)) {
+  assert.ok(guide.practice.steps.length >= 3 && guide.beforePaying.length >= 1, `guía por tarea incompleta: ${task}`);
+  for (const slug of guide.tools) {
+    const tool = catalog.find((entry) => entry.slug === slug);
+    assert.ok(tool?.bestFor?.includes(task), `${slug} no figura en el ranking de ${task}`);
+    assert.ok(toolProfiles[slug] || planPresets.some((plan) => plan.slug === slug), `${slug} no tiene datos verificados para la tabla`);
+  }
+}
 
 console.log("ok");
