@@ -1,10 +1,16 @@
 // Comprueba rutas públicas contra un servidor en marcha (no arranca ni publica nada).
 // Uso: npx next start -p 3917 & BASE_URL=http://localhost:3917 npm run check:routes
+// ROBOTS_MODE=production (por defecto) exige que ni la meta ni X-Robots-Tag lleven noindex.
+// ROBOTS_MODE=preview ignora solo la cabecera: Vercel la añade a los Preview y no afecta a producción.
 import assert from "node:assert/strict";
 import { goneWithoutEquivalent, urlAliases } from "../lib/url-aliases.ts";
+import { headerNoindex, metaNoindex, researchArticleIssues } from "../lib/seo-checks.ts";
 
 const base = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const siteUrl = "https://www.aiatlas.es";
+const robotsMode = process.env.ROBOTS_MODE ?? "production";
+if (!["production", "preview"].includes(robotsMode)) throw new Error(`ROBOTS_MODE desconocido: ${robotsMode}`);
+const today = new Date().toISOString().slice(0, 10);
 const canonicalRoutes = [
   "/privacidad", "/comparativas", "/herramientas", "/herramienta/lovable", "/herramienta/windsurf", "/rankings/programar",
   "/app/mejor-ia-para-estudiar", "/categorias/programacion", "/comparativas/suno-vs-udio", "/rankings/escribir",
@@ -14,13 +20,12 @@ const failures = [];
 const check = (label, fn) => { try { fn(); } catch (error) { failures.push(`${label}: ${error.message}`); } };
 const get = (path, redirect = "follow") => fetch(base + path, { redirect });
 const canonicalOf = (html) => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-const robotsOf = (html) => html.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? "";
 
 for (const path of goneWithoutEquivalent) {
   const res = await get(path, "manual");
   const html = await res.text();
   check(path, () => assert.equal(res.status, 404, `esperaba 404 y llegó ${res.status}`));
-  check(path, () => assert.match(robotsOf(html), /noindex/, "el 404 no lleva noindex"));
+  check(path, () => assert.ok(metaNoindex(html), "el 404 no lleva noindex"));
 }
 
 for (const { source, destination, statusCode } of urlAliases) {
@@ -29,11 +34,18 @@ for (const { source, destination, statusCode } of urlAliases) {
   check(source, () => assert.equal(new URL(res.headers.get("location") ?? "", base).pathname, destination, "destino distinto"));
 }
 
-const sitemapXml = await (await get("/sitemap.xml")).text();
+async function file(path, contentType) {
+  const res = await get(path, "manual");
+  check(path, () => assert.equal(res.status, 200, `esperaba 200 y llegó ${res.status}`));
+  check(path, () => assert.match(res.headers.get("content-type") ?? "", contentType, "content-type inesperado"));
+  return res.text();
+}
+const sitemapXml = await file("/sitemap.xml", /^(application|text)\/xml\b/);
 const sitemap = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const sitemapPaths = new Set(sitemap.map((loc) => new URL(loc).pathname.replace(/(.)\/$/, "$1")));
 check("sitemap", () => assert.equal(sitemapPaths.size, sitemap.length, "URL repetidas"));
-check("sitemap", () => assert.ok(sitemap.every((loc) => loc.startsWith(siteUrl)), "URL fuera del dominio canónico"));
+check("sitemap", () => assert.deepEqual(sitemap.filter((loc) => new URL(loc).origin !== siteUrl), [], "URL fuera del origen canónico"));
+const lastmodOf = new Map([...sitemapXml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:(?!<\/url>)[\s\S])*?<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
 for (const path of [...goneWithoutEquivalent, ...urlAliases.map(({ source }) => source)]) {
   check("sitemap", () => assert.ok(!sitemapPaths.has(path), `${path} no debe estar en el sitemap`));
 }
@@ -43,7 +55,7 @@ for (const [header, expected] of [["content-security-policy", "frame-ancestors '
   check("cabeceras", () => assert.equal(home.headers.get(header), expected, header));
 }
 
-const robotsTxt = await (await get("/robots.txt")).text();
+const robotsTxt = await file("/robots.txt", /^text\/plain\b/);
 check("robots.txt", () => assert.match(robotsTxt, /Allow: \//));
 check("robots.txt", () => assert.ok(!/Disallow: \/\s*$/m.test(robotsTxt), "bloquea todo el sitio"));
 check("robots.txt", () => assert.ok(robotsTxt.includes(`Sitemap: ${siteUrl}/sitemap.xml`), "sin sitemap"));
@@ -70,8 +82,11 @@ for (const path of new Set([...canonicalRoutes, ...sitemapPaths])) {
   check(path, () => assert.ok(title.length >= 10 && title.length <= 75, `título de ${title.length} caracteres`));
   check(path, () => assert.ok(description.length >= 70 && description.length <= 170, `descripción de ${description.length} caracteres`));
   check(path, () => assert.equal(h1, 1, `${h1} H1`));
-  check(path, () => assert.ok(!/name="robots" content="noindex/.test(html), "noindex en una URL del sitemap"));
-  for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) check(path, () => JSON.parse(json));
+  check(path, () => assert.ok(!metaNoindex(html), "meta noindex en una URL del sitemap"));
+  if (robotsMode === "production") check(path, () => assert.ok(!headerNoindex(res.headers.get("x-robots-tag")), "X-Robots-Tag noindex en una URL del sitemap"));
+  const jsonLd = [];
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) check(path, () => jsonLd.push(JSON.parse(json)));
+  if (path.startsWith("/investigaciones/")) check(path, () => assert.deepEqual(researchArticleIssues(jsonLd, { url: siteUrl + path, lastmod: lastmodOf.get(siteUrl + path), today }), []));
   remember(titles, title, path); remember(descriptions, description, path);
   const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "").trim();
   if (heading) remember(headings, heading, path);
