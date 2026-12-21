@@ -114,3 +114,6 @@ Validar las condiciones legales con el titular, importar Search Console, ejecuta
 - Páginas reforzadas: `/app/mejor-ia-para-estudiar`, `/rankings/escribir` y `/rankings/programar` con una tabla homogénea de datos ya verificados (plan gratuito, plan más barato, derechos, entrenamiento, fecha) y una prueba reproducible, sin resultados inventados. Fecha visible y `lastmod` del 21-dic.
 - Auditoría: robots.txt correcto; sitemap con 153 URL, `lastmod` solo con fecha real (29 sin fecha); canónicas propias, un H1 por página, títulos, descripciones y H1 únicos, JSON-LD válido. Corregidas tres descripciones fuera de rango. Nuevo `public/llms.txt` descriptivo, sin promesas de posicionamiento.
 - `npm run check:routes` comprueba además robots.txt, lastmod, llms.txt, longitudes, H1, duplicados y JSON-LD.
+
+## Cierre de versión · 21 de diciembre de 2026
+- Candidata `release/candidata-20261221` (local). `origin/main` sigue en `77e1957`. Compilación normal con Turbopack verificada en copia aislada. Plan de publicación y rollback en `docs/PUBLICAR-INVESTIGACIONES.md`. Usos de Udio sin sugerir descargas, que están desactivadas según su ayuda oficial.
