@@ -826,8 +826,8 @@ export const tools: Tool[] = [
     "logo": "UD",
     "useCases": [
       "Música",
-      "Publicidad",
-      "Contenido"
+      "Extender o remezclar canciones",
+      "Compartir canciones con enlaces de udio.com"
     ],
     "similarTech": [
       "Suno"

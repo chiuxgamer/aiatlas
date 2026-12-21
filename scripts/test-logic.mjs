@@ -178,6 +178,8 @@ assert.ok(sunoUdio && sunoUdio.checked === "2026-12-21" && sunoUdio.rows.length 
 assert.ok(sunoUdio.sources.length >= 8 && sunoUdio.sources.every(({ href }) => /^https:\/\/(suno\.com|help\.suno\.com|help\.udio\.com)\//.test(href)), "Suno vs Udio con fuentes no oficiales");
 assert.ok(sunoUdio.rows.some(({ right }) => /desactivada/.test(right)), "falta la descarga desactivada de Udio");
 assert.ok(toolProfiles.udio.corrected && toolProfiles.suno.corrected && !toolProfiles.suno.notRechecked);
+// Udio no permite descargar (ayuda oficial, 17-feb-2026): sus usos no deben sugerir un archivo para publicar fuera de udio.com.
+assert.ok(!catalog.find(({ slug }) => slug === "udio").useCases.some((useCase) => /publicidad|contenido|descarga/i.test(useCase)), "los usos de Udio sugieren una descarga no disponible");
 
 // Guías por tarea: herramientas del catálogo y de su ranking, con prueba reproducible.
 const { taskGuides, taskGuidesUpdated } = await import("../data/task-guides.ts");
