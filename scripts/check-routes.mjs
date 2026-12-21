@@ -5,12 +5,13 @@
 import assert from "node:assert/strict";
 import { goneWithoutEquivalent, urlAliases } from "../lib/url-aliases.ts";
 import { headerNoindex, metaNoindex, researchArticleIssues } from "../lib/seo-checks.ts";
+import { dayIn } from "../lib/promo.ts";
 
 const base = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const siteUrl = "https://www.aiatlas.es";
 const robotsMode = process.env.ROBOTS_MODE ?? "production";
 if (!["production", "preview"].includes(robotsMode)) throw new Error(`ROBOTS_MODE desconocido: ${robotsMode}`);
-const today = new Date().toISOString().slice(0, 10);
+const today = dayIn(); // día natural en Madrid: las fechas editoriales se escriben en esa zona
 const canonicalRoutes = [
   "/privacidad", "/comparativas", "/herramientas", "/herramienta/lovable", "/herramienta/windsurf", "/rankings/programar",
   "/app/mejor-ia-para-estudiar", "/categorias/programacion", "/comparativas/suno-vs-udio", "/rankings/escribir",
