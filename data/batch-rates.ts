@@ -53,7 +53,8 @@ export const excludedRates = [
   { name: "Kling", reason: "no se pudieron leer sus precios" },
   { name: "Midjourney", reason: "vende horas de GPU y no hay cifra comprobada de cuánto consume cada imagen" },
   { name: "Leonardo AI", reason: "vende tokens sin equivalencia publicada por imagen y sus precios no se pudieron leer" },
-  { name: "Runway e Higgsfield", reason: "venden créditos y el consumo por generación depende del modelo y la duración, que no hemos comprobado" },
+  { name: "Runway", reason: "publica créditos por segundo, pero dentro de una cuota mensual que no se acumula: el cálculo está en su ficha y no es comparable con un pago por uso" },
+  { name: "Higgsfield", reason: "vende créditos y el consumo por modelo y duración no lo hemos comprobado" },
   { name: "Suno y ElevenLabs", reason: "venden créditos, que no son minutos ni caracteres sin una tabla de conversión comprobada" },
   { name: "Audio en directo (streaming)", reason: "se factura el tiempo de sesión abierta, no las horas de voz" },
 ];

@@ -114,6 +114,13 @@ const nlmPlans = s("Ayuda de NotebookLM · Planes y límites", "https://support.
 const poeTos = s("Poe · Condiciones del servicio", "https://poe.com/tos");
 const adobeGuidelines = s("Adobe · Directrices de uso de IA generativa", "https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html");
 const hfPricing = s("Higgsfield · Precios (versión en texto)", "https://higgsfield.ai/pricing.md");
+const runwayPricing = s("Runway · Precios y consumo por modelo (22-dic-2026)", "https://runway.com/pricing");
+
+/** Cifras publicadas por Runway, leídas el 22-dic-2026. El ejemplo y la prueba se calculan con ellas. */
+export const runwayCredits = { standardMonthly: 625, standardUsd: 15, freeOnce: 125, perSecond: { "Gen-4.5": 12, "Gen-4 Video Turbo": 5 } };
+const shots = 6, attempts = 3, seconds = 5;
+const clips = shots * attempts;
+const creditsFor = (model: keyof typeof runwayCredits.perSecond) => clips * seconds * runwayCredits.perSecond[model];
 
 Object.assign(workflows, {
   notebooklm: {
@@ -167,6 +174,26 @@ Object.assign(workflows, {
     expected: ["Con 15 créditos por generación, 270 créditos dan exactamente 18 generaciones.", "Con 20 créditos, harían falta 360: no cabe en Starter.", "El importe en USD no incluye IVA ni impuestos locales."],
     problems: [
       { symptom: "No aparece el modelo que necesito", fix: "El plan gratuito da acceso solo a modelos seleccionados y una generación a la vez.", source: hfPricing },
+    ],
+  },
+} satisfies Record<string, Workflow>);
+
+Object.assign(workflows, {
+  runway: {
+    slug: "runway", checked,
+    title: "Saber si tu vídeo cabe en un mes de Runway",
+    goal: "Calcular los créditos de un encargo, intentos incluidos, antes de pagar o generar.",
+    needs: "Nada más que este cálculo: no hace falta cuenta ni gastar créditos.",
+    input: `Encargo: ${shots} planos de ${seconds} segundos, contando ${attempts} intentos por plano: ${clips} clips. Plan Standard mensual: ${runwayCredits.standardMonthly} créditos por ${runwayCredits.standardUsd} USD, sin acumulación al mes siguiente.`,
+    steps: ["Elige el modelo y mira sus créditos por segundo en la página de precios.", "Multiplica clips × segundos × créditos por segundo.", "Compara con los créditos del mes; lo que sobre no pasa al siguiente.", "Si no cabe, reduce intentos, duración o cambia de modelo, y decide con una prueba corta."],
+    expected: [
+      `Gen-4.5 (${runwayCredits.perSecond["Gen-4.5"]} créditos/s): ${creditsFor("Gen-4.5")} créditos. No cabe en un mes de Standard.`,
+      `Gen-4 Video Turbo (${runwayCredits.perSecond["Gen-4 Video Turbo"]} créditos/s): ${creditsFor("Gen-4 Video Turbo")} créditos. Cabe y sobran ${runwayCredits.standardMonthly - creditsFor("Gen-4 Video Turbo")}.`,
+      `Con los ${runwayCredits.freeOnce} créditos gratuitos (una sola vez) salen ${Math.floor(runwayCredits.freeOnce / (seconds * runwayCredits.perSecond["Gen-4.5"]))} clips de ${seconds} s con Gen-4.5.`,
+    ],
+    problems: [
+      { symptom: "Necesito más créditos a mitad de mes", fix: "Se pueden comprar aparte, con un mínimo de 1.000; la página no publica el precio por crédito, así que no lo calculamos.", source: runwayPricing },
+      { symptom: "Los créditos del mes pasado han desaparecido", fix: "En Standard y Pro no se acumulan: se reinician en cada ciclo de facturación.", source: runwayPricing },
     ],
   },
 } satisfies Record<string, Workflow>);

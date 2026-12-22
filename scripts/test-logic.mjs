@@ -302,6 +302,10 @@ for (const [slug, flow] of Object.entries(workflows)) {
   assert.ok(flow.problems.every((problem) => problem.source.href.startsWith("https://")), `problema sin fuente: ${slug}`);
   assert.ok(!/hemos probado|nuestra prueba|en nuestras pruebas|obtuvimos/i.test(JSON.stringify(flow)), `${slug} afirma una experiencia que no ocurrió`);
 }
+// Presupuesto de Runway: 18 clips de 5 s son 1.080 créditos con Gen-4.5 y 450 con Turbo.
+assert.match(workflows.runway.expected[0], /1080 créditos\. No cabe/);
+assert.match(workflows.runway.expected[1], /450 créditos\. Cabe y sobran 175/);
+assert.match(workflows.runway.expected[2], /salen 2 clips/);
 // Las respuestas del ejemplo de gastos salen de la propia entrada.
 const rows = workflows.chatgpt.input.split("\n\n")[0].split("\n").slice(1).map((line) => line.split(","));
 const sum = (filter) => rows.filter(filter).reduce((total, row) => total + Number(row[2]), 0);
