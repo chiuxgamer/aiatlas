@@ -332,6 +332,14 @@ const beautiful = researchPieces.find(({ slug }) => slug === "derechos-de-uso-co
 assert.match(beautiful[2], /licencia del servicio/, "la nota de Beautiful.ai vuelve a mezclar servicio y resultado");
 assert.match(toolProfiles["beautiful-ai"].commercial[1], /licencia del servicio/);
 
+// Midjourney: anual = 12 meses al 80 %; datos aportados, nunca presentados como leídos.
+const annual = midjourney.plans.map((plan) => Number(plan.note.match(/pago anual, ([\d.]+) USD/)[1].replace(".", "")));
+assert.deepEqual(annual, midjourney.plans.map((plan) => plan.usd * 0.8 * 12));
+assert.ok(midjourney.sources.length === 4 && midjourney.sources.every((source) => source.supplied));
+assert.match(midjourney.supplied.note, /no los ha comprobado/);
+assert.match(leonardo.supplied.note, /8\.3 a 8\.7.*4 de diciembre de 2026/);
+assert.ok(!/por defecto (es|está) (privad|públic)/i.test(JSON.stringify([leonardo, mjGuide])), "se afirma un modo predeterminado de Leonardo");
+
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
 assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));
