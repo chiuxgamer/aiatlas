@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NewsCards, NewsTopics } from "@/components/blog/news-index";
@@ -31,6 +32,7 @@ export default async function TopicPage({ params }: Props) {
   const { topic, name, posts } = topicForSlug((await params).slug);
   return (
     <div className="site-wrap py-11">
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Noticias", href: "/noticias" }, { label: name }]} />
       <p className="kicker">Temas de actualidad</p>
       <h1 className="display-title mt-3 text-5xl sm:text-7xl">{name}</h1>
       <NewsTopics current={topic} />

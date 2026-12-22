@@ -14,10 +14,11 @@ export function RightsMatrix({ rows }: { rows: MatrixRow[] }) {
   const [category, setCategory] = useState("");
   const [training, setTraining] = useState("");
   const [output, setOutput] = useState("");
+  const [pending, setPending] = useState(false);
   const shown = rows.filter((row) =>
     (!query || normalize(row.name).includes(normalize(query.trim()))) && (!category || row.category === category) &&
-    (!training || row.trainingLabel === training) && (!output || row.outputLabel === output));
-  const active = query || category || training || output;
+    (!training || row.trainingLabel === training) && (!output || row.outputLabel === output) && (!pending || row.unconfirmed.length > 0));
+  const active = query || category || training || output || pending;
   const select = (label: string, value: string, set: (value: string) => void, values: string[]) => (
     <label className="block text-sm font-semibold">{label}
       <select className="field mt-1 font-normal" value={value} onChange={(event) => set(event.target.value)}>
@@ -38,7 +39,8 @@ export function RightsMatrix({ rows }: { rows: MatrixRow[] }) {
       </div>
       <p className="mt-3 flex flex-wrap items-center gap-x-4 text-sm text-secondary">
         <span role="status">{shown.length} de {rows.length} herramientas</span>
-        {active && <button type="button" className="text-link min-h-9" onClick={() => { setQuery(""); setCategory(""); setTraining(""); setOutput(""); }}>Quitar filtros</button>}
+        <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={pending} onChange={(event) => setPending(event.target.checked)} /> Solo con algo sin confirmar</label>
+        {active && <button type="button" className="text-link min-h-9" onClick={() => { setQuery(""); setCategory(""); setTraining(""); setOutput(""); setPending(false); }}>Quitar filtros</button>}
       </p>
       <table role="table" className="ledger mt-2">
         <caption className="sr-only">Entrenamiento con datos y titularidad del resultado por herramienta</caption>
@@ -48,7 +50,7 @@ export function RightsMatrix({ rows }: { rows: MatrixRow[] }) {
             <tr role="row" key={row.slug}>
               <th role="rowheader" scope="row">
                 <Link className="text-link" href={`/herramienta/${row.slug}`}>{row.name}</Link>
-                <span className="ledger-meta">{row.category}. {row.supplied ? "Datos aportados, sin comprobar" : <>{row.sheet ? "Hoja" : "Ficha"} del <time dateTime={row.date}>{formatEditorialDate(row.date)}</time></>}</span>
+                <span className="ledger-meta">{row.category}. {row.supplied ? "Datos aportados, sin comprobar" : <>{row.sheet ? "Hoja" : "Ficha"} del <time dateTime={row.date}>{formatEditorialDate(row.date)}</time></>}{row.unconfirmed.length > 0 && <span className="block">Sin confirmar: {row.unconfirmed.join("; ")}.</span>}</span>
               </th>
               <td role="cell" data-label="Entrenamiento"><strong>{row.trainingLabel}</strong><span className="ledger-meta">{row.trainingEvidence}</span></td>
               <td role="cell" data-label="Titularidad"><strong>{row.outputLabel}</strong><span className="ledger-meta">{row.outputNote}</span></td>

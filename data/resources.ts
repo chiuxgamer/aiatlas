@@ -25,6 +25,11 @@ export const resources = [
     description: "Suma tus suscripciones y calcula el coste mensual y anual con precios oficiales con fuente.",
   },
   {
+    href: "/recursos/simulador-coste-lote",
+    title: "Simulador de coste por lotes",
+    description: "Cuánto cuesta transcribir horas de audio, procesar miles de textos o generar cientos de imágenes, con tarifas fechadas.",
+  },
+  {
     href: "/recursos/derechos-y-privacidad-ia",
     title: "Privacidad y derechos de uso en IA",
     description: "Filtra herramientas según si entrenan con tus datos y de quién es el resultado, con la frase de cada ficha y su fecha.",

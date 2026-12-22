@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 export default function CalculatorPage() {
   return (
     <div className="site-wrap max-w-4xl py-10">
-      <Breadcrumb items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Calculadora de tokens" }]} />
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Calculadora de tokens" }]} />
       <p className="kicker">Costes de API</p>
       <h1 className="display-title mt-3 text-5xl sm:text-7xl">Calculadora de coste de tokens</h1>
       <p className="mt-4 text-lg text-secondary">Estima cuánto cuesta ejecutar una misma tarea con dos modelos. Puedes usar los precios de referencia o introducir los de tu proveedor.</p>

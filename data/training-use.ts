@@ -25,7 +25,7 @@ export const trainingUse: Record<string, { status: TrainingStatus; line: number 
   cline: { status: "depende", line: 1 }, openrouter: { status: "depende", line: 0 }, leonardo: { status: "depende", line: 1 },
   ollama: { status: "no-entrena", line: 0 }, "lm-studio": { status: "no-entrena", line: 1 }, llamaindex: { status: "no-entrena", line: 0 },
   groq: { status: "no-entrena", line: 0 }, "fireflies-ai": { status: "no-entrena", line: 0 }, magicschool: { status: "no-entrena", line: 0 },
-  "microsoft-copilot": { status: "no-entrena", line: 0 }, writesonic: { status: "no-entrena", line: 0 },
+  "microsoft-copilot": { status: "depende", line: 0 }, writesonic: { status: "no-entrena", line: 0 },
   recraft: { status: "contradiccion", line: 0 }, "jasper-ai": { status: "contradiccion", line: 0 },
   perplexity: { status: "no-consta", line: 1 }, deepseek: { status: "no-consta", line: 0 }, udio: { status: "no-consta", line: 1 },
   pika: { status: "no-consta", line: 2 }, "luma-ai": { status: "no-consta", line: 1 }, synthesia: { status: "no-consta", line: 2 },

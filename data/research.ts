@@ -346,7 +346,7 @@ export const rights: { slug: string; output: Output; note: string }[] = [
   { slug: "mistral-ai", output: "cedido", note: "Lo dicen los términos comerciales; el uso de Free y Pro se rige por términos de consumidor que no se leyeron." },
   { slug: "tavily", output: "no-consta", note: "Licencia para fines internos de empresa; no cede expresamente el resultado." },
   { slug: "otter-ai", output: "restringido", note: "Licencia «solely for your personal, non-commercial use» y prohibición de usos comerciales directos o indirectos." },
-  { slug: "beautiful-ai", output: "cedido", note: "Licencia limitada a fines internos de empresa o personales no comerciales." },
+  { slug: "beautiful-ai", output: "cedido", note: "Conservas tu contenido y tus presentaciones; las plantillas y recursos siguen siendo suyos. La licencia del servicio es para uso interno o personal no comercial y el uso comercial de la presentación no queda claro." },
   { slug: "magicschool", output: "sin-reclamo", note: "Prohíbe explotar comercialmente el servicio; no distingue por plan." },
   { slug: "grammarly", output: "cedido", note: "Titularidad sobre entradas y salidas de IA; los términos no distinguen por plan." },
   { slug: "jasper-ai", output: "cedido", note: "Business se rige por su propio contrato; la FAQ sobre entrenamiento contradice la cláusula 3a." },
@@ -373,7 +373,7 @@ const commercialRights: ResearchPiece = (() => {
   const sorted = [...rights].sort((a, b) => order.indexOf(a.output) - order.indexOf(b.output));
   return {
     slug: "derechos-de-uso-comercial-herramientas-ia",
-    amended: { date: "2026-12-22", summary: "Se actualizó solo la fila de Leonardo AI, con su artículo de ayuda sobre uso comercial y propiedad; antes figuraba como «no consta». El resto mantiene la lectura del 3 de diciembre." },
+    amended: { date: "2026-12-22", summary: "Se actualizaron la fila de Leonardo AI, con su artículo de ayuda sobre uso comercial y propiedad (antes «no consta»), y la nota de Beautiful.ai, para separar la titularidad del resultado de la licencia del servicio. El resto mantiene la lectura del 3 de diciembre." },
     seoTitle: "Uso comercial en herramientas de IA: qué dicen sus términos",
     title: "Derechos de uso comercial en herramientas de IA: qué dicen las condiciones y qué no",
     description: `Qué documentan las condiciones oficiales de ${total} herramientas sobre la titularidad del resultado y su uso comercial.`,

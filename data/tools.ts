@@ -1500,7 +1500,7 @@ export const tools: Tool[] = [
     "name": "Luma Dream Machine",
     "tagline": "Genera vídeos cinematográficos mediante inteligencia artificial",
     "category": "Vídeo",
-    "description": "Dream Machine es el generador de vídeo de Luma, lanzado en junio de 2024. La documentación de la API sigue llamándose «Dream Machine API», pero la página lumalabs.ai/dream-machine ya presenta Luma Agents y no menciona Dream Machine.",
+    "description": "Dream Machine es el generador de vídeo de Luma. La documentación de la API sigue llamándose «Dream Machine API», pero la página lumalabs.ai/dream-machine ya presenta Luma Agents y no menciona Dream Machine.",
     "pricing": "Freemium",
     "website": "https://dream-machine.lumalabs.ai",
     "logo": "LU",
@@ -2043,7 +2043,7 @@ export const tools: Tool[] = [
     "id": "hailuo",
     "slug": "hailuo",
     "name": "Hailuo AI",
-    "tagline": "Genera vídeos realistas a partir de texto con inteligencia artificial",
+    "tagline": "Genera vídeos a partir de texto o imagen",
     "category": "Vídeo",
     "description": "Hailuo es el producto de generación de vídeo e imagen de MiniMax. Las páginas de la aplicación enlazan a dominios de MiniMax, aunque ninguna lo declara en una frase explícita.",
     "pricing": "Freemium",
@@ -2062,10 +2062,9 @@ export const tools: Tool[] = [
       "Prompt AI"
     ],
     "useCases": [
-      "Marketing",
-      "Redes sociales",
-      "Publicidad",
-      "Creadores"
+      "Bocetos personales",
+      "Pruebas de movimiento",
+      "Aprendizaje"
     ],
     "bestFor": [
       "creadores",

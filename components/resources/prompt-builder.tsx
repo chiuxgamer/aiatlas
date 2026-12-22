@@ -2,14 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { useHydrated } from "./use-hydrated";
-
-const templates = {
-  estudio: { name: "Estudio", criteria: "Cita el fragmento que respalda cada respuesta. Guarda las soluciones hasta que haya respondido." },
-  programacion: { name: "Programación", criteria: "Explica cómo verificar el resultado, incluye un caso límite y señala cualquier supuesto." },
-  negocio: { name: "Negocios", criteria: "Distingue hechos, supuestos y pasos pendientes. Haz explícita cualquier cifra que no figure en el material." },
-};
-
-type Template = keyof typeof templates;
+import { buildPrompt, templates, type Template } from "@/lib/prompt";
 
 export function PromptBuilder() {
   const [prompt, setPrompt] = useState("");
@@ -22,19 +15,14 @@ export function PromptBuilder() {
     const form = new FormData(event.currentTarget);
     const task = String(form.get("task") ?? "").trim();
     const context = String(form.get("context") ?? "").trim();
-    const format = String(form.get("format") ?? "").trim() || "Usa títulos breves y una lista de pasos.";
-    const template = templates[form.get("template") as Template];
-    if (!task || !template) {
+    const format = String(form.get("format") ?? "").trim();
+    const template = String(form.get("template")) as Template;
+    if (!task || !templates[template]) {
       setPrompt("");
       setStatus("Escribe un objetivo para generar el prompt.");
       return;
     }
-    setPrompt([
-      `Objetivo\n${task}`,
-      `Contexto y material disponible\n${context || "[Añade los datos o materiales que puedes compartir.]"}`,
-      `Formato de entrega\n${format}`,
-      `Comprobación\n${template.criteria} Si falta información para cumplir el encargo, indica qué dato necesitas.`,
-    ].join("\n\n"));
+    setPrompt(buildPrompt(template, task, context, format));
     setStatus("Prompt preparado.");
   }
 

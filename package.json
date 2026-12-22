@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types scripts/test-logic.mjs",
-    "check:routes": "node --experimental-strip-types scripts/check-routes.mjs"
+    "check:routes": "node --experimental-strip-types scripts/check-routes.mjs",
+    "measure": "node scripts/measure-bundles.mjs",
+    "check:forms": "node scripts/check-forms.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.26.0",

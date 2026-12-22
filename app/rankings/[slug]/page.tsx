@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { rankings } from "@/lib/catalog";
@@ -41,6 +42,7 @@ export default async function RankingPage({ params }: Props) {
 
   return (
     <section className="mx-auto max-w-5xl px-5 py-12">
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Rankings", href: "/rankings" }, { label: title }]} />
       <h1 className="text-3xl font-bold sm:text-4xl">{title}</h1>
       <p className="mt-4 text-secondary">{description}</p>
       {slug === "trabajo" && (

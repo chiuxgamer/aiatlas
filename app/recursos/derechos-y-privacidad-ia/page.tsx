@@ -14,7 +14,7 @@ export default function Page() {
   const count = (status: string) => matrixRows.filter((row) => row.training === status).length;
   return (
     <div className="site-wrap py-10">
-      <Breadcrumb items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Privacidad y derechos" }]} />
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Privacidad y derechos" }]} />
       <p className="kicker">Tabla de consulta</p>
       <h1 className="display-title mt-3 max-w-4xl text-4xl sm:text-6xl">¿Entrenan con lo que subes? ¿De quién es lo que generas?</h1>
       <p className="mt-4 max-w-3xl text-lg leading-8 text-secondary">

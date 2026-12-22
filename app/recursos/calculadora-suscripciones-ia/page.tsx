@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <div className="site-wrap max-w-5xl py-10">
-      <Breadcrumb items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Calculadora" }]} />
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Calculadora" }]} />
       <p className="kicker">Calculadora</p>
       <h1 className="display-title mt-3 text-5xl sm:text-7xl">Calculadora de suscripciones de IA</h1>
       <p className="mt-4 text-lg text-secondary">Suma tus suscripciones y descubre cuánto pagas al mes y al año. Usa precios oficiales con fuente o introduce el tuyo.</p>

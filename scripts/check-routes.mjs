@@ -19,6 +19,7 @@ const canonicalRoutes = [
 ];
 const failures = [];
 const check = (label, fn) => { try { fn(); } catch (error) { failures.push(`${label}: ${error.message}`); } };
+const decode = (text) => text.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const get = (path, redirect = "follow") => fetch(base + path, { redirect });
 const canonicalOf = (html) => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 
@@ -70,6 +71,15 @@ check("llms.txt", () => assert.ok(!/posicion(ar|amiento)|ranking garantizado/i.t
 const titles = new Map(), descriptions = new Map(), headings = new Map();
 const remember = (map, key, path) => map.set(key, [...(map.get(key) ?? []), path]);
 const linked = new Map();
+const feed = await get("/noticias/rss.xml", "manual");
+check("rss", () => assert.equal(feed.status, 200));
+check("rss", () => assert.ok(headerNoindex(feed.headers.get("x-robots-tag")), "el canal RSS debe pedir noindex"));
+for (const path of ["/favicon.ico", "/ads.txt"]) {
+  const res = await get(path, "manual");
+  check(path, () => assert.equal(res.status, 200));
+  check(path, () => assert.ok(!headerNoindex(res.headers.get("x-robots-tag")), "no debe llevar noindex"));
+  check(path, () => assert.ok(!sitemapPaths.has(path), "no debe estar en el sitemap"));
+}
 
 // Páginas sin contenido propio: accesibles, con noindex y fuera del sitemap. El orden invertido lleva a la publicada.
 for (const path of ["/comparativas/chatgpt-vs-udio", "/noticias/temas/microsoft"]) {
@@ -107,6 +117,13 @@ for (const path of new Set([...canonicalRoutes, ...sitemapPaths])) {
   const jsonLd = [];
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) check(path, () => jsonLd.push(JSON.parse(json)));
   if (path.startsWith("/investigaciones/")) check(path, () => assert.deepEqual(researchArticleIssues(jsonLd, { url: siteUrl + path, lastmod: lastmodOf.get(siteUrl + path), today }), []));
+  // El marcado de migas debe coincidir con las migas visibles (nombres y número).
+  const trail = jsonLd.find((item) => item["@type"] === "BreadcrumbList");
+  if (trail) check(path, () => {
+    const visible = [...(html.match(/<nav aria-label="Ruta de navegación"[\s\S]*?<\/nav>/)?.[0] ?? "").matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)]
+      .map((match) => decode(match[1].replace(/<span aria-hidden="true">\/<\/span>/g, "").replace(/<[^>]+>/g, "").trim()));
+    assert.deepEqual(visible, trail.itemListElement.map((item) => item.name), "migas visibles distintas del BreadcrumbList");
+  });
   remember(titles, title, path); remember(descriptions, description, path);
   const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "").trim();
   if (heading) remember(headings, heading, path);

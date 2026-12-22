@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { EditorialPage, articleMetadata } from "@/components/blog/editorial-page";
 import { compareDocuments } from "@/data/guides/compare-documents";
 import { newsroom } from "@/data/editorial";
@@ -41,7 +42,7 @@ export default async function ComparativaPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-5xl px-5 py-12 sm:py-16">
-      <Link href="/comparativas" className="text-sm text-accent underline">Todas las comparativas</Link>
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Comparativas", href: "/comparativas" }, { label: title }]} />
       <p className="kicker mt-4">Ficha comparativa</p>
       <h1 className="display-title mt-3 text-4xl sm:text-6xl">{title}</h1>
       <p className="mt-4 text-lg text-secondary">{description}</p>

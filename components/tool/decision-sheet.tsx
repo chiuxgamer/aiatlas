@@ -17,7 +17,7 @@ export function DecisionSheetSection({ sheet, name }: { sheet: DecisionSheet; na
               <tr role="row" key={question}>
                 <th role="rowheader" scope="row">{sheetQuestions[question]}<span className="ledger-meta">{sheetStatusLabels[item.status]}</span></th>
                 <td role="cell" data-label="Respuesta">{item.answer}
-                  <span className="ledger-meta">{item.sources.map((source, index) => <span key={source.href}>{index > 0 && " · "}<a className="text-link" href={source.href} rel="noopener">{source.title}</a>{source.updated && ` (${source.updated})`}</span>)}</span>
+                  <span className="ledger-meta">{item.sources.map((source, index) => <span key={source.href}>{index > 0 && " · "}<a className="text-link" href={source.href} rel="noopener">{source.title}</a>{` [${source.kind}; ${source.updated ? `versión del ${source.updated}` : "sin fecha en la página"}]`}</span>)}</span>
                 </td>
               </tr>
             );

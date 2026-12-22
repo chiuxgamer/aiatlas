@@ -140,7 +140,7 @@ export const audioProfiles: Record<string, ToolProfile> = {
     sources: [s("AssemblyAI · Precios", "https://www.assemblyai.com/pricing"), s("AssemblyAI · Términos", "https://www.assemblyai.com/legal/terms-of-service"), s("AssemblyAI · Privacidad", "https://www.assemblyai.com/legal/privacy-policy"), s("AssemblyAI · Adenda de tratamiento de datos", "https://www.assemblyai.com/legal/data-processing-addendum")],
   },
   deepgram: {
-    slug: "deepgram", checked, kind: "API de voz",
+    slug: "deepgram", checked, corrected: { date: "2026-12-22", scope: "tarifas pregrabadas revalidadas y añadida la multilingüe, según la página de precios" }, kind: "API de voz",
     does: "APIs de voz: transcripción (Nova, Flux), texto a voz (Aura) y agentes de voz. Se factura por minuto, por hora o por cada 1.000 caracteres.",
     forWho: ["Desarrolladores que integran voz en tiempo real en aplicaciones o centros de llamadas", "Equipos que necesitan endpoint en la UE y certificación SOC 2"],
     notFor: ["Usuarios sin programación: la página no describe una aplicación de edición", "Quien necesite precios en euros: la página publica en dólares"],
@@ -148,6 +148,7 @@ export const audioProfiles: Record<string, ToolProfile> = {
     plans: [
       { name: "Nova-3 monolingüe (streaming)", usd: 0.0048, period: "minuto", note: "Precio promocional; tarifa anterior 0,0077" },
       { name: "Nova-3 pregrabado", usd: 0.0043, period: "minuto" },
+      { name: "Nova-3 multilingüe pregrabado", usd: 0.0052, period: "minuto" },
       { name: "Aura-2 (texto a voz)", usd: 0.03, period: "1.000 caracteres" },
       { name: "Agente de voz estándar", usd: 0.075, period: "minuto" },
       { name: "Growth", usd: 4000, period: "año", note: "Créditos anticipados; hasta 20 % de ahorro sobre pago por uso" },

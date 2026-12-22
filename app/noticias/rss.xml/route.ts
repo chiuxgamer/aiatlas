@@ -14,5 +14,6 @@ export function GET() {
     return `<item><title>${xml(post.title)}</title><link>${xml(url)}</link><guid>${xml(url)}</guid><description>${xml(post.excerpt)}</description><pubDate>${new Date(post.publishedAt).toUTCString()}</pubDate></item>`;
   });
   const body = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>AIAtlas · Noticias de IA</title><link>${siteUrl}/noticias</link><description>Noticias de inteligencia artificial en español.</description><language>es</language>${items.join("")}</channel></rss>`;
-  return new Response(body, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
+  // El canal es para lectores de noticias, no para los resultados de búsqueda.
+  return new Response(body, { headers: { "Content-Type": "application/rss+xml; charset=utf-8", "X-Robots-Tag": "noindex" } });
 }

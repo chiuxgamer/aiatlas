@@ -10,6 +10,8 @@ import { PlanFlags } from "@/components/resources/plan-flags";
 import { dayIn } from "@/lib/promo";
 import { researchForTool } from "@/data/research";
 import { decisionSheets } from "@/data/decision-sheets";
+import { workflows } from "@/data/workflows";
+import { WorkflowSection } from "@/components/tool/workflow";
 import { DecisionSheetSection } from "@/components/tool/decision-sheet";
 import { rankings } from "@/lib/catalog";
 import { publishedComparisons } from "@/lib/comparisons";
@@ -56,7 +58,13 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
         <TrackedLink href={tool.website} slug={tool.slug} className="primary-button">Web oficial de {tool.name}</TrackedLink>
       </header>
 
-      {decisionSheets[tool.slug] && <p className="mt-4"><a className="text-link inline-flex min-h-9 items-center" href="#hoja-decision">Privacidad, derechos y coste de {tool.name} en cinco preguntas</a></p>}
+      {(decisionSheets[tool.slug] || workflows[tool.slug]) && (
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+          {tool.slug === "gemini" && <span className="inline-flex min-h-9 items-center text-secondary">¿Quieres entrar en Gemini? Es&nbsp;<a className="text-link" href="https://gemini.google.com" rel="noopener">gemini.google.com</a>, la web oficial de Google. AIAtlas no es Google.</span>}
+          {decisionSheets[tool.slug] && <a className="text-link inline-flex min-h-9 items-center" href="#hoja-decision">Privacidad, derechos y coste en cinco preguntas</a>}
+          {workflows[tool.slug] && <a className="text-link inline-flex min-h-9 items-center" href="#flujo">{workflows[tool.slug].title}</a>}
+        </p>
+      )}
       {guide ? <ToolGuide guide={guide} related={relatedTools.length > 0} /> : (
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-8">
@@ -146,6 +154,8 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
       </div>
 
       )}
+
+      {workflows[tool.slug] && <WorkflowSection workflow={workflows[tool.slug]} />}
 
       {decisionSheets[tool.slug] && <DecisionSheetSection sheet={decisionSheets[tool.slug]} name={tool.name} />}
 
