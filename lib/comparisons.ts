@@ -34,6 +34,9 @@ export const publishedComparisons = comparisons.map(({ slug }) => {
   return { slug, ...comparison };
 });
 
+/** Solo las comparativas publicadas tienen contenido propio; el resto de pares se genera al vuelo y no se indexa. */
+export const isPublishedComparison = (slug: string) => publishedComparisons.some((entry) => entry.slug === slug);
+
 export function canonicalComparisonSlug(slug: string, left: string, right: string) {
   return publishedComparisons.find((entry) =>
     (entry.left.name === left && entry.right.name === right) ||

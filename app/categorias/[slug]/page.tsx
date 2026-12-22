@@ -38,7 +38,7 @@ export default async function CategoriaPage({ params }: Props) {
   const list = tools.filter((tool) => tool.category === category.name);
   const withPlans = list.filter((tool) => planPresets.some(({ slug }) => slug === tool.slug)).length;
   const withFree = list.filter((tool) => toolReviews[tool.slug]?.access === "free").length;
-  const withProfile = list.filter((tool) => toolProfiles[tool.slug]).length;
+  const withProfile = list.filter((tool) => toolProfiles[tool.slug] && !toolProfiles[tool.slug].supplied?.all).length;
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
       <Link className="text-accent underline" href="/herramientas">Directorio de herramientas</Link>

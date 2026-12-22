@@ -6,7 +6,7 @@ import { fx, usdToEur } from "./fx.ts";
 const approxEur = (usd: number) => usdToEur(usd).toFixed(2).replace(".", ",") + " €";
 const fxDay = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "UTC" }).format(new Date(fx.date));
 
-export type GuideSource = { title: string; href: string };
+export type GuideSource = { title: string; href: string; supplied?: true };
 export type GuideRow = { criterion: string; left: string; right: string };
 export type GuideScenario = { profile: string; leaning: "left" | "right" | "depends"; why: string };
 export type ComparisonGuide = {
@@ -16,6 +16,8 @@ export type ComparisonGuide = {
   updated?: { date: string; scope: string };
   /** Ejercicio reproducible para que el lector compare la calidad por su cuenta (AIAtlas no publica resultados propios). */
   practice?: { steps: string[]; observe: string };
+  /** Aviso cuando parte de los datos vienen de fuentes aportadas y no leídas. */
+  supplied?: string;
   decision: string;
   method: string;
   rows: GuideRow[];
@@ -29,6 +31,7 @@ const checked = "2026-12-03";
 /** Fecha del último cambio real de una guía (para dateModified y el sitemap). */
 export const guideModified = (guide: ComparisonGuide) => guide.updated?.date ?? guide.checked;
 const s = (title: string, href: string): GuideSource => ({ title, href });
+const aportada = (title: string, href: string): GuideSource => ({ title, href, supplied: true });
 
 export const comparisonGuides: Record<string, ComparisonGuide> = {
   "chatgpt-vs-gemini": {
@@ -164,5 +167,133 @@ export const comparisonGuides: Record<string, ComparisonGuide> = {
     },
     caveats: ["Los precios de Suno se muestran con «$» sin código de moneda y pueden aparecer en moneda local según la conexión.", "Las condiciones de Suno se leyeron en parte; las de Udio no se pudieron leer.", "Las páginas de Suno no coinciden del todo: las condiciones ligan el uso comercial a la descarga y la ayuda, además, al plan con el que creaste la canción; aquí se aplica la lectura más prudente. Algunas páginas de ayuda siguen hablando de cambios futuros de septiembre de 2026.", "Una licencia comercial no garantiza derecho de autor ni que la canción no afecte a derechos de terceros.", "La descarga en Udio puede volver a activarse: revisa su centro de ayuda antes de decidir.", "No se compara la calidad de las canciones."],
     sources: [s("Suno · Planes", "https://suno.com/pricing"), s("Suno · Condiciones (revisión del 10 de agosto de 2026)", "https://suno.com/terms"), s("Suno · Derechos con una suscripción de pago", "https://help.suno.com/en/articles/9601665"), s("Suno · Canciones del plan gratuito tras suscribirse", "https://help.suno.com/en/articles/2425729"), s("Suno · Cómo funcionan las descargas", "https://help.suno.com/en/articles/13876865"), s("Suno · Descargas incluidas en cada suscripción", "https://help.suno.com/en/articles/13926209"), s("Suno · Cambios en descargas y condiciones (FAQ)", "https://help.suno.com/en/articles/13614785"), s("Udio · Cambios por el acuerdo con Universal Music Group (17 de febrero de 2026)", "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership"), s("Udio · Acuerdo con Warner Music Group", "https://help.udio.com/en/articles/12874375-udio-warner-music-group-wmg-partnership"), s("Udio · Créditos y límites", "https://help.udio.com/en/articles/10739134-credits-and-credit-limits"), s("Udio · Crear música con tu audio", "https://help.udio.com/en/articles/10754328-create-music-with-your-own-audio"), s("Udio · Voces", "https://help.udio.com/en/articles/12055317-voices"), s("Udio · Prueba de suscripción", "https://help.udio.com/en/articles/13338649-the-subscription-trial"), s("Udio · Cambiar o cancelar la suscripción", "https://help.udio.com/en/articles/10739199-changing-or-canceling-your-subscription")],
+  },
+  "midjourney-vs-leonardo-ai": {
+    slug: "midjourney-vs-leonardo-ai", checked: "2026-12-22",
+    supplied: "Los datos de Midjourney y los precios y términos de Leonardo proceden de páginas oficiales aportadas el 22 de diciembre que AIAtlas no ha podido leer: sus webs rechazaron la lectura automática. Van marcados como «aportado».",
+    decision: "Cuál encaja si te importan, por este orden, de quién son las imágenes, si otros pueden verlas y cuánto pagas al mes.",
+    method: "Análisis documental. De Leonardo se leyeron dos artículos de ayuda (uso comercial y propiedad; imágenes públicas y privadas). El resto de datos de la tabla son aportados y están marcados. No se generó ninguna imagen ni se comparan calidad, velocidad o número de imágenes: los tokens de Leonardo y las horas de GPU de Midjourney no son equivalentes.",
+    rows: [
+      { criterion: "Precio mensual de entrada a pago", left: "10 USD; otros planes 30, 60 (Pro) y 120 (Mega). Aportado, sin impuestos confirmados.", right: "Essential 12 USD; Premium 30 y Ultimate 60. Aportado, sin impuestos; depende de la periodicidad y no consta a cuál corresponde cada cifra." },
+      { criterion: "Cómo se mide el uso", left: "Horas rápidas de GPU y modo relax según el plan (aportado; sin cifras comprobadas).", right: "Tokens en la aplicación; la API se cobra aparte en dólares." },
+      { criterion: "Probar sin pagar", left: "Sin prueba gratuita en web ni Discord; prueba limitada en niji journey para iOS y Android (aportado).", right: "150 tokens diarios (aportado). La ayuda confirma que existen generaciones gratuitas con tokens diarios." },
+      { criterion: "Imágenes privadas", left: "Modo Stealth solo en Pro y Mega; en espacios compartidos sigue siendo visible (aportado).", right: "La ayuda dice que cualquiera, también gratis, puede activar el modo privado; la tabla de precios aportada lo reserva a los planes de pago. Sin resolver." },
+      { criterion: "De quién es lo que generas", left: "Tuyo, con excepciones y un umbral de 1 M USD de ingresos anuales (aportado).", right: "De pago: tuyo mientras cumplas los términos. Gratis: de Leonardo.Ai." },
+      { criterion: "Uso comercial", left: "Sujeto a las condiciones y sus excepciones, no comprobadas.", right: "Permitido en todos los planes; en gratis, mediante licencia no exclusiva (ayuda oficial)." },
+      { criterion: "Derecho de autor", left: "La propiedad contractual no lo garantiza.", right: "La titularidad contractual no lo garantiza." },
+      { criterion: "Entrenamiento con tus imágenes", left: "No consta.", right: "Privadas: no sin tu consentimiento. Públicas: pueden usarse para entrenar (ayuda oficial)." },
+      { criterion: "Dónde se usa", left: "Web y Discord.", right: "Aplicación web; API aparte." },
+    ],
+    differences: [
+      "La diferencia documentada más clara es la titularidad en gratis: Leonardo se queda con las generaciones gratuitas y te da una licencia no exclusiva; en Midjourney no hay prueba gratuita en web ni Discord según lo aportado.",
+      "La privacidad no depende de lo mismo: en Midjourney, del plan y del espacio donde generes; en Leonardo, de activar el modo privado, con una contradicción abierta para el plan gratuito.",
+      "Los precios no se pueden comparar por imagen: ni las horas de GPU ni los tokens tienen una equivalencia comprobada.",
+    ],
+    scenarios: [
+      { profile: "Quieres probar antes de pagar", leaning: "right", why: "Leonardo tiene tokens diarios. Recuerda que lo generado gratis pertenece a Leonardo.Ai, aunque puedas usarlo comercialmente." },
+      { profile: "Encargo para un cliente que exige ser titular", leaning: "depends", why: "En Leonardo, genera con suscripción o tokens de pago. En Midjourney, lee las excepciones y el umbral de ingresos. En ambos, la propiedad por contrato no asegura derecho de autor: acláralo con el cliente." },
+      { profile: "Material confidencial antes de un lanzamiento", leaning: "depends", why: "Midjourney exige Pro o Mega y evitar canales compartidos. En Leonardo, activa el modo privado y comprueba en tu cuenta que está disponible antes de subir nada." },
+      { profile: "Integrar generación en tu producto", leaning: "right", why: "Leonardo tiene una API documentada de pago por uso, distinta de la suscripción. El catálogo no registra API para Midjourney." },
+    ],
+    practice: {
+      steps: ["Escribe tu caso en cuatro líneas: cuántas piezas al mes, si son confidenciales, si el cliente exige la titularidad y los ingresos anuales de tu empresa.", "Abre la página de precios de cada uno y anota importe, periodicidad, impuestos y qué incluye el plan que te serviría. No crees nada ni gastes créditos.", "En las condiciones, localiza con el buscador del navegador «own», «commercial», «public» y «private», y copia las frases que afectan a tu caso con su fecha.", "Marca cada requisito como cumplido, no cumplido o no consta. Si algo decisivo no consta, pregunta al soporte por escrito antes de pagar."],
+      observe: "Si la titularidad o la confidencialidad son obligatorias, decídelas primero: el precio y el estilo vienen después.",
+    },
+    caveats: ["Los datos aportados no se han comprobado: confírmalos en la fuente antes de decidir.", "No se compara calidad, velocidad ni número de imágenes.", "La titularidad contractual no es derecho de autor ni garantiza que una imagen no afecte a derechos de terceros.", "Esto no es asesoramiento jurídico."],
+    sources: [s("Leonardo.Ai · Uso comercial y propiedad (ayuda, leída el 22-dic-2026)", "https://intercom.help/leonardo-ai/en/articles/8044018-commercial-use-and-ownership"), s("Leonardo.Ai · Imágenes públicas y privadas (ayuda, leída el 22-dic-2026)", "https://intercom.help/leonardo-ai/en/articles/8044029-private-public-images"), aportada("Leonardo.Ai · Precios", "https://leonardo.ai/pricing"), aportada("Leonardo.Ai · Términos", "https://leonardo.ai/terms-of-service"), aportada("Midjourney · Comparación de planes", "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"), aportada("Midjourney · Condiciones del servicio", "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service"), aportada("Midjourney · Prueba gratuita", "https://docs.midjourney.com/hc/en-us/articles/27870399340173-Free-Trials")],
+  },
+  "github-copilot-vs-windsurf": {
+    slug: "github-copilot-vs-windsurf", checked: "2026-12-22",
+    decision: "Si te conviene añadir un asistente a tu editor actual o trabajar en otro, cuánto cuesta cada vía y qué pasa con tu código.",
+    method: "Precios y planes leídos el 22 de diciembre en las páginas oficiales de GitHub y de Devin, donde hoy redirige Windsurf. Editores, derechos y retención proceden de las fichas, leídas el 3 de diciembre, y se indica en la tabla. No se ha medido calidad del código ni velocidad.",
+    rows: [
+      { criterion: "Precio individual", left: "Free 0; Pro 10 USD; Pro+ 39 USD; Max 100 USD al mes.", right: "Free 0; Pro 20 USD; Max 200 USD al mes." },
+      { criterion: "Plan de equipo", left: "Business 19 USD y Enterprise 39 USD por puesto y mes.", right: "Teams 80 USD al mes en tarifa plana; Enterprise a medida." },
+      { criterion: "Qué da el plan gratuito", left: "2.000 completados al mes y uso limitado de chat y agente.", right: "Cuota ligera para agentes, modelos limitados y completados con Tab ilimitados." },
+      { criterion: "Dónde se usa (ficha del 3-dic)", left: "Extensión en VS Code, Visual Studio, JetBrains, Xcode, Neovim, Zed y Eclipse, entre otros.", right: "Editor propio en macOS, Windows y Linux, y plugins para JetBrains, VS Code y otros." },
+      { criterion: "Entrenamiento con tu código", left: "En planes individuales puede usar datos de interacción; puedes excluirte. Business y Enterprise: según la ficha, no.", right: "La política general de Cognition permite usar contenido para entrenar según los términos aplicables; no consta una política específica (ficha del 3-dic)." },
+      { criterion: "Propiedad del código", left: "GitHub dice que no reclama la propiedad de las salidas (ficha del 3-dic).", right: "No consta una cláusula específica en lo leído." },
+      { criterion: "Indemnización de propiedad intelectual", left: "Solo Business y Enterprise, con condiciones.", right: "No consta." },
+    ],
+    differences: [
+      "El precio de entrada de pago es la mitad en Copilot: 10 frente a 20 USD al mes.",
+      "La forma de trabajo cambia: Copilot se suma a editores que ya usas; Windsurf, hoy Devin Desktop, propone su propio editor además de plugins.",
+      "Para código de empresa pesa el plan: ambos remiten a condiciones distintas para equipos.",
+    ],
+    scenarios: [
+      { profile: "Quieres pagar lo mínimo y no cambiar de editor", leaning: "left", why: "Copilot tiene Free y Pro a 10 USD y funciona como extensión en muchos editores." },
+      { profile: "Quieres un editor con agente integrado", leaning: "right", why: "Devin Desktop es un editor propio; pruébalo con la cuota gratuita antes de pagar 20 USD." },
+      { profile: "Código de clientes con confidencialidad", leaning: "depends", why: "No uses un plan individual sin desactivar el entrenamiento o sin confirmar las condiciones de equipo por escrito." },
+      { profile: "Equipo que necesita cubrirse ante reclamaciones de propiedad intelectual", leaning: "left", why: "GitHub describe indemnización en Business y Enterprise, con condiciones; en lo leído de Devin no consta." },
+    ],
+    practice: {
+      steps: ["Prepara un repositorio sin claves ni datos de clientes, con un test que falle por un error conocido.", "Antes de empezar, abre los ajustes de cada cuenta y decide la opción de entrenamiento.", "Pide a cada asistente que arregle el test sin modificarlo y revisa el diff completo.", "Anota la cuota gratuita que ha gastado la tarea y calcula cuántas como esa harías al mes."],
+      observe: "Si la cuota gratuita no llega para tu semana, compara el coste de pago con el tiempo que te ahorra la herramienta que mejor resolvió la prueba.",
+    },
+    caveats: ["Precios en USD sin impuestos confirmados.", "Editores, derechos y retención son de la lectura del 3 de diciembre.", "No se compara la calidad de las sugerencias."],
+    sources: [s("GitHub · Planes de Copilot (22-dic)", "https://github.com/features/copilot/plans"), s("GitHub Docs · Planes de Copilot (22-dic)", "https://docs.github.com/en/copilot/about-github-copilot/plans-for-github-copilot"), s("Devin · Precios (22-dic)", "https://devin.ai/pricing"), s("Cognition · Política de privacidad (3-dic)", "https://cognition.com/legal/privacy-policy")],
+  },
+
+  "assemblyai-vs-deepgram": {
+    slug: "assemblyai-vs-deepgram", checked: "2026-12-22",
+    decision: "Qué API de transcripción sale más barata para tu volumen y qué debes cambiar para que no entrene con tus audios.",
+    method: "Tarifas de pago por uso leídas el 22 de diciembre en las páginas de precios de ambos. Los términos y el entrenamiento proceden de las fichas, leídas el 3 de diciembre. Las cifras por hora de Deepgram son su precio por minuto multiplicado por 60. No se ha medido la precisión.",
+    rows: [
+      { criterion: "Audio grabado, por hora", left: "STT-3.7: 0,21 USD. Universal-2: 0,15 USD.", right: "Nova-3 monolingüe: 0,258 USD (0,0043 por minuto). Multilingüe: 0,312 USD (0,0052)." },
+      { criterion: "Tiempo real, por hora", left: "STT-3.7 Realtime: 0,30 USD por hora de sesión abierta, haya voz o no.", right: "Nova-3 monolingüe: 0,288 USD (0,0048 por minuto). Multilingüe: 0,348 USD." },
+      { criterion: "100 horas grabadas", left: "21 USD con STT-3.7; 15 USD con Universal-2.", right: "25,80 USD monolingüe; 31,20 USD multilingüe." },
+      { criterion: "Español", left: "Incluido entre los 32 idiomas de STT-3.7 y los 99 de Universal-2.", right: "Nova admite más de 60 idiomas; la página no detalla la lista por modelo." },
+      { criterion: "Crédito para probar", left: "50 USD sin tarjeta.", right: "200 USD sin caducidad y sin tarjeta." },
+      { criterion: "Entrenamiento con tu audio (ficha del 3-dic)", left: "Los términos dan licencia para entrenar; la exclusión está descrita en la documentación.", right: "Entrena por defecto; la exclusión se pide con un parámetro de la API." },
+      { criterion: "Unión Europea", left: "Endpoint en la UE al mismo precio.", right: "Endpoint dedicado en la UE." },
+    ],
+    differences: [
+      "Para audio grabado, AssemblyAI publica precios por hora más bajos en los dos modelos comparados.",
+      "En tiempo real la diferencia es pequeña y la base de cobro importa: AssemblyAI factura la sesión abierta.",
+      "Ambos pueden entrenar con tus datos si no actúas; el modo de excluirte es distinto.",
+    ],
+    scenarios: [
+      { profile: "Muchas horas de grabaciones en español", leaning: "left", why: "Español confirmado y menor precio por hora; comprueba la precisión con tus audios antes de migrar." },
+      { profile: "Quieres probar mucho antes de pagar", leaning: "right", why: "El crédito inicial de Deepgram es cuatro veces mayor y no caduca." },
+      { profile: "Audio sensible", leaning: "depends", why: "En los dos, aplica la exclusión de entrenamiento antes de enviar datos reales y usa el endpoint europeo si lo exige tu caso." },
+      { profile: "Subtítulos en directo con pausas largas", leaning: "depends", why: "AssemblyAI cobra la sesión abierta aunque haya silencio; calcula las horas de conexión, no solo las de voz." },
+    ],
+    practice: {
+      steps: ["Elige diez minutos de audio propio, con permiso de quienes hablan, y transcribe a mano un fragmento de dos minutos.", "Envía el mismo archivo a las dos API con el crédito gratuito y la exclusión de entrenamiento activada.", "Cuenta las palabras erróneas, omitidas y añadidas del fragmento frente a tu transcripción.", "Multiplica tus horas mensuales por el precio de la tabla y decide con ambas cifras."],
+      observe: "Un precio menor no compensa si corregir la transcripción te cuesta más tiempo: mide las dos cosas con tu audio.",
+    },
+    caveats: ["Precios en USD de pago por uso, sin impuestos ni descuentos por volumen.", "La tarifa de streaming de Deepgram es promocional y puede subir.", "No se compara precisión ni latencia."],
+    sources: [s("AssemblyAI · Precios (actualizados el 11-dic, leídos el 22-dic)", "https://www.assemblyai.com/pricing"), s("AssemblyAI · Modelos e idiomas", "https://www.assemblyai.com/llms/models.md"), s("Deepgram · Precios (22-dic)", "https://deepgram.com/pricing"), s("AssemblyAI · Condiciones", "https://www.assemblyai.com/legal/terms-of-service"), s("Deepgram · Condiciones", "https://deepgram.com/terms")],
+  },
+
+  "kling-vs-runway": {
+    slug: "kling-vs-runway", checked: "2026-12-22",
+    decision: "Cuál puedes usar en un vídeo comercial y qué hace cada uno con lo que subes, antes de mirar la calidad.",
+    method: "Se comparan las condiciones oficiales de ambos y la página de precios de Runway, leídas el 22 de diciembre. Los precios de Kling no se pudieron leer. No se ha generado ningún vídeo ni se compara calidad.",
+    rows: [
+      { criterion: "Uso comercial del resultado", left: "Las condiciones generales exigen permiso escrito. No se han leído las del servicio de pago.", right: "No restringe el uso comercial de las salidas, sujeto al acuerdo." },
+      { criterion: "Propiedad", left: "Las condiciones te atribuyen la propiedad intelectual en la medida en que la ley lo permita.", right: "Runway no reclama la propiedad de entradas ni salidas." },
+      { criterion: "Marca al publicar", left: "Pide identificar la marca Kling AI al usar o distribuir el resultado.", right: "El plan Standard se anuncia sin marca de agua." },
+      { criterion: "Entrenamiento", left: "Puede entrenar con tu contenido; puedes revocarlo por correo a support@kling.ai.", right: "Puede entrenar con entradas y salidas; no consta cómo excluirte." },
+      { criterion: "Probar sin pagar", left: "No consta: los precios no se pudieron leer.", right: "125 créditos una sola vez." },
+      { criterion: "Primer plan de pago", left: "No se pudo leer.", right: "Standard 15 USD al mes, o 12 USD al mes pagando 144 USD al año, más impuestos." },
+    ],
+    differences: [
+      "La diferencia decisiva para un encargo está en el permiso comercial: Kling lo condiciona en sus condiciones generales y Runway no lo restringe.",
+      "Con el entrenamiento pasa lo contrario: Kling describe cómo revocarlo; en Runway no consta cómo.",
+      "Solo Runway tiene precios que hayamos podido leer.",
+    ],
+    scenarios: [
+      { profile: "Anuncio o vídeo para un cliente", leaning: "right", why: "Runway no restringe el uso comercial en sus condiciones. Con Kling necesitarías permiso escrito o confirmar que tu plan de pago lo concede." },
+      { profile: "Material que no quieres que entrene modelos", leaning: "depends", why: "En Kling puedes pedir la revocación por correo; en Runway no consta. Si es crítico, no subas el material hasta tener respuesta escrita." },
+      { profile: "Pruebas personales sin publicar", leaning: "depends", why: "La restricción comercial no te afecta; decide por el resultado y por lo que te ofrezca cada plan gratuito." },
+      { profile: "Necesitas saber el coste antes de registrarte", leaning: "right", why: "Runway publica precios en dólares; los de Kling no se pudieron leer." },
+    ],
+    practice: {
+      steps: ["Escribe dónde se publicará el vídeo, si hay un cliente y si el material de partida es confidencial.", "Abre las condiciones de cada servicio y busca «commercial»; copia la frase que te afecte con su fecha.", "Si vas a usar Kling comercialmente, escribe al soporte y guarda la respuesta antes de generar.", "Solo entonces prueba la calidad con material que puedas compartir."],
+      observe: "Los derechos se deciden antes que la calidad: un buen clip que no puedes publicar no te sirve.",
+    },
+    caveats: ["Kling actualizó sus condiciones el 18 de diciembre: vuelve a leerlas antes de decidir.", "No se compara calidad, duración ni resolución.", "No es asesoramiento jurídico."],
+    sources: [s("Kling AI · Condiciones del servicio (18-dic-2026)", "https://kling.ai/docs/user-policy"), s("Runway · Condiciones de uso (23-oct-2026)", "https://runway.com/terms-of-use"), s("Runway · Precios (22-dic)", "https://runway.com/pricing"), s("Runway · Política de privacidad (23-oct-2026)", "https://runway.com/privacy-policy")],
   },
 };

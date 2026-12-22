@@ -26,6 +26,8 @@ export type ResearchPiece = {
   example?: { title: string; steps: string[] };
   /** Revalidación posterior de las tarifas volátiles: fecha, alcance y lo que no se pudo confirmar. */
   rechecked?: { date: string; summary: string; notRechecked: string[] };
+  /** Actualización puntual de datos que no son precios. */
+  amended?: { date: string; summary: string };
   related: { label: string; href: string }[];
 };
 
@@ -302,8 +304,8 @@ const paidVsFree: ResearchPiece = (() => {
 })();
 
 // ───────── 3. Derechos sobre el resultado y uso comercial ─────────
-type Output = "cedido" | "sin-reclamo" | "licencia" | "abierto" | "tercero" | "restringido" | "depende" | "no-consta";
-const outputLabel: Record<Output, string> = {
+export type Output = "cedido" | "sin-reclamo" | "licencia" | "abierto" | "tercero" | "restringido" | "depende" | "no-consta";
+export const outputLabel: Record<Output, string> = {
   cedido: "El usuario conserva o recibe la titularidad del resultado",
   "sin-reclamo": "El proveedor dice no reclamar la propiedad",
   licencia: "Licencia de uso, sin titularidad expresa",
@@ -313,7 +315,7 @@ const outputLabel: Record<Output, string> = {
   depende: "Depende del modelo o del plan",
   "no-consta": "No consta en las páginas leídas",
 };
-const rights: { slug: string; output: Output; note: string }[] = [
+export const rights: { slug: string; output: Output; note: string }[] = [
   { slug: "github-copilot", output: "sin-reclamo", note: "La indemnización de propiedad intelectual solo figura en Business y Enterprise." },
   { slug: "suno", output: "no-consta", note: "Uso comercial solo con plan de pago y descarga permitida; lo creado en el plan gratuito no lo tiene por defecto." },
   { slug: "elevenlabs", output: "cedido", note: "El plan Free es solo no comercial; los de pago permiten uso comercial." },
@@ -355,7 +357,7 @@ const rights: { slug: string; output: Output; note: string }[] = [
   { slug: "deepseek", output: "no-consta", note: "No constan la licencia de los modelos ni el uso comercial en las páginas leídas." },
   { slug: "claude", output: "no-consta", note: "No se leyeron los términos de consumo ni los comerciales." },
   { slug: "udio", output: "no-consta", note: "El centro de ayuda describe créditos, no derechos sobre las canciones." },
-  { slug: "leonardo", output: "no-consta", note: "Los términos devolvieron un error de acceso." },
+  { slug: "leonardo", output: "depende", note: "De pago: el resultado es del usuario. Gratis: es de Leonardo.Ai, con licencia no exclusiva que permite uso comercial (ayuda oficial)." },
   { slug: "grok", output: "no-consta", note: "Los términos devolvieron un error de acceso (403)." },
   { slug: "microsoft-copilot", output: "no-consta", note: "Los términos de uso enlazados no se leyeron." },
   { slug: "groq", output: "no-consta", note: "El acuerdo de servicios de la nube no se leyó." },
@@ -371,6 +373,7 @@ const commercialRights: ResearchPiece = (() => {
   const sorted = [...rights].sort((a, b) => order.indexOf(a.output) - order.indexOf(b.output));
   return {
     slug: "derechos-de-uso-comercial-herramientas-ia",
+    amended: { date: "2026-12-22", summary: "Se actualizó solo la fila de Leonardo AI, con su artículo de ayuda sobre uso comercial y propiedad; antes figuraba como «no consta». El resto mantiene la lectura del 3 de diciembre." },
     seoTitle: "Uso comercial en herramientas de IA: qué dicen sus términos",
     title: "Derechos de uso comercial en herramientas de IA: qué dicen las condiciones y qué no",
     description: `Qué documentan las condiciones oficiales de ${total} herramientas sobre la titularidad del resultado y su uso comercial.`,
@@ -388,7 +391,7 @@ const commercialRights: ResearchPiece = (() => {
     }],
     findings: [
       `En ${get("cedido")} de ${total} herramientas las condiciones atribuyen al usuario la titularidad del resultado, y en ${get("sin-reclamo")} más el proveedor solo dice no reclamar la propiedad, lo que no es lo mismo que cederla.`,
-      `En ${noReply} de ${total} herramientas no pudimos documentar la titularidad del resultado. Es la categoría más frecuente: antes de usar el resultado con clientes, hay que leer las condiciones del proveedor.`,
+      `En ${noReply} de ${total} herramientas no pudimos documentar la titularidad del resultado.${noReply === Math.max(...counts.values()) ? " Es la categoría más frecuente." : ""} Antes de usar el resultado con clientes, hay que leer las condiciones del proveedor.`,
       `${get("restringido")} herramientas limitan su licencia a uso personal o interno, lo que puede no cubrir la entrega a terceros.`,
       "Los planes gratuitos suelen llevar más restricciones que los de pago: en varias herramientas el uso comercial solo se concede en los planes de pago.",
       "Esta investigación no es asesoramiento jurídico. Si el uso comercial es importante para tu negocio, lee las condiciones y consulta con un profesional.",
@@ -424,7 +427,7 @@ const spanish: { slug: string; level: Spanish; note: string }[] = [
   { slug: "heygen", level: "multilingue", note: "Más de 30 idiomas en Free y más de 175 idiomas y dialectos de pago, sin lista visible." },
   { slug: "synthesia", level: "multilingue", note: "Más de 140 idiomas y voces; hay una versión de precios en español." },
   { slug: "opus-clip", level: "multilingue", note: "Transcripción multilingüe en todos los planes; la interfaz no consta." },
-  { slug: "assemblyai", level: "multilingue", note: "99 idiomas en total; no consta si el español está entre los 32 de STT-3.7." },
+  { slug: "assemblyai", level: "documentado", note: "El español figura entre los 32 idiomas de STT-3.7 y los 99 de Universal-2 (leído el 22-dic-2026)." },
   { slug: "deepgram", level: "multilingue", note: "Nova con más de 60 idiomas; el español no se cita de forma explícita." },
   { slug: "beautiful-ai", level: "multilingue", note: "El plan Team indica presentaciones en más de 100 idiomas; la interfaz no consta." },
   { slug: "jasper-ai", level: "multilingue", note: "«30+ Languages» sin nombrar el español." },
@@ -449,6 +452,7 @@ const spanishSupport: ResearchPiece = (() => {
   const documented = spanish.filter((row) => row.level === "documentado").map((row) => nameOf(row.slug));
   return {
     slug: "espanol-en-herramientas-de-ia-que-documentan",
+    amended: { date: "2026-12-22", summary: "Se actualizó solo la fila de AssemblyAI con su página de modelos, que incluye el español. El resto mantiene la lectura del 3 de diciembre." },
     seoTitle: "Español en herramientas de IA: qué documenta cada una",
     title: "Español en herramientas de IA: qué documentan sus fuentes oficiales y qué no",
     description: `Qué dicen las páginas oficiales de ${total} herramientas sobre su soporte del español, separando lo documentado de lo que no consta.`,
@@ -848,4 +852,4 @@ export const researchPieces: ResearchPiece[] = [
 
 export const getResearch = (slug: string) => researchPieces.find((piece) => piece.slug === slug);
 export const researchForTool = (slug: string) => researchPieces.filter((piece) => piece.tools.includes(slug));
-export const researchUpdated = (piece: ResearchPiece) => piece.rechecked?.date ?? piece.checked;
+export const researchUpdated = (piece: ResearchPiece) => [piece.checked, piece.rechecked?.date, piece.amended?.date].filter((date): date is string => Boolean(date)).sort().at(-1)!;

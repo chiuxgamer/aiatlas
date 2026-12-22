@@ -9,6 +9,8 @@ import { planPresets } from "@/data/subscription-plans";
 import { PlanFlags } from "@/components/resources/plan-flags";
 import { dayIn } from "@/lib/promo";
 import { researchForTool } from "@/data/research";
+import { decisionSheets } from "@/data/decision-sheets";
+import { DecisionSheetSection } from "@/components/tool/decision-sheet";
 import { rankings } from "@/lib/catalog";
 import { publishedComparisons } from "@/lib/comparisons";
 import { toolFacts } from "@/data/tool-facts";
@@ -54,6 +56,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
         <TrackedLink href={tool.website} slug={tool.slug} className="primary-button">Web oficial de {tool.name}</TrackedLink>
       </header>
 
+      {decisionSheets[tool.slug] && <p className="mt-4"><a className="text-link inline-flex min-h-9 items-center" href="#hoja-decision">Privacidad, derechos y coste de {tool.name} en cinco preguntas</a></p>}
       {guide ? <ToolGuide guide={guide} related={relatedTools.length > 0} /> : (
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-8">
@@ -144,6 +147,8 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
 
       )}
 
+      {decisionSheets[tool.slug] && <DecisionSheetSection sheet={decisionSheets[tool.slug]} name={tool.name} />}
+
       <ToolResearch slug={tool.slug} name={tool.name} />
 
       <nav aria-label="Seguir explorando" className="mt-12 border-t border-rule pt-6">
@@ -152,6 +157,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
           <li><Link className="text-link" href="/recursos/comparador-herramientas-ia">Comparar herramientas</Link></li>
           <li><Link className="text-link" href="/recursos/recomendador-herramientas-ia">Recomendador por perfil</Link></li>
           <li><Link className="text-link" href="/recursos/calculadora-suscripciones-ia">Calculadora de suscripciones</Link></li>
+          {(profile || decisionSheets[tool.slug]) && <li><Link className="text-link" href="/recursos/derechos-y-privacidad-ia">Privacidad y derechos, lado a lado</Link></li>}
           {categorySlug && <li><Link className="text-link" href={`/categorias/${categorySlug}`}>Más de {tool.category}</Link></li>}
           {rankings.filter(({ slug }) => tool.bestFor?.includes(slug)).map(({ slug, title }) => <li key={slug}><Link className="text-link" href={`/rankings/${slug}`}>{title}</Link></li>)}
           {tool.bestFor?.includes("estudiar") && <li><Link className="text-link" href="/app/mejor-ia-para-estudiar">Qué IA usar para estudiar</Link></li>}

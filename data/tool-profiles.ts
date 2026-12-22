@@ -1,7 +1,8 @@
 // Fichas de decisión. Todo procede de páginas oficiales leídas el 3 de diciembre de 2026.
 // Análisis documental: AIAtlas no ha probado estas herramientas con una cuenta propia.
 // «No consta» significa que la página leída no lo indica, no que no exista.
-export type ProfileSource = { title: string; href: string };
+/** supplied: URL oficial aportada por el titular del sitio que AIAtlas no pudo leer (el sitio rechazó la lectura). */
+export type ProfileSource = { title: string; href: string; supplied?: true };
 export type ProfilePlan = { name: string; usd?: number; eur?: number; period?: string; note?: string };
 export type ProfileSpecific = { label: string; value: string };
 export type ToolProfile = {
@@ -11,6 +12,8 @@ export type ToolProfile = {
   checked: string;
   /** Corrección parcial posterior (fecha y qué se revisó), sin implicar que se releyó todo el perfil. */
   corrected?: { date: string; scope: string };
+  /** Datos tomados de fuentes aportadas y no leídas. all: ningún dato de la ficha se ha podido comprobar. */
+  supplied?: { date: string; note: string; all?: true };
   /** Intento de revalidar los precios que no pudo confirmarlos: se avisa y se conserva la fecha de lectura original. */
   notRechecked?: { date: string; reason: string };
   does: string;

@@ -24,4 +24,9 @@ export const resources = [
     title: "Calculadora de suscripciones de IA",
     description: "Suma tus suscripciones y calcula el coste mensual y anual con precios oficiales con fuente.",
   },
+  {
+    href: "/recursos/derechos-y-privacidad-ia",
+    title: "Privacidad y derechos de uso en IA",
+    description: "Filtra herramientas según si entrenan con tus datos y de quién es el resultado, con la frase de cada ficha y su fecha.",
+  },
 ];

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NewsCards, NewsTopics } from "@/components/blog/news-index";
 import { editorialTopics, newsTopics } from "@/data/editorial";
-import { getTopic, postsForTopic } from "@/lib/news";
+import { getTopic, isIndexableTopic, postsForTopic } from "@/lib/news";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,11 +19,11 @@ function topicForSlug(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { topic, name, posts } = topicForSlug((await params).slug);
+  const { topic, name } = topicForSlug((await params).slug);
   return pageMetadata({
     path: `/noticias/temas/${topic}`, title: `Noticias de IA sobre ${name}`,
     description: `Cobertura de AIAtlas sobre ${name}, con fuentes oficiales y contexto para entender cada anuncio.`,
-    index: posts.length > 0,
+    index: isIndexableTopic(topic),
   });
 }
 

@@ -70,6 +70,12 @@ export default async function ResearchPage({ params }: Props) {
       <section aria-labelledby="metodo" className="mt-10">
         <h2 id="metodo" className="text-2xl font-semibold">Método</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-secondary">{piece.method.map((item) => <li key={item}>{item}</li>)}</ul>
+        {piece.amended && (
+          <div className="mt-4 rounded-xl border border-rule bg-surface p-4 text-sm text-secondary">
+            <h3 className="font-semibold text-ink">Actualización del {formatEditorialDate(piece.amended.date)}</h3>
+            <p className="mt-1">{piece.amended.summary}</p>
+          </div>
+        )}
         {piece.rechecked && (
           <div className="mt-4 rounded-xl border border-rule bg-surface p-4 text-sm text-secondary">
             <h3 className="font-semibold text-ink">Revalidación del {formatEditorialDate(piece.rechecked.date)}</h3>

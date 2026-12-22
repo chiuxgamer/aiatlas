@@ -188,6 +188,69 @@ assert.match(sunoText, /creaste la canción/);
 assert.match(sunoText, /derecho de autor/);
 for (const id of ["13876865", "13926209", "13614785", "2425729"]) for (const entry of [sunoUdio, toolProfiles.suno]) assert.ok(entry.sources.some(({ href }) => href.endsWith(id)), `falta la fuente de Suno ${id}`);
 
+// Imagen: discrepancia de Leonardo, precios sin mezclar y comparativa completa sin datos presentados como leídos.
+const { toolFacts } = await import("../data/tool-facts.ts");
+const mjGuide = comparisonGuides["midjourney-vs-leonardo-ai"];
+const { leonardo, midjourney } = toolProfiles;
+assert.ok(mjGuide && mjGuide.rows.length >= 7 && mjGuide.rows.length <= 10 && mjGuide.practice.steps.length >= 3 && mjGuide.supplied, "Midjourney vs Leonardo sigue en preparación");
+const privacyRow = mjGuide.rows.find(({ criterion }) => criterion === "Imágenes privadas");
+assert.ok(/cualquiera/.test(privacyRow.right) && /reserva a los planes de pago/.test(privacyRow.right) && /Sin resolver/.test(privacyRow.right), "se perdió la discrepancia del modo privado de Leonardo");
+assert.ok(/plan gratuito/.test(leonardo.specifics.find(({ label }) => label === "Imágenes públicas o privadas").value + leonardo.verdict));
+assert.deepEqual(midjourney.plans.map(({ usd }) => usd), [10, 30, 60, 120]);
+assert.deepEqual(leonardo.plans.map(({ usd }) => usd), [0, 12, 30, 60]);
+assert.ok(midjourney.supplied.all && midjourney.sources.every((source) => source.supplied), "Midjourney presenta como leídas fuentes que no se leyeron");
+assert.ok(leonardo.sources.filter((source) => source.supplied).every(({ href }) => href.startsWith("https://leonardo.ai/")));
+assert.ok(mjGuide.sources.filter((source) => !source.supplied).every(({ href }) => href.startsWith("https://intercom.help/leonardo-ai/")));
+assert.ok(!toolFacts.midjourney && !/wikipedia/i.test(JSON.stringify([midjourney, catalog.find(({ slug }) => slug === "midjourney")])), "Midjourney sigue dependiendo de Wikipedia");
+assert.ok(!planPresets.some(({ slug }) => slug === "midjourney" || slug === "leonardo"), "precios sin comprobar en la calculadora");
+
+const rightsPiece = researchPieces.find(({ slug }) => slug === "derechos-de-uso-comercial-herramientas-ia");
+const rightsCounts = {};
+for (const row of rightsPiece.tables[0].rows) rightsCounts[row[1]] = (rightsCounts[row[1]] ?? 0) + 1;
+const noConsta = rightsCounts["No consta en las páginas leídas"];
+assert.equal(rightsPiece.findings.join(" ").includes("Es la categoría más frecuente"), noConsta === Math.max(...Object.values(rightsCounts)), "la investigación afirma una categoría más frecuente que no lo es");
+
+// Matriz de privacidad: cada etiqueta apunta a una frase real de la ficha y ninguna afirma más que ella.
+const { trainingUse, trainingLabels } = await import("../data/training-use.ts");
+assert.deepEqual(Object.keys(toolProfiles).filter((slug) => !trainingUse[slug]), [], "fichas sin clasificar en la matriz de privacidad");
+for (const [slug, { status, line }] of Object.entries(trainingUse)) {
+  const evidence = toolProfiles[slug]?.privacy[line];
+  assert.ok(evidence && trainingLabels[status], `evidencia inexistente: ${slug}`);
+  if (status !== "no-consta") assert.match(evidence, /entren|mejorar|productos|modelos|datos/i, `la frase de ${slug} no habla del uso de datos`);
+  if (status === "no-entrena") assert.match(evidence, /no (se )?(usan?|utiliza|indica|cita|dicen)|no usa|aren't used|prohibido entrenar|retención cero/i, `${slug} marcado como «no entrena» sin una negación en la fuente`);
+  if (status === "contradiccion") assert.match(evidence, /[Cc]ontradicción/, `${slug} sin contradicción documentada`);
+}
+
+// API frente a suscripción: cifras y extremos.
+const { apiVsSubscription } = await import("../lib/api-vs-subscription.ts");
+const use = { messagesPerDay: 100, daysPerMonth: 20, inputTokens: 1_000_000, outputTokens: 0 };
+assert.deepEqual([apiVsSubscription(use, { input: 1, output: 5 }, 20).apiPerMonth, apiVsSubscription(use, { input: 1, output: 5 }, 20).breakEvenPerDay], [2000, 1]);
+assert.equal(apiVsSubscription({ ...use, messagesPerDay: 0 }, { input: 1, output: 5 }, 20).apiPerMonth, 0);
+assert.equal(apiVsSubscription({ ...use, daysPerMonth: 0 }, { input: 1, output: 5 }, 20).breakEvenPerDay, null);
+assert.equal(apiVsSubscription({ ...use, inputTokens: 0 }, { input: 1, output: 5 }, 20).breakEvenPerDay, null);
+assert.equal(apiVsSubscription({ messagesPerDay: -5, daysPerMonth: Number.NaN, inputTokens: Infinity, outputTokens: 10 }, { input: 1, output: 5 }, 20).apiPerMonth, 0);
+assert.ok(Number.isFinite(apiVsSubscription({ messagesPerDay: 1e12, daysPerMonth: 1e3, inputTokens: 1e12, outputTokens: 1e12 }, { input: 100, output: 500 }, 20).apiPerMonth));
+
+// Hojas de decisión: cinco respuestas con fuente oficial https y estado coherente.
+const { decisionSheets, sheetQuestions } = await import("../data/decision-sheets.ts");
+assert.ok(Object.keys(decisionSheets).length >= 6 && Object.keys(decisionSheets).length <= 10, "entre 6 y 10 hojas");
+for (const [slug, sheet] of Object.entries(decisionSheets)) {
+  assert.ok(slugs.has(slug) && sheet.slug === slug && iso.test(sheet.checked) && sheet.unknown.length >= 1, `hoja incompleta: ${slug}`);
+  assert.deepEqual(Object.keys(sheet.items).sort(), Object.keys(sheetQuestions).sort(), `preguntas de ${slug}`);
+  for (const item of Object.values(sheet.items)) assert.ok(item.sources.length && item.sources.every((source) => source.href.startsWith("https://")), `respuesta sin fuente en ${slug}`);
+  if (sheet.items.coste.status === "no-leido") assert.ok(!/\d+([.,]\d+)? ?(€|USD)/.test(sheet.items.coste.answer), `${slug} publica una cifra de una página no leída`);
+}
+assert.match(decisionSheets.kling.items.comercial.answer, /permiso escrito/, "se perdió la restricción comercial de Kling");
+
+// Utilidades de check:routes.
+const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
+assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));
+assert.ok(!metaNoindex('<meta name="robots" content="index, follow, max-image-preview:large"><meta name="description" content="noindex">'));
+assert.ok(headerNoindex("googlebot: noindex") && !headerNoindex("index, max-image-preview:none") && !headerNoindex(null));
+const okArticle = { "@type": "Article", author: { name: "R", url: "https://x/a" }, dateModified: "2026-12-21", mainEntityOfPage: "u" };
+assert.deepEqual(researchArticleIssues([okArticle], { url: "u", lastmod: "2026-12-21", today: "2026-12-22" }), []);
+assert.equal(researchArticleIssues([{ ...okArticle, author: undefined, dateModified: "2027-01-01" }], { url: "u", today: "2026-12-22" }).length, 2);
+
 // Guías por tarea: herramientas del catálogo y de su ranking, con prueba reproducible.
 const { taskGuides, taskGuidesUpdated } = await import("../data/task-guides.ts");
 assert.ok(iso.test(taskGuidesUpdated));
