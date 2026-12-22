@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <div className="site-wrap max-w-5xl py-10">
-      <Breadcrumb items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Comparador" }]} />
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Comparador" }]} />
       <p className="kicker">Comparador</p>
       <h1 className="display-title mt-3 text-5xl sm:text-7xl">Comparador de herramientas de IA</h1>
       <p className="mt-4 text-lg text-secondary">Elige hasta tres herramientas y compara sus datos lado a lado, con la fuente del plan gratuito cuando está verificado.</p>

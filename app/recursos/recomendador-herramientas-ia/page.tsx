@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <div className="site-wrap max-w-5xl py-10">
-      <Breadcrumb items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Recomendador" }]} />
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Recomendador" }]} />
       <p className="kicker">Recomendador</p>
       <h1 className="display-title mt-3 text-5xl sm:text-7xl">Recomendador de herramientas de IA</h1>
       <p className="mt-4 text-lg text-secondary">Filtra el catálogo por perfil, tarea y presupuesto. Cada resultado explica por qué aparece.</p>

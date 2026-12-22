@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -47,9 +48,7 @@ export default async function ResearchPage({ params }: Props) {
           { "@type": "ListItem", position: 3, name: piece.seoTitle, item: url },
         ],
       }} />
-      <nav aria-label="Ruta de navegación" className="text-sm">
-        <Link href="/investigaciones" className="text-link">Todas las investigaciones</Link>
-      </nav>
+      <Breadcrumb items={[{ label: "Inicio", href: "/" }, { label: "Investigaciones", href: "/investigaciones" }, { label: piece.seoTitle }]} />
       <p className="kicker mt-4">Investigación de AIAtlas</p>
       <h1 className="display-title mt-3 text-3xl sm:text-5xl">{piece.title}</h1>
       <p className="mt-4 text-lg text-secondary">{piece.description}</p>

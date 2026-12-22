@@ -40,7 +40,7 @@ export default function Page() {
   const times = (rows: Ranked[]) => new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 }).format(rows.at(-1)!.low / rows[0].low);
   return (
     <div className="site-wrap max-w-5xl py-10">
-      <Breadcrumb items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Simulador por lotes" }]} />
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Simulador por lotes" }]} />
       <p className="kicker">Calculadora</p>
       <h1 className="display-title mt-3 text-4xl sm:text-6xl">¿Cuánto cuesta un lote entero?</h1>
       <p className="mt-4 max-w-3xl text-lg leading-8 text-secondary">Las tarifas se publican por minuto, por millón de tokens o por megapíxel, y cada proveedor redondea a su manera. Indica tu trabajo y verás el coste completo, con la fórmula. No se ejecuta ningún modelo ni hace falta cuenta.</p>

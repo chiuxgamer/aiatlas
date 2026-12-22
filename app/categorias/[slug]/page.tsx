@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolCard } from "@/components/tool/tool-card";
@@ -41,7 +42,7 @@ export default async function CategoriaPage({ params }: Props) {
   const withProfile = list.filter((tool) => toolProfiles[tool.slug] && !toolProfiles[tool.slug].supplied?.all).length;
   return (
     <section className="mx-auto max-w-6xl px-5 py-12">
-      <Link className="text-accent underline" href="/herramientas">Directorio de herramientas</Link>
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Herramientas", href: "/herramientas" }, { label: category.name }]} />
       <h1 className="mt-4 text-3xl font-bold sm:text-5xl">IA por categoría · {category.name}</h1>
       {guide && (
         <div className="mt-6 max-w-3xl space-y-5">

@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function PromptsPage() {
   return (
     <div className="site-wrap max-w-4xl py-10">
-      <Breadcrumb items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Generador de prompts" }]} />
+      <Breadcrumb schema items={[{ label: "Inicio", href: "/" }, { label: "Recursos", href: "/recursos" }, { label: "Generador de prompts" }]} />
       <p className="kicker">Plantillas de IA</p>
       <h1 className="display-title mt-3 text-5xl sm:text-7xl">Generador de prompts</h1>
       <p className="my-5 text-lg text-secondary">Especifica qué necesitas, qué material puede usar el asistente y cómo vas a revisar su respuesta.</p>
