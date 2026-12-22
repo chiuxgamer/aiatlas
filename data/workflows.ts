@@ -75,6 +75,7 @@ export const workflows: Record<string, Workflow> = {
     steps: ["Coloca el modelo en la carpeta models/checkpoints que lea tu instalación.", "Pulsa R para actualizar la lista y selecciónalo.", "Ejecuta con Ctrl+Enter (Cmd+Enter en macOS)."],
     expected: ["Una imagen de 512 × 512 píxeles en el nodo de salida.", "Si no hay imagen, el mensaje de error nombra el problema: busca el caso abajo."],
     problems: [
+      { symptom: "No sé si el flujo está bien montado", fix: "La guía oficial usa 7 nodos y 9 enlaces para este caso: compara el tuyo antes de cambiar parámetros.", source: comfyFirst },
       { symptom: "«Value not in list: ckpt_name»", fix: "El modelo no está donde ComfyUI lo busca: descárgalo o muévelo a la carpeta correcta y actualiza.", source: comfyModels },
       { symptom: "«CUDA out of memory»", fix: "Prueba a arrancar con --lowvram; si no basta, --novram; como último recurso, --cpu.", source: comfyModels },
       { symptom: "Faltan nodos al abrir un flujo ajeno", fix: "El gestor ofrece instalarlos. Instala solo lo que reconozcas: el gestor nuevo se limita a los nodos del registro.", source: comfyNodes },
