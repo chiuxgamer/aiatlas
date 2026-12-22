@@ -50,7 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (path === "/recursos/calculadora-coste-tokens") return rateDate;
     if (path === "/recursos/simulador-coste-lote") return latest(batchRows.map((row) => row.date));
     if (path === "/recursos/derechos-y-privacidad-ia") return latest([...Object.values(toolProfiles).map((profile) => profile.corrected?.date ?? profile.checked), ...Object.values(decisionSheets).map((sheet) => sheet.checked)]);
-    if (path === "/investigaciones") return latest(researchPieces.map(researchUpdated));
+    // El índice solo lista las piezas: una corrección dentro de una pieza no lo cambia.
+    if (path === "/investigaciones") return latest(researchPieces.map((piece) => piece.rechecked?.date ?? piece.checked));
     if (path.startsWith("/investigaciones/")) { const piece = researchPieces.find(({ slug }) => slug === path.split("/")[2]); return piece && researchUpdated(piece); }
     if (path === "/recursos/calculadora-suscripciones-ia") return latest(planPresets.map((plan) => plan.checked));
   };
