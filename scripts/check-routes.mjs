@@ -70,6 +70,25 @@ check("llms.txt", () => assert.ok(!/posicion(ar|amiento)|ranking garantizado/i.t
 const titles = new Map(), descriptions = new Map(), headings = new Map();
 const remember = (map, key, path) => map.set(key, [...(map.get(key) ?? []), path]);
 const linked = new Map();
+
+// Páginas sin contenido propio: accesibles, con noindex y fuera del sitemap. El orden invertido lleva a la publicada.
+for (const path of ["/comparativas/chatgpt-vs-udio", "/noticias/temas/microsoft"]) {
+  const res = await get(path, "manual");
+  const html = await res.text();
+  check(path, () => assert.equal(res.status, 200, `esperaba 200 y llegó ${res.status}`));
+  check(path, () => assert.ok(metaNoindex(html), "debe llevar noindex"));
+  check(path, () => assert.ok(!sitemapPaths.has(path), "no debe estar en el sitemap"));
+}
+for (const [reversed, published] of [["/comparativas/runway-vs-kling", "/comparativas/kling-vs-runway"], ["/comparativas/udio-vs-suno", "/comparativas/suno-vs-udio"]]) {
+  const res = await get(reversed, "manual");
+  const html = await res.text();
+  const original = await (await get(published)).text();
+  const heading = (page) => page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+  check(reversed, () => assert.equal(res.status, 200));
+  check(reversed, () => assert.equal(canonicalOf(html), siteUrl + published, "canonical distinto"));
+  check(reversed, () => assert.equal(heading(html), heading(original), "muestra una versión distinta de la publicada"));
+  check(reversed, () => assert.ok(!sitemapPaths.has(reversed), "no debe estar en el sitemap"));
+}
 for (const path of new Set([...canonicalRoutes, ...sitemapPaths])) {
   const res = await get(path, "manual");
   const html = await res.text();

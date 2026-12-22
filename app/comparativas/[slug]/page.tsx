@@ -107,16 +107,16 @@ function GuideBody({ guide, left: leftTool, right: rightTool }: { guide: (typeof
       </section>
       <section aria-labelledby="tabla">
         <h2 id="tabla" className="text-2xl font-semibold">{guide.supplied ? "Tabla comparativa" : "Tabla comparativa con datos oficiales"}</h2>
-        <div className="mt-4 overflow-x-auto" role="region" aria-label="Tabla comparativa, desplazable en horizontal" tabIndex={0}>
-          <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
+        <div className="mt-4">
+          <table role="table" className="ledger">
             <caption className="sr-only">{left} frente a {right}</caption>
-            <thead><tr className="border-b border-rule"><th scope="col" className="w-40 py-3 pr-3">Criterio</th><th scope="col" className="py-3 pr-3 font-display text-lg">{left}</th><th scope="col" className="py-3 font-display text-lg">{right}</th></tr></thead>
-            <tbody>
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" className="md:w-44">Criterio</th><th role="columnheader" scope="col">{left}</th><th role="columnheader" scope="col">{right}</th></tr></thead>
+            <tbody role="rowgroup">
               {guide.rows.map((row) => (
-                <tr key={row.criterion} className="border-b border-rule align-top">
-                  <th scope="row" className="py-3 pr-3 font-semibold">{row.criterion}</th>
-                  <td className="py-3 pr-3 text-secondary">{row.left}</td>
-                  <td className="py-3 text-secondary">{row.right}</td>
+                <tr role="row" key={row.criterion}>
+                  <th role="rowheader" scope="row">{row.criterion}</th>
+                  <td role="cell" data-label={left} className="text-secondary">{row.left}</td>
+                  <td role="cell" data-label={right} className="text-secondary">{row.right}</td>
                 </tr>
               ))}
             </tbody>
