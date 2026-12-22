@@ -57,8 +57,8 @@ export function VerifiedToolTable({ guide, caption }: { guide: TaskGuide; captio
                   <td className="py-3 pr-3 text-secondary">{profile?.commercial[0] ?? pending}</td>
                   <td className="py-3 pr-3 text-secondary">{profile?.privacy[0] ?? pending}</td>
                   <td className="py-3 text-secondary">
-                    {preset && <span className="block">Precio: <time dateTime={preset.checked}>{formatEditorialDate(preset.checked)}</time></span>}
-                    {profileDate && <span className="block">Ficha: <time dateTime={profileDate}>{formatEditorialDate(profileDate)}</time></span>}
+                    {preset && <span className="block">Precio: <time dateTime={preset.checked}>{formatEditorialDate(preset.checked)}</time>, <a className="text-link" href={preset.source} rel="noopener">fuente<span className="sr-only"> del precio de {tool?.name}</span></a></span>}
+                    {profile && profileDate && <span className="block">Ficha: <time dateTime={profileDate}>{formatEditorialDate(profileDate)}</time>, <a className="text-link" href={profile.sources[0].href} rel="noopener">fuente<span className="sr-only"> oficial de {tool?.name}</span></a></span>}
                   </td>
                 </tr>
               );
