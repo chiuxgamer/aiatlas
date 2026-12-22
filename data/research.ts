@@ -304,8 +304,8 @@ const paidVsFree: ResearchPiece = (() => {
 })();
 
 // ───────── 3. Derechos sobre el resultado y uso comercial ─────────
-type Output = "cedido" | "sin-reclamo" | "licencia" | "abierto" | "tercero" | "restringido" | "depende" | "no-consta";
-const outputLabel: Record<Output, string> = {
+export type Output = "cedido" | "sin-reclamo" | "licencia" | "abierto" | "tercero" | "restringido" | "depende" | "no-consta";
+export const outputLabel: Record<Output, string> = {
   cedido: "El usuario conserva o recibe la titularidad del resultado",
   "sin-reclamo": "El proveedor dice no reclamar la propiedad",
   licencia: "Licencia de uso, sin titularidad expresa",
@@ -315,7 +315,7 @@ const outputLabel: Record<Output, string> = {
   depende: "Depende del modelo o del plan",
   "no-consta": "No consta en las páginas leídas",
 };
-const rights: { slug: string; output: Output; note: string }[] = [
+export const rights: { slug: string; output: Output; note: string }[] = [
   { slug: "github-copilot", output: "sin-reclamo", note: "La indemnización de propiedad intelectual solo figura en Business y Enterprise." },
   { slug: "suno", output: "no-consta", note: "Uso comercial solo con plan de pago y descarga permitida; lo creado en el plan gratuito no lo tiene por defecto." },
   { slug: "elevenlabs", output: "cedido", note: "El plan Free es solo no comercial; los de pago permiten uso comercial." },

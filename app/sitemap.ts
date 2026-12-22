@@ -11,6 +11,7 @@ import { latestNews, newsPageCount, newsPagePath, isIndexableTopic } from "@/lib
 import { siteUrl } from "@/lib/seo";
 import { comparisonGuides, guideModified } from "@/data/comparison-guides";
 import { planPresets } from "@/data/subscription-plans";
+import { rateDate } from "@/data/token-rates";
 import { toolFacts } from "@/data/tool-facts";
 import { toolProfiles } from "@/data/tool-profiles";
 import { toolReviews } from "@/data/tool-reviews";
@@ -43,6 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (path === "/app/mejor-ia-para-estudiar" || (path.startsWith("/rankings/") && path.split("/")[2] in taskGuides && path !== "/rankings/estudiar")) return taskGuidesUpdated;
     if (path.startsWith("/categorias/") || path.startsWith("/rankings/")) return editorialUpdate;
     if (path.startsWith("/comparativas/")) { const guide = comparisonGuides[path.split("/")[2]]; return guide && guideModified(guide); }
+    if (path === "/recursos/calculadora-coste-tokens") return rateDate;
+    if (path === "/recursos/derechos-y-privacidad-ia") return latest(Object.values(toolProfiles).map((profile) => profile.corrected?.date ?? profile.checked));
     if (path === "/investigaciones") return latest(researchPieces.map(researchUpdated));
     if (path.startsWith("/investigaciones/")) { const piece = researchPieces.find(({ slug }) => slug === path.split("/")[2]); return piece && researchUpdated(piece); }
     if (path === "/recursos/calculadora-suscripciones-ia") return latest(planPresets.map((plan) => plan.checked));

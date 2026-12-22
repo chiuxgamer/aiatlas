@@ -210,6 +210,27 @@ for (const row of rightsPiece.tables[0].rows) rightsCounts[row[1]] = (rightsCoun
 const noConsta = rightsCounts["No consta en las páginas leídas"];
 assert.equal(rightsPiece.findings.join(" ").includes("Es la categoría más frecuente"), noConsta === Math.max(...Object.values(rightsCounts)), "la investigación afirma una categoría más frecuente que no lo es");
 
+// Matriz de privacidad: cada etiqueta apunta a una frase real de la ficha y ninguna afirma más que ella.
+const { trainingUse, trainingLabels } = await import("../data/training-use.ts");
+assert.deepEqual(Object.keys(toolProfiles).filter((slug) => !trainingUse[slug]), [], "fichas sin clasificar en la matriz de privacidad");
+for (const [slug, { status, line }] of Object.entries(trainingUse)) {
+  const evidence = toolProfiles[slug]?.privacy[line];
+  assert.ok(evidence && trainingLabels[status], `evidencia inexistente: ${slug}`);
+  if (status !== "no-consta") assert.match(evidence, /entren|mejorar|productos|modelos|datos/i, `la frase de ${slug} no habla del uso de datos`);
+  if (status === "no-entrena") assert.match(evidence, /no (se )?(usan?|utiliza|indica|cita|dicen)|no usa|aren't used|prohibido entrenar|retención cero/i, `${slug} marcado como «no entrena» sin una negación en la fuente`);
+  if (status === "contradiccion") assert.match(evidence, /[Cc]ontradicción/, `${slug} sin contradicción documentada`);
+}
+
+// API frente a suscripción: cifras y extremos.
+const { apiVsSubscription } = await import("../lib/api-vs-subscription.ts");
+const use = { messagesPerDay: 100, daysPerMonth: 20, inputTokens: 1_000_000, outputTokens: 0 };
+assert.deepEqual([apiVsSubscription(use, { input: 1, output: 5 }, 20).apiPerMonth, apiVsSubscription(use, { input: 1, output: 5 }, 20).breakEvenPerDay], [2000, 1]);
+assert.equal(apiVsSubscription({ ...use, messagesPerDay: 0 }, { input: 1, output: 5 }, 20).apiPerMonth, 0);
+assert.equal(apiVsSubscription({ ...use, daysPerMonth: 0 }, { input: 1, output: 5 }, 20).breakEvenPerDay, null);
+assert.equal(apiVsSubscription({ ...use, inputTokens: 0 }, { input: 1, output: 5 }, 20).breakEvenPerDay, null);
+assert.equal(apiVsSubscription({ messagesPerDay: -5, daysPerMonth: Number.NaN, inputTokens: Infinity, outputTokens: 10 }, { input: 1, output: 5 }, 20).apiPerMonth, 0);
+assert.ok(Number.isFinite(apiVsSubscription({ messagesPerDay: 1e12, daysPerMonth: 1e3, inputTokens: 1e12, outputTokens: 1e12 }, { input: 100, output: 500 }, 20).apiPerMonth));
+
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
 assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));
