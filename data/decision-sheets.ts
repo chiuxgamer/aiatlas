@@ -141,3 +141,26 @@ Object.assign(decisionSheets, {
     coste: unread("El precio no se pudo revalidar: la página de planes devolvió un error de acceso (403).", s("precios", "Adobe Firefly · Planes", "https://www.adobe.com/es/products/firefly/plans.html")),
   }, unknown: ["Precio y créditos vigentes en España", "Condiciones de uso comercial de cada plan y de los modelos de terceros"] },
 } satisfies Record<string, DecisionSheet>);
+
+const lumaTerms = s("condiciones", "Luma · Condiciones del servicio", "https://lumalabs.ai/legal/tos", "14 de mayo de 2026");
+const lumaPrivacy = s("privacidad", "Luma · Política de privacidad", "https://lumalabs.ai/legal/privacy", "20 de abril de 2026");
+const lumaPricing = s("precios", "Luma · Precios", "https://lumalabs.ai/pricing");
+const hailuoTerms = s("condiciones", "Hailuo · Condiciones del servicio", "https://hailuoai.video/doc/terms-of-service.html", "19 de agosto de 2026");
+const hailuoPrivacy = s("privacidad", "Hailuo · Política de privacidad", "https://hailuoai.video/doc/privacy-policy.html", "9 de diciembre de 2025");
+
+Object.assign(decisionSheets, {
+  luma: { slug: "luma", checked, training: "sin-exclusion", output: "cedido", items: {
+    entrenamiento: ok("Las condiciones (sección 4) dan licencia para entrenar modelos con lo que introduces, también en uso gratuito, y la política de privacidad lo incluye entre sus usos.", lumaTerms, lumaPrivacy),
+    exclusion: missing("No consta ninguna opción para excluirte del entrenamiento en lo leído.", lumaTerms, lumaPrivacy),
+    propiedad: ok("Las condiciones atribuyen al cliente los derechos sobre la salida.", lumaTerms),
+    comercial: ok("Solo puedes usar comercialmente las salidas producidas mientras tenías una suscripción activa. Las gratuitas no quedan cubiertas.", lumaTerms),
+    coste: ok("Plus: 30 USD al mes, o 25 pagando 300 al año. La página no lista plan gratuito ni indica el código de moneda.", lumaPricing),
+  }, unknown: ["El final de las condiciones: solo se leyó la primera parte", "Cuántos vídeos dan los créditos de cada plan"] },
+  hailuo: { slug: "hailuo", checked, training: "no-consta", output: "restringido", items: {
+    entrenamiento: missing("Ni las condiciones ni la política de privacidad de la web de Hailuo mencionan el entrenamiento de modelos.", hailuoTerms, hailuoPrivacy),
+    exclusion: missing("No consta, porque tampoco se describe el entrenamiento.", hailuoPrivacy),
+    propiedad: ok("Indican que no reclaman la propiedad de lo que aportas ni del contenido generado por usuarios.", hailuoTerms),
+    comercial: ok("Atención: las condiciones permiten usar el servicio solo para uso personal y no comercial. El uso empresarial del contenido generado queda bajo tu riesgo.", hailuoTerms),
+    coste: unread("Las páginas leídas no publican precio ni plan gratuito.", hailuoTerms),
+  }, unknown: ["Las condiciones de la API de MiniMax, que pueden ser distintas", "Precios y límites de la web", "Si el contenido se usa para entrenar"] },
+} satisfies Record<string, DecisionSheet>);

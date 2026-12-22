@@ -245,7 +245,7 @@ assert.equal(apiVsSubscription(readChatUse({ ...chat, messagesPerDay: "0" }).use
 
 // Hojas de decisión: cinco respuestas con fuente oficial https y estado coherente.
 const { decisionSheets, sheetQuestions } = await import("../data/decision-sheets.ts");
-assert.ok(Object.keys(decisionSheets).length >= 6 && Object.keys(decisionSheets).length <= 12, "entre 6 y 12 hojas");
+assert.ok(Object.keys(decisionSheets).length >= 6 && Object.keys(decisionSheets).length <= 18, "entre 6 y 18 hojas");
 for (const [slug, sheet] of Object.entries(decisionSheets)) {
   assert.ok(slugs.has(slug) && sheet.slug === slug && iso.test(sheet.checked) && sheet.unknown.length >= 1, `hoja incompleta: ${slug}`);
   assert.deepEqual(Object.keys(sheet.items).sort(), Object.keys(sheetQuestions).sort(), `preguntas de ${slug}`);
@@ -339,6 +339,12 @@ assert.ok(midjourney.sources.length === 4 && midjourney.sources.every((source) =
 assert.match(midjourney.supplied.note, /no los ha comprobado/);
 assert.match(leonardo.supplied.note, /8\.3 a 8\.7.*4 de diciembre de 2026/);
 assert.ok(!/por defecto (es|está) (privad|públic)/i.test(JSON.stringify([leonardo, mjGuide])), "se afirma un modo predeterminado de Leonardo");
+
+// Hailuo: sus condiciones limitan el servicio a uso no comercial; el catálogo no debe sugerir lo contrario.
+assert.match(decisionSheets.hailuo.items.comercial.answer, /no comercial/);
+assert.ok(!catalog.find(({ slug }) => slug === "hailuo").useCases.some((useCase) => /publicidad|marketing|redes|creadores/i.test(useCase)), "los usos de Hailuo sugieren uso comercial");
+assert.match(decisionSheets.luma.items.comercial.answer, /suscripción activa/);
+assert.ok(!/wikipedia/i.test(JSON.stringify(toolFacts.luma)), "Luma vuelve a depender de Wikipedia");
 
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
