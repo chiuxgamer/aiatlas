@@ -242,6 +242,36 @@ for (const [slug, sheet] of Object.entries(decisionSheets)) {
 }
 assert.match(decisionSheets.kling.items.comercial.answer, /permiso escrito/, "se perdió la restricción comercial de Kling");
 
+// Simulador por lotes: cifras a mano, extremos y que ninguna tarifa se escriba fuera de las fichas.
+const { textCost, audioCost, imageCost, withRetries } = await import("../lib/batch-cost.ts");
+const { audioRows, imageRows, textRows } = await import("../data/batch-rates.ts");
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
+near(textCost({ items: 1000, inputTokens: 10_000, outputTokens: 500, retryPct: 0 }, { input: 1, output: 5 }), 12.5);
+near(textCost({ items: 1000, inputTokens: 10_000, outputTokens: 500, retryPct: 0 }, { input: 1, output: 5 }, 0.5), 6.25);
+near(audioCost({ hours: 100, retryPct: 10 }, 0.15), 16.5);
+near(imageCost({ images: 100, megapixels: 2.2, retryPct: 0 }, { kind: "per-megapixel", usd: 0.003 }), 0.9);
+near(imageCost({ images: 10, megapixels: 3, retryPct: 0 }, { kind: "first-plus-extra", first: 0.03, extra: 0.015 }), 0.6);
+assert.equal(imageCost({ images: 10, megapixels: 4, retryPct: 0 }, { kind: "per-image", usd: 0.009, maxMegapixels: 1.05 }), null);
+assert.equal(imageCost({ images: 10, megapixels: 0, retryPct: 0 }, { kind: "per-megapixel", usd: 1 }), 0);
+assert.equal(withRetries(-5, 50), 0); assert.equal(withRetries(Number.NaN, 0), 0); assert.equal(withRetries(10, 1000), 20);
+near(audioRows.find((row) => row.label.includes("monolingüe")).rate, 0.258);
+assert.ok([...audioRows, ...imageRows, ...textRows].every((row) => row.source.startsWith("https://") && iso.test(row.date)), "tarifa sin fuente o fecha");
+
+// Flujos de trabajo: completos, con fuentes oficiales y sin presentarse como probados.
+const { workflows } = await import("../data/workflows.ts");
+for (const [slug, flow] of Object.entries(workflows)) {
+  assert.ok(flow.slug === slug && decisionSheets[slug] && iso.test(flow.checked), `flujo sin ficha o fecha: ${slug}`);
+  assert.ok(flow.input.length > 60 && flow.steps.length >= 3 && flow.expected.length >= 2 && flow.problems.length >= 1, `flujo incompleto: ${slug}`);
+  assert.ok(flow.problems.every((problem) => problem.source.href.startsWith("https://")), `problema sin fuente: ${slug}`);
+  assert.ok(!/hemos probado|nuestra prueba|en nuestras pruebas|obtuvimos/i.test(JSON.stringify(flow)), `${slug} afirma una experiencia que no ocurrió`);
+}
+// Las respuestas del ejemplo de gastos salen de la propia entrada.
+const rows = workflows.chatgpt.input.split("\n\n")[0].split("\n").slice(1).map((line) => line.split(","));
+const sum = (filter) => rows.filter(filter).reduce((total, row) => total + Number(row[2]), 0);
+assert.deepEqual(["software", "viajes", "material"].map((c) => sum((r) => r[0] === c)), [220, 310, 100]);
+assert.deepEqual([sum((r) => r[1] === "enero"), sum((r) => r[1] === "febrero"), sum(() => true)], [475.75, 154.25, 630]);
+assert.equal(rows.filter((r) => Number(r[2]) === 0).length, 1);
+
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
 assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));
