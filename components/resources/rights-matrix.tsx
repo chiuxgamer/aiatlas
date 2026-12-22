@@ -48,7 +48,7 @@ export function RightsMatrix({ rows }: { rows: MatrixRow[] }) {
             <tr role="row" key={row.slug}>
               <th role="rowheader" scope="row">
                 <Link className="text-link" href={`/herramienta/${row.slug}`}>{row.name}</Link>
-                <span className="ledger-meta">{row.category}. {row.supplied ? "Datos aportados, sin comprobar" : <>Ficha del <time dateTime={row.date}>{formatEditorialDate(row.date)}</time></>}</span>
+                <span className="ledger-meta">{row.category}. {row.supplied ? "Datos aportados, sin comprobar" : <>{row.sheet ? "Hoja" : "Ficha"} del <time dateTime={row.date}>{formatEditorialDate(row.date)}</time></>}</span>
               </th>
               <td role="cell" data-label="Entrenamiento"><strong>{row.trainingLabel}</strong><span className="ledger-meta">{row.trainingEvidence}</span></td>
               <td role="cell" data-label="Titularidad"><strong>{row.outputLabel}</strong><span className="ledger-meta">{row.outputNote}</span></td>

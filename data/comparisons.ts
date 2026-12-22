@@ -47,4 +47,28 @@ export const comparisons = [
     task: "Pide una pieza sin voz, con una entrada suave y un final claro, para acompañar un vídeo de prueba propio.",
     criterion: "Comprueba si puedes editar o exportar el fragmento necesario y si la licencia del plan cubre tu uso previsto.",
   },
+  {
+    slug: "github-copilot-vs-windsurf",
+    left: "github-copilot",
+    right: "windsurf",
+    description: "GitHub Copilot frente a Windsurf (Devin Desktop): precios, editores, entrenamiento con tu código y propiedad, con fecha.",
+    task: "Haz que cada uno arregle el mismo test que falla sin modificarlo.",
+    criterion: "Revisa el diff, los archivos tocados y la cuota consumida.",
+  },
+  {
+    slug: "assemblyai-vs-deepgram",
+    left: "assemblyai",
+    right: "deepgram",
+    description: "AssemblyAI frente a Deepgram: coste por hora de transcripción, español, crédito gratuito y cómo evitar el entrenamiento.",
+    task: "Transcribe el mismo audio propio con las dos API.",
+    criterion: "Cuenta errores frente a tu transcripción y calcula el coste de tus horas.",
+  },
+  {
+    slug: "kling-vs-runway",
+    left: "kling",
+    right: "runway",
+    description: "Kling AI frente a Runway: permiso comercial, propiedad, entrenamiento con tu material y precios que se pueden comprobar.",
+    task: "Define dónde se publicará el vídeo antes de generar nada.",
+    criterion: "Comprueba el permiso comercial y el trato de tu material en las condiciones.",
+  },
 ];

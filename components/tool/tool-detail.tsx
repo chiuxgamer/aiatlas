@@ -9,6 +9,8 @@ import { planPresets } from "@/data/subscription-plans";
 import { PlanFlags } from "@/components/resources/plan-flags";
 import { dayIn } from "@/lib/promo";
 import { researchForTool } from "@/data/research";
+import { decisionSheets } from "@/data/decision-sheets";
+import { DecisionSheetSection } from "@/components/tool/decision-sheet";
 import { rankings } from "@/lib/catalog";
 import { publishedComparisons } from "@/lib/comparisons";
 import { toolFacts } from "@/data/tool-facts";
@@ -144,6 +146,8 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
 
       )}
 
+      {decisionSheets[tool.slug] && <DecisionSheetSection sheet={decisionSheets[tool.slug]} name={tool.name} />}
+
       <ToolResearch slug={tool.slug} name={tool.name} />
 
       <nav aria-label="Seguir explorando" className="mt-12 border-t border-rule pt-6">
@@ -152,7 +156,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
           <li><Link className="text-link" href="/recursos/comparador-herramientas-ia">Comparar herramientas</Link></li>
           <li><Link className="text-link" href="/recursos/recomendador-herramientas-ia">Recomendador por perfil</Link></li>
           <li><Link className="text-link" href="/recursos/calculadora-suscripciones-ia">Calculadora de suscripciones</Link></li>
-          {profile && <li><Link className="text-link" href="/recursos/derechos-y-privacidad-ia">Privacidad y derechos, lado a lado</Link></li>}
+          {(profile || decisionSheets[tool.slug]) && <li><Link className="text-link" href="/recursos/derechos-y-privacidad-ia">Privacidad y derechos, lado a lado</Link></li>}
           {categorySlug && <li><Link className="text-link" href={`/categorias/${categorySlug}`}>Más de {tool.category}</Link></li>}
           {rankings.filter(({ slug }) => tool.bestFor?.includes(slug)).map(({ slug, title }) => <li key={slug}><Link className="text-link" href={`/rankings/${slug}`}>{title}</Link></li>)}
           {tool.bestFor?.includes("estudiar") && <li><Link className="text-link" href="/app/mejor-ia-para-estudiar">Qué IA usar para estudiar</Link></li>}

@@ -105,7 +105,7 @@ export const audioProfiles: Record<string, ToolProfile> = {
     sources: [s("Descript · Precios", "https://www.descript.com/pricing"), s("Descript · Privacidad", "https://www.descript.com/privacy"), s("Descript · Términos", "https://www.descript.com/terms")],
   },
   assemblyai: {
-    slug: "assemblyai", checked, kind: "API de transcripción",
+    slug: "assemblyai", checked, corrected: { date: "2026-12-22", scope: "tarifas e idiomas revalidados en las páginas de precios y de modelos: el español figura entre los idiomas de STT-3.7" }, kind: "API de transcripción",
     does: "API para transcribir audio pregrabado y en streaming, con modelos de voz, dictado y síntesis. Se cobra por hora de audio o de sesión.",
     forWho: ["Desarrolladores que integran transcripción en productos, llamadas o reuniones", "Equipos que quieren una sola clave de API y facturación por hora"],
     notFor: ["Usuarios sin programación que solo quieren una aplicación", "Quien necesite precios en euros: la página fija dólares"],
@@ -120,7 +120,7 @@ export const audioProfiles: Record<string, ToolProfile> = {
     priceNote: "Dólares sin impuestos (términos §3.1). Pago por uso, sin plan mensual.",
     free: ["50 USD de crédito gratuito al registrarse, sin tarjeta", "Streaming gratuito: 5 conexiones nuevas por minuto", "Los modelos por defecto pueden diferir entre cuenta gratuita y de pago"],
     paid: ["Pregrabado se cobra por hora de audio enviado; streaming, por tiempo de sesión abierta", "Complementos sumables: diarización 0,02 USD/h; modo médico 0,15 USD/h", "Pago por uso: 100 conexiones nuevas de streaming por minuto"],
-    spanish: "No consta si el español está entre los 32 idiomas de STT-3.7; la página indica 99 idiomas en total.",
+    spanish: "Sí: según su página de modelos (leída el 22-dic), el español está entre los 32 idiomas de STT-3.7 y los de Universal-2, que cubre 99.",
     platforms: "API REST y WebSocket, SDK para Python y JavaScript/TypeScript, servidor MCP y entorno de pruebas web.",
     privacy: ["Los términos (§4.3) dan licencia para entrenar sus modelos con los datos del cliente; el opt-out está descrito en la documentación", "Los datos desidentificados también pueden usarse para entrenar (§4.6). La retención del audio no consta", "La página cita SOC 2 Tipo 2, ISO 27001, GDPR y BAA para HIPAA; hay endpoint en la UE al mismo precio"],
     commercial: ["El cliente conserva sus datos (§4.3); la titularidad del resultado no aparece en las cláusulas leídas", "Licencia para fines internos del cliente (§2.1), sin diferencias por plan; prohíbe usar el resultado para entrenar modelos competidores"],

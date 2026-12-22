@@ -427,7 +427,7 @@ const spanish: { slug: string; level: Spanish; note: string }[] = [
   { slug: "heygen", level: "multilingue", note: "Más de 30 idiomas en Free y más de 175 idiomas y dialectos de pago, sin lista visible." },
   { slug: "synthesia", level: "multilingue", note: "Más de 140 idiomas y voces; hay una versión de precios en español." },
   { slug: "opus-clip", level: "multilingue", note: "Transcripción multilingüe en todos los planes; la interfaz no consta." },
-  { slug: "assemblyai", level: "multilingue", note: "99 idiomas en total; no consta si el español está entre los 32 de STT-3.7." },
+  { slug: "assemblyai", level: "documentado", note: "El español figura entre los 32 idiomas de STT-3.7 y los 99 de Universal-2 (leído el 22-dic-2026)." },
   { slug: "deepgram", level: "multilingue", note: "Nova con más de 60 idiomas; el español no se cita de forma explícita." },
   { slug: "beautiful-ai", level: "multilingue", note: "El plan Team indica presentaciones en más de 100 idiomas; la interfaz no consta." },
   { slug: "jasper-ai", level: "multilingue", note: "«30+ Languages» sin nombrar el español." },
@@ -452,6 +452,7 @@ const spanishSupport: ResearchPiece = (() => {
   const documented = spanish.filter((row) => row.level === "documentado").map((row) => nameOf(row.slug));
   return {
     slug: "espanol-en-herramientas-de-ia-que-documentan",
+    amended: { date: "2026-12-22", summary: "Se actualizó solo la fila de AssemblyAI con su página de modelos, que incluye el español. El resto mantiene la lectura del 3 de diciembre." },
     seoTitle: "Español en herramientas de IA: qué documenta cada una",
     title: "Español en herramientas de IA: qué documentan sus fuentes oficiales y qué no",
     description: `Qué dicen las páginas oficiales de ${total} herramientas sobre su soporte del español, separando lo documentado de lo que no consta.`,

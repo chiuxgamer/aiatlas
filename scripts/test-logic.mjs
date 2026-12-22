@@ -231,6 +231,17 @@ assert.equal(apiVsSubscription({ ...use, inputTokens: 0 }, { input: 1, output: 5
 assert.equal(apiVsSubscription({ messagesPerDay: -5, daysPerMonth: Number.NaN, inputTokens: Infinity, outputTokens: 10 }, { input: 1, output: 5 }, 20).apiPerMonth, 0);
 assert.ok(Number.isFinite(apiVsSubscription({ messagesPerDay: 1e12, daysPerMonth: 1e3, inputTokens: 1e12, outputTokens: 1e12 }, { input: 100, output: 500 }, 20).apiPerMonth));
 
+// Hojas de decisión: cinco respuestas con fuente oficial https y estado coherente.
+const { decisionSheets, sheetQuestions } = await import("../data/decision-sheets.ts");
+assert.ok(Object.keys(decisionSheets).length >= 6 && Object.keys(decisionSheets).length <= 10, "entre 6 y 10 hojas");
+for (const [slug, sheet] of Object.entries(decisionSheets)) {
+  assert.ok(slugs.has(slug) && sheet.slug === slug && iso.test(sheet.checked) && sheet.unknown.length >= 1, `hoja incompleta: ${slug}`);
+  assert.deepEqual(Object.keys(sheet.items).sort(), Object.keys(sheetQuestions).sort(), `preguntas de ${slug}`);
+  for (const item of Object.values(sheet.items)) assert.ok(item.sources.length && item.sources.every((source) => source.href.startsWith("https://")), `respuesta sin fuente en ${slug}`);
+  if (sheet.items.coste.status === "no-leido") assert.ok(!/\d+([.,]\d+)? ?(€|USD)/.test(sheet.items.coste.answer), `${slug} publica una cifra de una página no leída`);
+}
+assert.match(decisionSheets.kling.items.comercial.answer, /permiso escrito/, "se perdió la restricción comercial de Kling");
+
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
 assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));
