@@ -56,6 +56,7 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
         <TrackedLink href={tool.website} slug={tool.slug} className="primary-button">Web oficial de {tool.name}</TrackedLink>
       </header>
 
+      {decisionSheets[tool.slug] && <p className="mt-4"><a className="text-link inline-flex min-h-9 items-center" href="#hoja-decision">Privacidad, derechos y coste de {tool.name} en cinco preguntas</a></p>}
       {guide ? <ToolGuide guide={guide} related={relatedTools.length > 0} /> : (
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-8">
