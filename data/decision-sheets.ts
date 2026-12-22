@@ -111,3 +111,33 @@ export const decisionSheets: Record<string, DecisionSheet> = {
     coste: ok("Plan gratuito sin créditos mensuales y con acceso limitado a modelos. Starter: 19 USD al mes por 270 créditos, sin IVA ni impuestos locales.", hfPricing),
   }, unknown: ["Precio en euros en España", "Qué modelos de terceros añaden condiciones propias"] },
 };
+
+const nlmPlans = s("ayuda", "Ayuda de NotebookLM · Planes y límites", "https://support.google.com/notebooklm/answer/16213268");
+const nlmTerms = s("ayuda", "Ayuda de NotebookLM · Condiciones y derechos", "https://support.google.com/notebooklm/answer/16164461");
+const poeTos = s("condiciones", "Poe · Condiciones del servicio", "https://poe.com/tos", "16 de noviembre de 2026");
+const adobeApproach = s("web", "Adobe · Enfoque de IA generativa (página informativa)", "https://www.adobe.com/ai/overview/firefly/gen-ai-approach.html");
+const adobeGuidelines = s("condiciones", "Adobe · Directrices de uso de IA generativa", "https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html", "15 de mayo de 2026");
+
+Object.assign(decisionSheets, {
+  notebooklm: { slug: "notebooklm", checked, training: "no-entrena", output: "sin-reclamo", items: {
+    entrenamiento: ok("La ayuda indica que tu contenido no se usa para entrenar salvo que envíes comentarios; en cuentas de Workspace o Education, que no se usa para entrenar.", nlmPlans, nlmTerms),
+    exclusion: ok("No envíes comentarios sobre respuestas que contengan material que no quieras compartir.", nlmTerms),
+    propiedad: ok("Google indica que no reclama la propiedad del contenido original generado. Las fuentes que subes siguen sujetas a los derechos de sus autores.", nlmTerms),
+    comercial: missing("No consta una regla específica de uso comercial en las ayudas leídas: se aplican las condiciones de Google y el copyright de tus fuentes.", nlmTerms),
+    coste: ok("Gratis con 100 cuadernos y 50 fuentes por cuaderno. Los límites mayores van con los planes de Google AI; en España, Plus 4,99 €/mes y Pro 21,99 €/mes (precios del 21 de diciembre).", nlmPlans, s("precios", "Planes de Gemini para España", "https://gemini.google/es/subscriptions/?gl=ES&hl=es")),
+  }, unknown: ["Qué límites exactos recibe cada plan de España", "Cambios de límites: la ayuda avisa de que pueden variar"] },
+  poe: { slug: "poe", checked, training: "sin-exclusion", output: "cedido", items: {
+    entrenamiento: ok("Las condiciones dan a Quora una licencia amplia sobre tu contenido que, en algunos casos, incluye permitir el entrenamiento de modelos.", poeTos),
+    exclusion: missing("No consta en las condiciones una forma de excluirte; la ayuda de Poe no se pudo leer.", poeTos),
+    propiedad: ok("Conservas la propiedad de tu contenido y de tus creaciones. No puedes usar las salidas para entrenar o ajustar un modelo sin permiso de Poe.", poeTos),
+    comercial: missing("Las condiciones leídas no conceden expresamente el uso comercial. Cada bot puede depender además del proveedor de su modelo.", poeTos),
+    coste: unread("No se pudieron leer precios ni límites. Las condiciones solo indican que puede haber límites de mensajes y cómputo y que los puntos no tienen valor en dinero.", poeTos),
+  }, unknown: ["Precios, puntos y límites por plan", "Las condiciones de cada bot de terceros", "La política de privacidad"] },
+  "adobe-firefly": { slug: "adobe-firefly", checked, training: "no-entrena", output: "sin-reclamo", items: {
+    entrenamiento: ok("Su página informativa afirma que nunca ha entrenado Firefly con contenido de clientes. Es una página informativa, no las condiciones del contrato.", adobeApproach),
+    exclusion: ok("Según esa página no hace falta excluirse. Aun así, los prompts y resultados pueden revisarse de forma automática y manual para prevenir abusos: no introduzcas datos sensibles.", adobeApproach, adobeGuidelines),
+    propiedad: ok("Adobe indica que el contenido es tuyo y no reclama su propiedad. No retires las credenciales de contenido que puedan acompañar al archivo.", adobeApproach, adobeGuidelines),
+    comercial: missing("No se leyó una regla general de uso comercial por plan. La indemnización de propiedad intelectual se menciona solo para clientes de empresa.", adobeApproach),
+    coste: unread("El precio no se pudo revalidar: la página de planes devolvió un error de acceso (403).", s("precios", "Adobe Firefly · Planes", "https://www.adobe.com/es/products/firefly/plans.html")),
+  }, unknown: ["Precio y créditos vigentes en España", "Condiciones de uso comercial de cada plan y de los modelos de terceros"] },
+} satisfies Record<string, DecisionSheet>);

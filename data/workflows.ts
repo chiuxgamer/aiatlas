@@ -108,3 +108,65 @@ export const workflows: Record<string, Workflow> = {
     ],
   },
 };
+
+const nlmSources = s("Ayuda de NotebookLM · Límites de las fuentes", "https://support.google.com/notebooklm/answer/16215270");
+const nlmPlans = s("Ayuda de NotebookLM · Planes y límites", "https://support.google.com/notebooklm/answer/16213268");
+const poeTos = s("Poe · Condiciones del servicio", "https://poe.com/tos");
+const adobeGuidelines = s("Adobe · Directrices de uso de IA generativa", "https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html");
+const hfPricing = s("Higgsfield · Precios (versión en texto)", "https://higgsfield.ai/pricing.md");
+
+Object.assign(workflows, {
+  notebooklm: {
+    slug: "notebooklm", checked,
+    title: "Preguntar a dos fuentes que se contradicen",
+    goal: "Comprobar si las respuestas citan la fuente correcta y si avisan de una contradicción.",
+    needs: "Una cuenta de Google y dos textos cortos pegados como fuentes separadas. Sin datos reales.",
+    input: "Fuente A: «El taller empieza el 10 de mayo y admite 20 personas.»\nFuente B: «El taller empieza el 17 de mayo. La inscripción es gratuita.»\n\nPregunta: «¿Cuándo empieza el taller, cuántas plazas hay, cuánto cuesta y quién lo imparte?»",
+    steps: ["Crea un cuaderno y añade las dos fuentes.", "Haz la pregunta tal cual.", "Abre cada cita y comprueba de qué fuente sale.", "Pregunta después por la contradicción de fechas si no la ha señalado."],
+    expected: ["Dos fechas distintas (10 y 17 de mayo), cada una con su fuente; una sola fecha sin avisar es un fallo.", "20 plazas, según la fuente A, y gratuito, según la B.", "Quién lo imparte: no está en las fuentes."],
+    problems: [
+      { symptom: "No deja añadir una fuente", fix: "El límite es de 500.000 palabras o 200 MB por fuente y 50 fuentes en el plan gratuito.", source: nlmSources },
+      { symptom: "Una página web entra incompleta", fix: "Solo se importa el texto, y las páginas de pago no se leen.", source: nlmSources },
+      { symptom: "Un vídeo de YouTube no se añade", fix: "Debe ser público y tener subtítulos.", source: nlmSources },
+      { symptom: "He llegado al límite de cuadernos o fuentes", fix: "Los límites dependen del plan y pueden cambiar.", source: nlmPlans },
+    ],
+  },
+  poe: {
+    slug: "poe", checked,
+    title: "Comparar dos bots sin entregar material sensible",
+    goal: "Elegir bot con un criterio propio antes de gastar puntos en uso diario.",
+    needs: "Una cuenta de Poe. Un encargo inventado: las condiciones permiten usar tu contenido de forma amplia.",
+    input: "«Reescribe este aviso en menos de 40 palabras sin cambiar datos: “La oficina cerrará el viernes 3 de abril a las 14:00 por obras. Las entregas se recibirán el lunes 6 a partir de las 9:00.”»",
+    steps: ["Envía el mismo texto a dos bots.", "Cuenta las palabras de cada respuesta.", "Comprueba las dos fechas y las dos horas.", "Mira cuántos puntos ha gastado cada uno, si la interfaz lo muestra, antes de elegir."],
+    expected: ["Menos de 40 palabras.", "Viernes 3 de abril, 14:00, lunes 6 y 9:00 sin cambios.", "Un motivo («obras») sin detalles inventados."],
+    problems: [
+      { symptom: "Se agotan los mensajes o el cómputo", fix: "Las condiciones indican que bots y funciones pueden tener límites; los puntos no tienen valor en dinero.", source: poeTos },
+      { symptom: "Quiero usar las respuestas para afinar un modelo propio", fix: "Las condiciones no lo permiten sin autorización de Poe.", source: poeTos },
+    ],
+  },
+  "adobe-firefly": {
+    slug: "adobe-firefly", checked,
+    title: "Preparar un cartel conservando la procedencia",
+    goal: "Obtener una imagen utilizable sin exponer datos y sin perder la información de origen.",
+    needs: "Acceso a Firefly. Las generaciones pueden consumir créditos: revisa el contador antes de empezar.",
+    input: "«Cartel vertical para una feria de libros de barrio, con un puesto de madera, luz de tarde y un tercio superior liso para el título. Sin personas reconocibles ni marcas.»",
+    steps: ["Genera y descarta las versiones que no dejen libre el tercio superior.", "Añade el título después, en tu editor, para evitar errores de texto.", "Descarga sin retirar las credenciales de contenido.", "Anota los créditos consumidos por cada versión útil."],
+    expected: ["Tercio superior sin elementos que compitan con el título.", "Ninguna marca, logotipo ni rostro reconocible.", "Antes de publicar: confirmación escrita de que tu plan permite el uso comercial."],
+    problems: [
+      { symptom: "El resultado es inexacto o engañoso", fix: "Las directrices avisan de que puede serlo: revísalo y no lo uses como información.", source: adobeGuidelines },
+      { symptom: "Quiero usar una foto con datos personales", fix: "No introduzcas información personal sensible: los contenidos pueden revisarse para prevenir abusos.", source: adobeGuidelines },
+    ],
+  },
+  higgsfield: {
+    slug: "higgsfield", checked,
+    title: "Presupuestar un vídeo antes de gastar créditos",
+    goal: "Saber si un encargo cabe en el plan antes de generar.",
+    needs: "La pantalla de generación, que muestra los créditos de cada opción. No hace falta generar.",
+    input: "Encargo: 6 planos útiles, contando 3 intentos por plano: 18 generaciones. Precio de referencia publicado: Starter, 19 USD al mes por 270 créditos (unos 0,07 USD por crédito).",
+    steps: ["Elige modelo, duración y resolución sin pulsar generar.", "Anota los créditos que muestra la pantalla.", "Multiplícalos por 18.", "Compara con 270 créditos; si no cabe, baja resolución o duración, o cambia de plan."],
+    expected: ["Con 15 créditos por generación, 270 créditos dan exactamente 18 generaciones.", "Con 20 créditos, harían falta 360: no cabe en Starter.", "El importe en USD no incluye IVA ni impuestos locales."],
+    problems: [
+      { symptom: "No aparece el modelo que necesito", fix: "El plan gratuito da acceso solo a modelos seleccionados y una generación a la vez.", source: hfPricing },
+    ],
+  },
+} satisfies Record<string, Workflow>);
