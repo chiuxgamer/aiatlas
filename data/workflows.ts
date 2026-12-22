@@ -5,6 +5,8 @@ export type WorkflowProblem = { symptom: string; fix: string; source: { title: s
 export type Workflow = {
   slug: string; checked: string; title: string; goal: string; needs: string;
   input: string; steps: string[]; expected: string[]; problems: WorkflowProblem[];
+  /** Criterios frente a las alternativas, con datos de las fichas y de la documentación enlazada. */
+  compare?: { columns: [string, string, ...string[]]; rows: { criterion: string; values: string[] }[] };
 };
 
 const checked = "2026-12-22";
@@ -194,6 +196,140 @@ Object.assign(workflows, {
     problems: [
       { symptom: "Necesito más créditos a mitad de mes", fix: "Se pueden comprar aparte, con un mínimo de 1.000; la página no publica el precio por crédito, así que no lo calculamos.", source: runwayPricing },
       { symptom: "Los créditos del mes pasado han desaparecido", fix: "En Standard y Pro no se acumulan: se reinician en cada ciclo de facturación.", source: runwayPricing },
+    ],
+  },
+} satisfies Record<string, Workflow>);
+
+const whisperRepo = s("Whisper · Repositorio oficial", "https://github.com/openai/whisper");
+const ollamaFaq = s("Ollama Docs · Preguntas frecuentes", "https://docs.ollama.com/faq");
+const deepseekPricing = s("DeepSeek · Precios de la API", "https://api-docs.deepseek.com/quick_start/pricing");
+const deepseekJson = s("DeepSeek · Salida JSON", "https://api-docs.deepseek.com/guides/json_mode");
+const lovablePlans = s("Lovable Docs · Planes y créditos", "https://docs.lovable.dev/introduction/plans-and-credits");
+const copilotFaq = s("Microsoft · FAQ de privacidad de Copilot (aplicación anterior)", "https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot");
+const copilotOverview = s("Microsoft · Copilot para particulares: datos y privacidad", "https://support.microsoft.com/en-us/privacy/microsoft-copilot/overview");
+const grammarlyStart = s("Ayuda de Grammarly · Primeros pasos", "https://support.grammarly.com/hc/en-us/articles/19812297751053-Get-started-with-Grammarly");
+
+/** Ejemplo de coste de DeepSeek: tarifas de deepseek-flash por millón de tokens, leídas el 22-dic-2026. */
+export const deepseekFlash = { input: { off: 0.15, peak: 0.3 }, output: { off: 0.6, peak: 1.2 } };
+const calls = 1000, inTokens = 2000, outTokens = 300;
+const deepseekCost = (band: "off" | "peak") => ((calls * inTokens * deepseekFlash.input[band] + calls * outTokens * deepseekFlash.output[band]) / 1_000_000).toFixed(2).replace(".", ",");
+
+/** Ejemplos de consumo que publica Lovable para el modo de construcción; el coste real depende del encargo. */
+export const lovableExamples = { landing: 2, auth: 1.2, tweak: 0.5 };
+const lovableTotal = (lovableExamples.landing + lovableExamples.auth + 3 * lovableExamples.tweak).toFixed(2).replace(".", ",");
+
+Object.assign(workflows, {
+  whisper: {
+    slug: "whisper", checked,
+    title: "Transcribir en tu ordenador y contar los errores",
+    goal: "Saber si el modelo que cabe en tu equipo transcribe tu voz con los errores que puedes asumir.",
+    needs: "Python, ffmpeg y memoria de vídeo según el modelo. Una grabación propia o con permiso.",
+    input: "Graba leyendo, con pausas normales: «El pedido 4827 sale el martes 14 de abril a las 9:30. Lo recibe Begoña Ibáñez en la calle Mayor, 16.»",
+    steps: ["Instala con «pip install -U openai-whisper» y añade ffmpeg.", "Ejecuta «whisper nota.wav --language Spanish --model tiny» y después con «--model turbo».", "Compara cada texto con la frase y cuenta palabras cambiadas, perdidas y añadidas.", "Divide esos errores entre las palabras de la frase para tener una tasa comparable."],
+    expected: ["El texto conserva 4827, martes 14 de abril, 9:30, Begoña Ibáñez y Mayor 16.", "Anota por separado los errores en cifras y en nombres: son los que más cuestan.", "Si «tiny» falla y «turbo» no, el límite es el modelo, no tu grabación."],
+    compare: { columns: ["Whisper en local", "AssemblyAI (API)", "Deepgram (API)"], rows: [
+      { criterion: "Dónde va el audio", values: ["No sale de tu equipo si ejecutas el modelo en local", "Se envía a su servicio", "Se envía a su servicio"] },
+      { criterion: "Coste por hora grabada", values: ["Sin tarifa; pagas equipo y tiempo", "0,15 a 0,21 USD", "0,258 a 0,312 USD"] },
+      { criterion: "Memoria necesaria", values: ["De 1 GB (tiny) a 10 GB (large); turbo, unos 6 GB", "No aplica", "No aplica"] },
+      { criterion: "Instalación", values: ["Python y ffmpeg", "Clave de API", "Clave de API"] },
+    ] },
+    problems: [
+      { symptom: "Falla al abrir el audio", fix: "Falta ffmpeg: instálalo con el gestor de paquetes de tu sistema.", source: whisperRepo },
+      { symptom: "«No module named 'setuptools_rust'»", fix: "Ejecuta «pip install setuptools-rust» y repite la instalación.", source: whisperRepo },
+      { symptom: "Con «--task translate» sigue en español", fix: "El modelo turbo no está entrenado para traducir: usa medium o large.", source: whisperRepo },
+    ],
+  },
+  ollama: {
+    slug: "ollama", checked,
+    title: "Comprobar cuánto texto lee de verdad un modelo local",
+    goal: "Descubrir si un documento largo cabe en la ventana de contexto antes de fiarte de un resumen.",
+    needs: "Ollama instalado y un modelo descargado. Un texto propio de más de 4.000 palabras.",
+    input: "Escribe en la primera línea del texto «La palabra clave es NARANJO» y pega debajo el texto largo. Pregunta al final: «¿Cuál es la palabra clave de la primera línea?»",
+    steps: ["Pregunta con la configuración por defecto.", "Sube la ventana con «/set parameter num_ctx 16384» y repite la pregunta.", "Ejecuta «ollama ps» y mira la columna PROCESSOR.", "Anota con qué tamaño responde bien y si sigue en la GPU."],
+    expected: ["La ventana por defecto es de 4.096 tokens: un texto de más de 4.000 palabras no cabe entero y el principio puede no llegar al modelo.", "Con la ventana ampliada debería responder NARANJO.", "«100% GPU» indica que cabe en la tarjeta; un reparto CPU/GPU explica que vaya más lento."],
+    compare: { columns: ["Ollama", "LM Studio", "Un servicio en la nube"], rows: [
+      { criterion: "Para quién", values: ["Línea de comandos y API local", "Aplicación de escritorio", "Quien no quiere instalar nada"] },
+      { criterion: "Tus datos", values: ["En local; sus términos dicen que no entrenan con entradas ni salidas", "En local no transmite mensajes ni documentos", "Según las condiciones del proveedor"] },
+      { criterion: "Coste en local", values: ["0, más equipo", "0, más equipo", "Cuota o pago por uso"] },
+      { criterion: "Límite práctico", values: ["Tu memoria", "Tu memoria", "Cuotas del plan"] },
+    ] },
+    problems: [
+      { symptom: "Va muy lento", fix: "Comprueba con «ollama ps» cuánto se ejecuta en CPU; prueba un modelo menor o menos contexto.", source: ollamaFaq },
+      { symptom: "El modelo sigue ocupando memoria", fix: "Se mantiene cargado 5 minutos: descárgalo con «ollama stop nombre-del-modelo».", source: ollamaFaq },
+      { symptom: "Otro equipo de la red no conecta", fix: "Por defecto solo escucha en 127.0.0.1:11434. Cambiar OLLAMA_HOST lo expone a la red: hazlo solo si sabes quién puede llegar.", source: ollamaFaq },
+    ],
+  },
+  deepseek: {
+    slug: "deepseek", checked,
+    title: "Extraer datos en JSON y presupuestar la hora",
+    goal: "Obtener una salida que tu programa pueda leer y saber cuánto cambia el precio según la hora.",
+    needs: "Una clave de API. No uses datos personales: su política de privacidad no se pudo leer.",
+    input: "Instrucción: «Devuelve solo json con las claves numero, fecha y total. Ejemplo: {\"numero\":\"A1\",\"fecha\":\"2026-01-01\",\"total\":10.5}». Texto: «Factura F-309 del 7 de mayo de 2026. Importe total: 1.234,50 euros.»",
+    steps: ["Indica response_format {'type': 'json_object'} e incluye la palabra «json» y el ejemplo en la instrucción.", "Pon un max_tokens que no corte la respuesta.", "Valida la respuesta con tu analizador de JSON y compara los tres campos.", "Trata la respuesta vacía como un fallo y reintenta."],
+    expected: ["numero = F-309, fecha = 2026-05-07, total = 1234.5.", `1.000 llamadas de 2.000 tokens de entrada y 300 de salida en deepseek-flash: ${deepseekCost("off")} USD fuera de pico y ${deepseekCost("peak")} USD en pico.`, "Pico: de 01:00 a 04:00 y de 06:00 a 10:00 UTC, de lunes a viernes salvo festivos chinos. En la hora peninsular de invierno, de 02:00 a 05:00 y de 07:00 a 11:00."],
+    compare: { columns: ["deepseek-flash", "deepseek-v4-pro"], rows: [
+      { criterion: "Entrada sin caché, por millón", values: ["0,15 USD (0,30 en pico)", "0,66 USD (1,32 en pico)"] },
+      { criterion: "Salida, por millón", values: ["0,60 USD (1,20 en pico)", "1,98 USD (3,96 en pico)"] },
+      { criterion: "Peticiones simultáneas", values: ["2.500", "500"] },
+    ] },
+    problems: [
+      { symptom: "La respuesta llega vacía o solo con espacios", fix: "La guía avisa de que puede ocurrir: comprueba el contenido y reintenta, ajustando la instrucción.", source: deepseekJson },
+      { symptom: "El coste es el doble del esperado", fix: "Revisa la hora: en pico las tarifas se duplican.", source: deepseekPricing },
+    ],
+  },
+  lovable: {
+    slug: "lovable", checked,
+    title: "Pedir un formulario con reglas y contar créditos",
+    goal: "Comprobar que lo generado cumple lo pedido antes de ampliar el proyecto.",
+    needs: "Una cuenta gratuita. Sin datos reales ni claves.",
+    input: "«Crea una página con un formulario de reserva: nombre obligatorio y personas entre 1 y 8. Muestra un error junto al campo y no envíes nada si falta algo. Sin base de datos.»",
+    steps: ["Planifica primero y corrige el plan antes de construir.", "Construye y prueba: nombre vacío, 0, 1, 8 y 9 personas.", "Recorre el formulario solo con el teclado.", "Mira en el historial cuántos créditos gastó cada mensaje."],
+    expected: ["Nombre vacío, 0 y 9 personas muestran error y no envían.", "1 y 8 personas se aceptan.", `Con los ejemplos que publica Lovable (página ${String(lovableExamples.landing).replace(".", ",")}, acceso ${String(lovableExamples.auth).replace(".", ",")} y tres retoques de ${String(lovableExamples.tweak).replace(".", ",")}) serían ${lovableTotal} créditos: justo dentro de los 5 diarios gratuitos. Es orientativo: tu encargo puede costar más.`],
+    compare: { columns: ["Lovable", "Bolt.new"], rows: [
+      { criterion: "Cómo mide el uso", values: ["Créditos por mensaje", "Tokens"] },
+      { criterion: "Plan gratuito", values: ["5 créditos al día, 30 al mes", "1 M de tokens al mes, 300.000 al día"] },
+      { criterion: "Primer plan de pago", values: ["25 USD al mes", "25 USD al mes"] },
+      { criterion: "Entrenamiento con tu contenido", values: ["Puede usarlo; exclusión en ajustes, solo hacia el futuro", "Puede usarlo; exclusión gratuita"] },
+    ] },
+    problems: [
+      { symptom: "El gasto no cuadra al momento", fix: "La documentación avisa de que el uso puede tardar en reflejarse.", source: lovablePlans },
+      { symptom: "He agotado los créditos del día", fix: "Los créditos diarios gratuitos se reinician a las 00:00 UTC, con un tope de 30 al mes.", source: lovablePlans },
+      { symptom: "Quiero un dominio propio", fix: "No está en el plan gratuito; la publicación sí está incluida.", source: lovablePlans },
+    ],
+  },
+  "microsoft-copilot": {
+    slug: "microsoft-copilot", checked,
+    title: "Resumir un acta y revisar tu privacidad",
+    goal: "Comprobar que no inventa acuerdos y dejar el entrenamiento como quieres antes de subir nada.",
+    needs: "Una cuenta de Microsoft. Si usabas la aplicación anterior, revisa primero el aviso de abajo.",
+    input: "«Acta: 3 de junio. Se aprueba cambiar el horario de atención a 9:00–15:00 desde septiembre. Luis preparará el cartel. No se decidió la fecha de la próxima reunión.» Pide: «Lista acuerdos, responsables y fechas. Indica lo que no se decidió.»",
+    steps: ["Abre los controles de privacidad y decide la opción de entrenamiento.", "Pega el acta, sin datos reales, y envía la petición.", "Contrasta cada línea con el texto."],
+    expected: ["Un acuerdo: horario de 9:00 a 15:00 desde septiembre.", "Un responsable: Luis, del cartel, sin fecha límite.", "Próxima reunión: sin decidir. Una fecha concreta sería inventada."],
+    compare: { columns: ["Copilot (consumo)", "Copilot Chat (según su FAQ)"], rows: [
+      { criterion: "Entrenamiento con tus conversaciones", values: ["La FAQ de la aplicación anterior dice que sí, salvo exclusión", "La FAQ dice que no"] },
+      { criterion: "Archivos subidos", values: ["Guardados hasta 18 meses, según la FAQ anterior", "No consta en lo leído"] },
+    ] },
+    problems: [
+      { symptom: "Quiero conservar chats de la aplicación anterior", fix: "La FAQ pedía iniciar sesión en la aplicación nueva antes del 31 de diciembre de 2026.", source: copilotFaq },
+      { symptom: "No encuentro el control de entrenamiento en la app nueva", fix: "Consulta la página de datos y privacidad de la versión actual: las instrucciones de la anterior pueden no coincidir.", source: copilotOverview },
+    ],
+  },
+  grammarly: {
+    slug: "grammarly", checked,
+    title: "Medir qué corrige en español",
+    goal: "Saber cuántos errores reales detecta en tu idioma antes de pagar.",
+    needs: "Una cuenta gratuita y conexión: no funciona sin ella.",
+    input: "Copia con los cinco errores: «Ayer emos revisado los informes que nos envio Ana. Habían muchas cifras repetidas, asique vamos ha corregirlas antes del viernes»",
+    steps: ["Pega la frase en el editor.", "Anota qué errores marca, sin aceptar nada todavía.", "Cuenta también las sugerencias que cambian el sentido.", "Repite con un texto tuyo sin datos personales."],
+    expected: ["Errores: «emos» (hemos), «envio» (envió), «Habían» (Había), «asique» (así que), «vamos ha» (vamos a).", "Cinco detectados es el máximo; anota cuántos encuentra.", "Si ofrece otra variante de español, no lo cuentes como error suyo."],
+    compare: { columns: ["Grammarly", "Un asistente general (ChatGPT o Claude)"], rows: [
+      { criterion: "Cómo trabaja", values: ["Marca sobre el texto mientras escribes", "Reescribe cuando se lo pides"] },
+      { criterion: "Control de los cambios", values: ["Aceptas o rechazas cada uno", "Tienes que pedir la lista de cambios"] },
+      { criterion: "Español", values: ["La ficha recoge corrección en tres variantes; la ayuda leída solo describe variantes de inglés", "Comprueba con la misma frase"] },
+    ] },
+    problems: [
+      { symptom: "No encuentro cómo elegir la variante de español", fix: "La ayuda leída solo describe la selección de variantes de inglés: comprueba el ajuste en tu cuenta.", source: grammarlyStart },
+      { symptom: "No funciona sin conexión", fix: "Es un servicio en la nube y necesita conexión.", source: grammarlyStart },
     ],
   },
 } satisfies Record<string, Workflow>);

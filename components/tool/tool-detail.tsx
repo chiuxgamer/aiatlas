@@ -58,10 +58,10 @@ export function ToolDetail({ tool, relatedTools, categorySlug, guide }: {
         <TrackedLink href={tool.website} slug={tool.slug} className="primary-button">Web oficial de {tool.name}</TrackedLink>
       </header>
 
-      {decisionSheets[tool.slug] && (
+      {(decisionSheets[tool.slug] || workflows[tool.slug]) && (
         <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
           {tool.slug === "gemini" && <span className="inline-flex min-h-9 items-center text-secondary">¿Quieres entrar en Gemini? Es&nbsp;<a className="text-link" href="https://gemini.google.com" rel="noopener">gemini.google.com</a>, la web oficial de Google. AIAtlas no es Google.</span>}
-          <a className="text-link inline-flex min-h-9 items-center" href="#hoja-decision">Privacidad, derechos y coste en cinco preguntas</a>
+          {decisionSheets[tool.slug] && <a className="text-link inline-flex min-h-9 items-center" href="#hoja-decision">Privacidad, derechos y coste en cinco preguntas</a>}
           {workflows[tool.slug] && <a className="text-link inline-flex min-h-9 items-center" href="#flujo">{workflows[tool.slug].title}</a>}
         </p>
       )}

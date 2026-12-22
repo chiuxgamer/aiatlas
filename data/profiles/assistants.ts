@@ -111,6 +111,7 @@ export const assistantProfiles: Record<string, ToolProfile> = {
   },
   "microsoft-copilot": {
     "slug": "microsoft-copilot",
+    "corrected": { "date": "2026-12-22", "scope": "entrenamiento releído: la aplicación de consumo anterior sí puede entrenar con conversaciones y archivos, salvo exclusión; la frase de «no entrena» era de Copilot Chat" },
     "kind": "Asistente de IA de Microsoft",
     "does": "Asistente de IA de Microsoft para chat, búsqueda y creación de contenido, disponible en web, escritorio y móvil. Los planes personales de Microsoft 365 incluyen Copilot con más uso que la versión gratuita.",
     "forWho": [
@@ -183,8 +184,8 @@ export const assistantProfiles: Record<string, ToolProfile> = {
     "spanish": "Interfaz: copilot.com ofrece Español (España) y Español (México) en su selector de idioma. La lista de idiomas validados para entrada y salida no se leyó.",
     "platforms": "Web (copilot.com), app de escritorio para Windows y Mac, y apps móviles que requieren iOS 26 o posterior y Android 13 o posterior.",
     "privacy": [
-      "Entrenamiento: la FAQ de soporte de Copilot Chat dice «Prompts and responses aren't used to train foundation models.». Es una FAQ general, no un contrato de consumo.",
-      "Retención, opt-out de consumo y declaración de privacidad: No consta; la página remite a la Declaración de privacidad de Microsoft, que no se leyó. La FAQ cita procedencia C2PA para imágenes generadas.",
+      "Entrenamiento: depende de la versión. La FAQ de la aplicación anterior de consumo dice que Microsoft usa tus conversaciones y los archivos que subes para entrenar, salvo ciertas categorías de usuarios o si te excluyes. La FAQ de Copilot Chat, otro producto, dice que no usa prompts ni respuestas para entrenar.",
+      "La aplicación de consumo actualizada tiene su propia página de privacidad y controles; las instrucciones de exclusión de esa versión no se leyeron. La FAQ anterior pedía iniciar sesión en la nueva antes del 31 de diciembre de 2026 para conservar los chats.",
       "Certificaciones citadas para consumo: ninguna en las páginas leídas."
     ],
     "commercial": [
@@ -233,6 +234,8 @@ export const assistantProfiles: Record<string, ToolProfile> = {
       "No consta: cifras de límites de uso; si los precios personales incluyen IVA; retención y opt-out de consumo (Declaración de privacidad no leída); términos de uso y derechos sobre outputs; edad mínima; memoria en consumo; disponibilidad por país"
     ],
     "sources": [
+      { "title": "Microsoft · FAQ de privacidad de Copilot (aplicación anterior)", "href": "https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot" },
+      { "title": "Microsoft · Copilot para particulares: datos y privacidad", "href": "https://support.microsoft.com/en-us/privacy/microsoft-copilot/overview" },
       {
         "title": "Microsoft Copilot - inicio (copilot.com)",
         "href": "https://copilot.com/"

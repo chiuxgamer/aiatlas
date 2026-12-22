@@ -311,7 +311,8 @@ for (const scenario of scenarios) assert.ok(rank(scenario.kind, scenario.input).
 // Flujos de trabajo: completos, con fuentes oficiales y sin presentarse como probados.
 const { workflows } = await import("../data/workflows.ts");
 for (const [slug, flow] of Object.entries(workflows)) {
-  assert.ok(flow.slug === slug && decisionSheets[slug] && iso.test(flow.checked), `flujo sin ficha o fecha: ${slug}`);
+  assert.ok(flow.slug === slug && slugs.has(slug) && (decisionSheets[slug] || toolProfiles[slug]) && iso.test(flow.checked), `flujo sin ficha o fecha: ${slug}`);
+  if (flow.compare) assert.ok(flow.compare.rows.length >= 2 && flow.compare.rows.every((row) => row.values.length === flow.compare.columns.length), `tabla descuadrada: ${slug}`);
   assert.ok(flow.input.length > 60 && flow.steps.length >= 3 && flow.expected.length >= 2 && flow.problems.length >= 1, `flujo incompleto: ${slug}`);
   assert.ok(flow.problems.every((problem) => problem.source.href.startsWith("https://")), `problema sin fuente: ${slug}`);
   assert.ok(!/hemos probado|nuestra prueba|en nuestras pruebas|obtuvimos/i.test(JSON.stringify(flow)), `${slug} afirma una experiencia que no ocurrió`);
@@ -362,6 +363,18 @@ assert.equal(adsTxt.length, 1);
 assert.match(adsTxt[0], /^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0$/);
 const publisher = adsTxt[0].split(", ")[1];
 assert.ok(["../app/layout.tsx", "../components/adsense-consent.tsx", "../lib/seo.ts"].some((file) => existsSync(new URL(file, import.meta.url)) && readFileSync(new URL(file, import.meta.url), "utf8").includes(publisher)), "el editor de ads.txt no aparece en el código del sitio");
+
+// Cifras de las guías nuevas, calculadas a mano y contrastadas con las fichas.
+const { deepseekFlash, lovableExamples } = await import("../data/workflows.ts");
+assert.match(workflows.deepseek.expected[1], /0,48 USD fuera de pico y 0,96 USD en pico/);
+assert.equal(toolProfiles.deepseek.plans.find((plan) => plan.name === "API · deepseek-flash, salida").usd, deepseekFlash.output.off);
+assert.equal(toolProfiles.deepseek.plans.find((plan) => plan.name === "API · deepseek-flash, entrada sin caché").usd, deepseekFlash.input.off);
+assert.ok(lovableExamples.landing + lovableExamples.auth + 3 * lovableExamples.tweak <= 5);
+assert.match(workflows.lovable.expected[2], /4,70 créditos/);
+const seeded = workflows.grammarly.input;
+for (const error of ["emos", "envio", "Habían", "asique", "vamos ha"]) assert.ok(seeded.includes(error), `falta el error sembrado ${error}`);
+assert.equal(trainingUse["microsoft-copilot"].status, "depende", "Copilot de consumo no puede figurar como «no entrena»");
+assert.match(toolProfiles["microsoft-copilot"].privacy[0], /para entrenar/);
 
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
