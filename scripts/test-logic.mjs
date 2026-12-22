@@ -309,6 +309,11 @@ assert.deepEqual(["software", "viajes", "material"].map((c) => sum((r) => r[0] =
 assert.deepEqual([sum((r) => r[1] === "enero"), sum((r) => r[1] === "febrero"), sum(() => true)], [475.75, 154.25, 630]);
 assert.equal(rows.filter((r) => Number(r[2]) === 0).length, 1);
 
+// Titularidad del resultado y licencia del servicio son cosas distintas, en la investigación y en la ficha.
+const beautiful = researchPieces.find(({ slug }) => slug === "derechos-de-uso-comercial-herramientas-ia").tables[0].rows.find(([name]) => name === "Beautiful.ai");
+assert.match(beautiful[2], /licencia del servicio/, "la nota de Beautiful.ai vuelve a mezclar servicio y resultado");
+assert.match(toolProfiles["beautiful-ai"].commercial[1], /licencia del servicio/);
+
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
 assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));

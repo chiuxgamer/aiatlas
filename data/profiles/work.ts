@@ -240,6 +240,7 @@ export const workProfiles: Record<string, ToolProfile> = {
   },
   "beautiful-ai": {
     "slug": "beautiful-ai",
+    "corrected": { "date": "2026-12-22", "scope": "titularidad y uso comercial releídos en las condiciones (revisión del 22 de agosto de 2025): se separa la licencia del servicio de los derechos sobre la presentación" },
     "kind": "Presentaciones con IA",
     "does": "Crea y edita presentaciones con IA y diseño automático (Smart Slides), con temas de marca y uso compartido en el plan Team.",
     "forWho": [
@@ -294,7 +295,7 @@ export const workProfiles: Record<string, ToolProfile> = {
     ],
     "commercial": [
       "Según la sección 5.2 de los términos, el cliente conserva sus derechos sobre sus datos y sobre el «Output based specifically on Customer Content».",
-      "Uso comercial por plan: la sección 2.2 limita la licencia a «internal business or personal, non-commercial purposes»; el texto no distingue el plan Team de Pro."
+      "La sección 2.2 limita la licencia del servicio a «internal business or personal, non-commercial purposes», sin distinguir plan; la 5.2 cede el uso de los recursos incluidos en tus presentaciones sin ese límite. El uso comercial de una presentación terminada no queda claro: pregúntalo antes de venderla."
     ],
     "strengths": [
       "Más de 300 diseños Smart Slide y ajuste automático de diseño (FAQ).",
