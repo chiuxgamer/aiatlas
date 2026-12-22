@@ -1,17 +1,18 @@
-// Tres experimentos de cálculo reproducibles. No se ejecuta ningún servicio ni se gastan créditos:
-// las conclusiones salen de las tarifas publicadas y cambian solas si cambian los datos.
-import { audioRows, imageRows, textRows } from "../data/batch-rates.ts";
-import { audioCost, imageCost, textCost } from "./batch-cost.ts";
+// Tres cálculos reproducibles sobre las tarifas publicadas. No se ejecuta ningún servicio ni se gastan créditos:
+// las conclusiones salen de los datos y cambian solas si cambian.
+import { batchRows } from "../data/batch-rates.ts";
+import { estimate, limits, type BatchInput, type Kind } from "./batch-cost.ts";
 
-export type Ranked = { label: string; usd: number };
-const rank = (rows: { label: string; usd: number | null }[]) => rows.filter((row): row is Ranked => row.usd !== null).sort((a, b) => a.usd - b.usd);
+export const baseInput = Object.fromEntries(Object.entries(limits).map(([key, [, , fallback]]) => [key, fallback])) as Omit<BatchInput, "batch">;
+export const scenarios: { id: string; label: string; kind: Kind; input: BatchInput }[] = [
+  { id: "entrevistas", label: "100 h de entrevistas", kind: "audio", input: { ...baseInput, batch: false } },
+  { id: "resumenes", label: "1.000 documentos en lote", kind: "text", input: { ...baseInput, batch: true } },
+  { id: "imagenes", label: "500 imágenes 1024×1024", kind: "image", input: { ...baseInput, batch: false } },
+];
 
-export const experimentInputs = {
-  audio: { hours: 100, retryPct: 0 },
-  text: { items: 1000, inputTokens: 10_000, outputTokens: 500, retryPct: 0 },
-  image: { images: 500, megapixels: 1, retryPct: 0 },
-};
-
-export const audioResult = () => rank(audioRows.map((row) => ({ label: row.label, usd: audioCost(experimentInputs.audio, row.rate) })));
-export const textResult = (batch: boolean) => rank(textRows.map((row) => ({ label: row.label, usd: textCost(experimentInputs.text, row.rate, batch ? row.rate.batch : 0) })));
-export const imageResult = () => rank(imageRows.map((row) => ({ label: row.label, usd: imageCost(experimentInputs.image, row.rate) })));
+export type Ranked = { label: string; low: number; high: number };
+export function rank(kind: Kind, input: BatchInput): Ranked[] {
+  return batchRows.filter((row) => row.kind === kind)
+    .flatMap((row) => { const result = estimate(row.pricing, input); return "excluded" in result ? [] : [{ label: row.label, low: result.low, high: result.high }]; })
+    .sort((a, b) => a.low - b.low || a.high - b.high);
+}

@@ -233,7 +233,7 @@ assert.ok(Number.isFinite(apiVsSubscription({ messagesPerDay: 1e12, daysPerMonth
 
 // Hojas de decisión: cinco respuestas con fuente oficial https y estado coherente.
 const { decisionSheets, sheetQuestions } = await import("../data/decision-sheets.ts");
-assert.ok(Object.keys(decisionSheets).length >= 6 && Object.keys(decisionSheets).length <= 10, "entre 6 y 10 hojas");
+assert.ok(Object.keys(decisionSheets).length >= 6 && Object.keys(decisionSheets).length <= 12, "entre 6 y 12 hojas");
 for (const [slug, sheet] of Object.entries(decisionSheets)) {
   assert.ok(slugs.has(slug) && sheet.slug === slug && iso.test(sheet.checked) && sheet.unknown.length >= 1, `hoja incompleta: ${slug}`);
   assert.deepEqual(Object.keys(sheet.items).sort(), Object.keys(sheetQuestions).sort(), `preguntas de ${slug}`);
@@ -244,25 +244,55 @@ assert.match(decisionSheets.kling.items.comercial.answer, /permiso escrito/, "se
 // Fuentes con clase y versión: las respuestas sobre entrenamiento citan condiciones, privacidad o ayuda, nunca precios.
 for (const [slug, sheet] of Object.entries(decisionSheets)) {
   for (const item of Object.values(sheet.items)) for (const source of item.sources) assert.ok(["condiciones", "privacidad", "precios", "ayuda", "licencia", "web"].includes(source.kind), `fuente sin clase en ${slug}`);
-  assert.ok(sheet.items.entrenamiento.sources.every((source) => ["condiciones", "privacidad", "ayuda"].includes(source.kind)), `${slug}: el entrenamiento se apoya en una fuente que no lo regula`);
+  // Una página informativa solo vale si la respuesta avisa de que no son las condiciones.
+  assert.ok(sheet.items.entrenamiento.sources.every((source) => ["condiciones", "privacidad", "ayuda"].includes(source.kind)) || /página informativa, no las condiciones/.test(sheet.items.entrenamiento.answer), `${slug}: el entrenamiento se apoya en una fuente que no lo regula`);
 }
 assert.match(decisionSheets.higgsfield.items.entrenamiento.answer, /empresa/, "se perdió la excepción de empresa de Higgsfield");
 assert.match(decisionSheets.kling.items.entrenamiento.answer, /no nombra las salidas/);
 
-// Simulador por lotes: cifras a mano, extremos y que ninguna tarifa se escriba fuera de las fichas.
-const { textCost, audioCost, imageCost, withRetries } = await import("../lib/batch-cost.ts");
-const { audioRows, imageRows, textRows } = await import("../data/batch-rates.ts");
-const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
-near(textCost({ items: 1000, inputTokens: 10_000, outputTokens: 500, retryPct: 0 }, { input: 1, output: 5 }), 12.5);
-near(textCost({ items: 1000, inputTokens: 10_000, outputTokens: 500, retryPct: 0 }, { input: 1, output: 5 }, 0.5), 6.25);
-near(audioCost({ hours: 100, retryPct: 10 }, 0.15), 16.5);
-near(imageCost({ images: 100, megapixels: 2.2, retryPct: 0 }, { kind: "per-megapixel", usd: 0.003 }), 0.9);
-near(imageCost({ images: 10, megapixels: 3, retryPct: 0 }, { kind: "first-plus-extra", first: 0.03, extra: 0.015 }), 0.6);
-assert.equal(imageCost({ images: 10, megapixels: 4, retryPct: 0 }, { kind: "per-image", usd: 0.009, maxMegapixels: 1.05 }), null);
-assert.equal(imageCost({ images: 10, megapixels: 0, retryPct: 0 }, { kind: "per-megapixel", usd: 1 }), 0);
-assert.equal(withRetries(-5, 50), 0); assert.equal(withRetries(Number.NaN, 0), 0); assert.equal(withRetries(10, 1000), 20);
-near(audioRows.find((row) => row.label.includes("monolingüe")).rate, 0.258);
-assert.ok([...audioRows, ...imageRows, ...textRows].every((row) => row.source.startsWith("https://") && iso.test(row.date)), "tarifa sin fuente o fecha");
+// Simulador por lotes: casos calculados a mano, tramos, redondeo, exclusiones y entradas extremas.
+const { estimate, parseField, clean, limits } = await import("../lib/batch-cost.ts");
+const { batchRows, excludedRates } = await import("../data/batch-rates.ts");
+const { baseInput, rank, scenarios } = await import("../lib/batch-experiments.ts");
+const input = (over = {}) => ({ ...baseInput, batch: false, ...over });
+const row = (part) => batchRows.find((item) => item.label.includes(part)).pricing;
+const usdOf = (pricing, over) => { const result = estimate(pricing, input(over)); assert.ok(!("excluded" in result), result.excluded); return [result.low, result.high]; };
+// Audio: 100 h × 0,15 = 15; estéreo factura el doble; 0,0043 USD/min × 60 = 0,258 USD/h sin ruido de coma flotante.
+assert.deepEqual(usdOf(row("Universal-2")), [15, 15]);
+assert.deepEqual(usdOf(row("Universal-2"), { channels: 2, retryPct: 10 }), [33, 33]);
+assert.deepEqual(usdOf(row("Nova-3 monolingüe")), [25.8, 25.8]);
+assert.deepEqual(usdOf(row("Universal-2"), { hours: 1 / 3600 }), [0.00004167, 0.00004167]);
+assert.equal(clean(0.1 + 0.2), 0.3);
+// Texto: 1.000 × (10.000 × 1 + 500 × 5) / 1e6 = 12,5; lotes al 50 %; tramo largo de Terra; exclusión sin dato.
+assert.deepEqual(usdOf(row("Terra")), [12.5, 12.5]);
+assert.deepEqual(usdOf(row("Terra"), { batch: true }), [6.25, 6.25]);
+assert.deepEqual(usdOf(row("Terra"), { items: 1, inputTokens: 272_000, outputTokens: 0 }), [0.272, 0.272]);
+assert.deepEqual(usdOf(row("Terra"), { items: 1, inputTokens: 272_001, outputTokens: 0 }), [0.544002, 0.544002]);
+assert.deepEqual(usdOf(row("Hydrogen"), { batch: true }), usdOf(row("Hydrogen")), "descuento por lotes no comprobado");
+assert.ok("excluded" in estimate(row("Hydrogen"), input({ inputTokens: 200_001 })));
+// Imagen: 1024×1024 son 1 MP o 2 MP según la definición; 1000×1000 no tiene duda; los niveles excluyen lo no cubierto.
+assert.deepEqual(usdOf(row("schnell")), [1.5, 3]);
+assert.deepEqual(usdOf(row("schnell"), { width: 1000, height: 1000 }), [1.5, 1.5]);
+assert.deepEqual(usdOf(row("Klein")), [4.5, 4.5]);
+assert.ok("excluded" in estimate(row("Klein"), input({ width: 1025 })));
+assert.deepEqual(usdOf(row("FLUX.2"), { images: 10, width: 2048, height: 1024 }), [0.45, 0.45]);
+assert.ok("excluded" in estimate(row("FLUX.2"), input({ width: 4096, height: 4096 })));
+// Entradas extremas y no válidas: siempre un número dentro de los límites y con aviso.
+for (const [key, [min, max]] of Object.entries(limits)) {
+  for (const raw of ["", "abc", "-1e99", "1e99", "NaN", "Infinity", String(min - 1), String(max + 1)]) {
+    const result = parseField(key, raw);
+    assert.ok(result.value >= min && result.value <= max && Number.isFinite(result.value), `${key} con ${raw}`);
+    assert.ok(result.warning, `sin aviso: ${key} con ${raw}`);
+  }
+  assert.deepEqual(parseField(key, undefined), { value: limits[key][2] });
+}
+assert.equal(parseField("hours", "1,5").value, 1.5, "coma decimal");
+const huge = input(Object.fromEntries(Object.entries(limits).map(([key, [, max]]) => [key, max])));
+for (const item of batchRows) { const result = estimate(item.pricing, huge); assert.ok("excluded" in result || Number.isFinite(result.high), item.label); }
+for (const item of batchRows) { const result = estimate(item.pricing, input({ hours: 0, items: 0, images: 0 })); assert.ok("excluded" in result || result.high === 0, `coste sin trabajo: ${item.label}`); }
+assert.ok(batchRows.every((item) => item.source.startsWith("https://") && iso.test(item.date) && item.unit && item.rule.length > 20), "tarifa sin unidad, regla, fuente o fecha");
+assert.ok(excludedRates.length >= 4 && excludedRates.every((item) => item.reason.length > 15));
+for (const scenario of scenarios) assert.ok(rank(scenario.kind, scenario.input).length >= 3, scenario.id);
 
 // Flujos de trabajo: completos, con fuentes oficiales y sin presentarse como probados.
 const { workflows } = await import("../data/workflows.ts");

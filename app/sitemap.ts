@@ -12,7 +12,7 @@ import { siteUrl } from "@/lib/seo";
 import { comparisonGuides, guideModified } from "@/data/comparison-guides";
 import { planPresets } from "@/data/subscription-plans";
 import { rateDate } from "@/data/token-rates";
-import { audioRows, imageRows, textRows } from "@/data/batch-rates";
+import { batchRows } from "@/data/batch-rates";
 import { decisionSheets } from "@/data/decision-sheets";
 import { workflows } from "@/data/workflows";
 import { toolFacts } from "@/data/tool-facts";
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (path.startsWith("/categorias/") || path.startsWith("/rankings/")) return editorialUpdate;
     if (path.startsWith("/comparativas/")) { const guide = comparisonGuides[path.split("/")[2]]; return guide && guideModified(guide); }
     if (path === "/recursos/calculadora-coste-tokens") return rateDate;
-    if (path === "/recursos/simulador-coste-lote") return latest([...audioRows, ...imageRows, ...textRows].map((row) => row.date));
+    if (path === "/recursos/simulador-coste-lote") return latest(batchRows.map((row) => row.date));
     if (path === "/recursos/derechos-y-privacidad-ia") return latest([...Object.values(toolProfiles).map((profile) => profile.corrected?.date ?? profile.checked), ...Object.values(decisionSheets).map((sheet) => sheet.checked)]);
     if (path === "/investigaciones") return latest(researchPieces.map(researchUpdated));
     if (path.startsWith("/investigaciones/")) { const piece = researchPieces.find(({ slug }) => slug === path.split("/")[2]); return piece && researchUpdated(piece); }
