@@ -390,5 +390,5 @@ export const toolFacts: Partial<Record<string, ToolFacts>> = {
     conditions: ["Planes publicados en dólares: Plus a 30 al mes con 10.000 créditos, Pro a 90 con 40.000 y Ultra a 300 con 150.000; Plus incluye uso comercial", "Los créditos no usados caducan al final del ciclo de facturación y los de generaciones fallidas se devuelven", "Existe un límite de gasto opcional que pausa el servicio al alcanzarse", "La página de precios no está fechada y no nombra Dream Machine como plan"],
     audience: "Creadores y equipos que generan y editan vídeo con IA.",
     choose: "Consulta la ficha de Luma AI, que describe la plataforma actual, antes de contratar un plan.",
-    note: "Ninguna fuente oficial leída anuncia que Dream Machine se haya renombrado o retirado. Wikipedia, que no es oficial, afirma que desde septiembre de 2026 los nuevos usuarios solo pueden registrarse en Luma Agents; AIAtlas no ha podido confirmarlo en una fuente de Luma." },
+    note: "Ninguna fuente oficial leída anuncia que Dream Machine se haya renombrado o retirado; comprueba al registrarte qué producto se ofrece." },
 };
