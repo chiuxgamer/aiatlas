@@ -1,5 +1,7 @@
 // Coste de un lote con reglas de facturación publicadas. Funciones puras: las tarifas llegan como datos.
 // Todo en USD y sin impuestos. Cuando una regla no está publicada, la fila se excluye o se da un rango.
+import { parseNumber, type Parsed } from "./validate-number.ts";
+
 export type Kind = "audio" | "text" | "image";
 export type BatchInput = {
   hours: number; channels: number;
@@ -19,15 +21,12 @@ export const limits: Record<keyof Omit<BatchInput, "batch">, [min: number, max: 
   images: [0, 10_000_000, 500], width: [64, 8192, 1024], height: [64, 8192, 1024], retryPct: [0, 100, 0], runs: [0, 1000, 1], taxPct: [0, 50, 0],
 };
 
-/** Convierte lo escrito en un número utilizable y avisa si hubo que cambiarlo. */
-export function parseField(key: keyof typeof limits, raw: string | number | undefined): { value: number; warning?: string } {
+const integers = new Set(["channels", "items", "inputTokens", "outputTokens", "images", "width", "height", "runs"]);
+
+/** Valida un campo del simulador. Sin nada escrito se usa el valor inicial; lo inválido es un error, no se recorta. */
+export function parseField(key: keyof typeof limits, raw: string | undefined): Parsed {
   const [min, max, fallback] = limits[key];
-  if (raw === undefined) return { value: fallback };
-  const value = typeof raw === "number" ? raw : raw.trim() === "" ? Number.NaN : Number(raw.replace(",", "."));
-  if (!Number.isFinite(value)) return { value: min, warning: `vacío o no numérico: se usa ${min}` };
-  if (value < min) return { value: min, warning: `por debajo del mínimo: se usa ${min}` };
-  if (value > max) return { value: max, warning: `por encima del máximo: se usa ${max}` };
-  return { value };
+  return raw === undefined ? { value: fallback } : parseNumber(raw, { min, max, integer: integers.has(key) });
 }
 
 /** Elimina el ruido de coma flotante sin redondear céntimos (8 decimales). */

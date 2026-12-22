@@ -228,8 +228,20 @@ assert.deepEqual([apiVsSubscription(use, { input: 1, output: 5 }, 20).apiPerMont
 assert.equal(apiVsSubscription({ ...use, messagesPerDay: 0 }, { input: 1, output: 5 }, 20).apiPerMonth, 0);
 assert.equal(apiVsSubscription({ ...use, daysPerMonth: 0 }, { input: 1, output: 5 }, 20).breakEvenPerDay, null);
 assert.equal(apiVsSubscription({ ...use, inputTokens: 0 }, { input: 1, output: 5 }, 20).breakEvenPerDay, null);
-assert.equal(apiVsSubscription({ messagesPerDay: -5, daysPerMonth: Number.NaN, inputTokens: Infinity, outputTokens: 10 }, { input: 1, output: 5 }, 20).apiPerMonth, 0);
-assert.ok(Number.isFinite(apiVsSubscription({ messagesPerDay: 1e12, daysPerMonth: 1e3, inputTokens: 1e12, outputTokens: 1e12 }, { input: 100, output: 500 }, 20).apiPerMonth));
+// Entradas: vacío, texto, negativos, fuera de rango y millares ambiguos son errores; el 0 escrito es válido.
+const { parseNumber } = await import("../lib/validate-number.ts");
+const { readChatUse } = await import("../lib/api-vs-subscription.ts");
+for (const raw of ["", "   ", "abc", "-1", "101", "1.000,5", "1,000,0", "1e3", "Infinity", "NaN", "0x10"]) assert.ok(parseNumber(raw, { min: 0, max: 100 }).error, `«${raw}» debería ser un error`);
+for (const [raw, value] of [["0", 0], ["100", 100], ["1,5", 1.5], ["1.5", 1.5], [" 7 ", 7]]) assert.deepEqual(parseNumber(raw, { min: 0, max: 100 }), { value });
+assert.ok(parseNumber("1,5", { min: 0, max: 100, integer: true }).error);
+const chat = { messagesPerDay: "30", daysPerMonth: "22", inputTokens: "2000", outputTokens: "500" };
+assert.equal(readChatUse(chat).use.messagesPerDay, 30);
+for (const [key, raw] of [["messagesPerDay", ""], ["daysPerMonth", "32"], ["inputTokens", "-1"], ["outputTokens", "2000001"]]) {
+  const read = readChatUse({ ...chat, [key]: raw });
+  assert.equal(read.use, null, `${key}=«${raw}» produce un resultado`);
+  assert.deepEqual(Object.keys(read.errors), [key]);
+}
+assert.equal(apiVsSubscription(readChatUse({ ...chat, messagesPerDay: "0" }).use, { input: 1, output: 5 }, 20).apiPerMonth, 0);
 
 // Hojas de decisión: cinco respuestas con fuente oficial https y estado coherente.
 const { decisionSheets, sheetQuestions } = await import("../data/decision-sheets.ts");
@@ -277,16 +289,18 @@ assert.deepEqual(usdOf(row("Klein")), [4.5, 4.5]);
 assert.ok("excluded" in estimate(row("Klein"), input({ width: 1025 })));
 assert.deepEqual(usdOf(row("FLUX.2"), { images: 10, width: 2048, height: 1024 }), [0.45, 0.45]);
 assert.ok("excluded" in estimate(row("FLUX.2"), input({ width: 4096, height: 4096 })));
-// Entradas extremas y no válidas: siempre un número dentro de los límites y con aviso.
+// Entradas extremas y no válidas: error sin valor; los límites exactos son válidos.
 for (const [key, [min, max]] of Object.entries(limits)) {
-  for (const raw of ["", "abc", "-1e99", "1e99", "NaN", "Infinity", String(min - 1), String(max + 1)]) {
+  for (const raw of ["", "abc", "-1e99", "NaN", "Infinity", String(min - 1), String(max + 1)]) {
     const result = parseField(key, raw);
-    assert.ok(result.value >= min && result.value <= max && Number.isFinite(result.value), `${key} con ${raw}`);
-    assert.ok(result.warning, `sin aviso: ${key} con ${raw}`);
+    assert.ok(result.error && result.value === undefined, `${key} con «${raw}» no debe dar un valor`);
   }
+  assert.equal(parseField(key, String(min)).value, min);
+  assert.equal(parseField(key, String(max)).value, max);
   assert.deepEqual(parseField(key, undefined), { value: limits[key][2] });
 }
 assert.equal(parseField("hours", "1,5").value, 1.5, "coma decimal");
+assert.ok(parseField("images", "1,5").error, "imágenes fraccionarias");
 const huge = input(Object.fromEntries(Object.entries(limits).map(([key, [, max]]) => [key, max])));
 for (const item of batchRows) { const result = estimate(item.pricing, huge); assert.ok("excluded" in result || Number.isFinite(result.high), item.label); }
 for (const item of batchRows) { const result = estimate(item.pricing, input({ hours: 0, items: 0, images: 0 })); assert.ok("excluded" in result || result.high === 0, `coste sin trabajo: ${item.label}`); }

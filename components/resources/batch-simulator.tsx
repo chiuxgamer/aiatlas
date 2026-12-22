@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { BatchRow } from "@/data/batch-rates";
 import { formatEditorialDate } from "@/data/editorial";
-import { estimate, parseField, type BatchInput, type Kind } from "@/lib/batch-cost";
+import { estimate, limits, parseField, type BatchInput, type Kind } from "@/lib/batch-cost";
 import { useHydrated } from "./use-hydrated";
 
 type Key = keyof Omit<BatchInput, "batch">;
@@ -24,8 +24,9 @@ export function BatchSimulator({ rows, scenarios, usdPerEur }: { rows: BatchRow[
   const [typed, setTyped] = useState<Partial<Record<Key, string>>>({});
   const all = [...fields[kind], ...shared];
   const parsed = Object.fromEntries(([...fields.audio, ...fields.text, ...fields.image, ...shared]).map(([key]) => [key, parseField(key, typed[key])])) as Record<Key, ReturnType<typeof parseField>>;
-  const input = { ...Object.fromEntries(Object.entries(parsed).map(([key, result]) => [key, result.value])), batch } as BatchInput;
-  const warnings = all.filter(([key]) => parsed[key].warning).map(([key, label]) => `${label}: ${parsed[key].warning}`);
+  const input = { ...Object.fromEntries(Object.entries(parsed).map(([key, result]) => [key, result.value ?? limits[key as Key][2]])), batch } as BatchInput;
+  // Solo cuentan los campos visibles: con un error en cualquiera no hay resultados.
+  const invalid = all.filter(([key]) => parsed[key].error !== undefined);
 
   const money = (usd: number) => {
     const value = currency === "EUR" ? usd / usdPerEur : usd;
@@ -33,10 +34,10 @@ export function BatchSimulator({ rows, scenarios, usdPerEur }: { rows: BatchRow[
     return value > 0 && value < 0.005 ? `menos de ${format.format(0.01)}` : format.format(value);
   };
   const range = (low: number, high: number) => (low === high ? money(low) : `${money(low)} a ${money(high)}`);
-  const results = rows.filter((row) => row.kind === kind).map((row) => ({ row, result: estimate(row.pricing, input) }))
+  const results = (invalid.length ? [] : rows.filter((row) => row.kind === kind)).map((row) => ({ row, result: estimate(row.pricing, input) }))
     .sort((a, b) => ("excluded" in a.result ? Infinity : a.result.low) - ("excluded" in b.result ? Infinity : b.result.low));
   const best = results.find(({ result }) => !("excluded" in result));
-  const summary = best && !("excluded" in best.result) ? `La opción más barata es ${best.row.label}: ${range(best.result.low, best.result.high)} por lote, sin impuestos.` : "Ninguna tarifa cubre estos datos.";
+  const summary = invalid.length ? `Corrige ${invalid.length === 1 ? "el campo marcado" : "los campos marcados"} para ver el cálculo: ${invalid.map(([, label]) => label).join(", ")}.` : best && !("excluded" in best.result) ? `La opción más barata es ${best.row.label}: ${range(best.result.low, best.result.high)} por lote, sin impuestos.` : "Ninguna tarifa cubre estos datos.";
 
   return (
     <div>
@@ -55,9 +56,9 @@ export function BatchSimulator({ rows, scenarios, usdPerEur }: { rows: BatchRow[
           </label>
           {all.map(([key, label]) => (
             <label key={key} className="grid content-start gap-2 text-sm font-semibold">{label}
-              <input type="text" inputMode="decimal" autoComplete="off" className="field font-normal" aria-invalid={parsed[key].warning ? true : undefined}
+              <input type="text" inputMode="decimal" autoComplete="off" className="field font-normal" aria-invalid={parsed[key].error ? true : undefined} aria-describedby={parsed[key].error ? `error-${key}` : undefined}
                 value={typed[key] ?? String(parsed[key].value)} onChange={(event) => setTyped({ ...typed, [key]: event.target.value })} />
-              {parsed[key].warning && <span className="text-xs font-normal text-ink">Aviso: {parsed[key].warning}.</span>}
+              {parsed[key].error && <span id={`error-${key}`} className="text-xs font-normal text-ink">Error: {parsed[key].error}</span>}
             </label>
           ))}
           <label className="grid content-start gap-2 text-sm font-semibold">Moneda
@@ -66,8 +67,8 @@ export function BatchSimulator({ rows, scenarios, usdPerEur }: { rows: BatchRow[
         </div>
         {kind === "text" && <label className="mt-3 flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={batch} onChange={(event) => setBatch(event.target.checked)} /> Usar el modo por lotes donde hay descuento comprobado (respuesta diferida)</label>}
       </fieldset>
-      <p role="status" aria-live="polite" className="mt-5 border-l-2 border-accent pl-3 text-ink">{summary}{warnings.length > 0 && ` Hay ${warnings.length} dato(s) ajustado(s).`}</p>
-      <table role="table" className="ledger mt-4">
+      <p role="status" aria-live="polite" className="mt-5 border-l-2 border-accent pl-3 text-ink">{summary}</p>
+      {invalid.length === 0 && <table role="table" className="ledger mt-4">
         <caption className="sr-only">Coste del lote y del mes por proveedor, con su fórmula</caption>
         <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Opción y unidad</th><th role="columnheader" scope="col">Por lote</th><th role="columnheader" scope="col">Al mes</th><th role="columnheader" scope="col">Cómo se calcula</th></tr></thead>
         <tbody role="rowgroup">
@@ -83,7 +84,7 @@ export function BatchSimulator({ rows, scenarios, usdPerEur }: { rows: BatchRow[
             </tr>
           ))}
         </tbody>
-      </table>
+      </table>}
     </div>
   );
 }
