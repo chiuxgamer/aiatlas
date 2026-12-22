@@ -274,7 +274,7 @@ export const comparisonGuides: Record<string, ComparisonGuide> = {
       { criterion: "Uso comercial del resultado", left: "Las condiciones generales exigen permiso escrito. No se han leído las del servicio de pago.", right: "No restringe el uso comercial de las salidas, sujeto al acuerdo." },
       { criterion: "Propiedad", left: "Las condiciones te atribuyen la propiedad intelectual en la medida en que la ley lo permita.", right: "Runway no reclama la propiedad de entradas ni salidas." },
       { criterion: "Marca al publicar", left: "Pide identificar la marca Kling AI al usar o distribuir el resultado.", right: "El plan Standard se anuncia sin marca de agua." },
-      { criterion: "Entrenamiento", left: "Puede entrenar con tu contenido; puedes revocarlo por correo a support@kling.ai.", right: "Puede entrenar con entradas y salidas; no consta cómo excluirte." },
+      { criterion: "Entrenamiento", left: "Condiciones 4.7.3: puede entrenar con lo que introduces (no nombra las salidas); se revoca por correo, solo hacia delante.", right: "Condiciones 4.4: puede entrenar con entradas y salidas; no consta cómo excluirte. La política de privacidad no lo menciona y empresa tiene condiciones aparte." },
       { criterion: "Probar sin pagar", left: "No consta: los precios no se pudieron leer.", right: "125 créditos una sola vez." },
       { criterion: "Primer plan de pago", left: "No se pudo leer.", right: "Standard 15 USD al mes, o 12 USD al mes pagando 144 USD al año, más impuestos." },
     ],

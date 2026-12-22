@@ -241,6 +241,13 @@ for (const [slug, sheet] of Object.entries(decisionSheets)) {
   if (sheet.items.coste.status === "no-leido") assert.ok(!/\d+([.,]\d+)? ?(€|USD)/.test(sheet.items.coste.answer), `${slug} publica una cifra de una página no leída`);
 }
 assert.match(decisionSheets.kling.items.comercial.answer, /permiso escrito/, "se perdió la restricción comercial de Kling");
+// Fuentes con clase y versión: las respuestas sobre entrenamiento citan condiciones, privacidad o ayuda, nunca precios.
+for (const [slug, sheet] of Object.entries(decisionSheets)) {
+  for (const item of Object.values(sheet.items)) for (const source of item.sources) assert.ok(["condiciones", "privacidad", "precios", "ayuda", "licencia", "web"].includes(source.kind), `fuente sin clase en ${slug}`);
+  assert.ok(sheet.items.entrenamiento.sources.every((source) => ["condiciones", "privacidad", "ayuda"].includes(source.kind)), `${slug}: el entrenamiento se apoya en una fuente que no lo regula`);
+}
+assert.match(decisionSheets.higgsfield.items.entrenamiento.answer, /empresa/, "se perdió la excepción de empresa de Higgsfield");
+assert.match(decisionSheets.kling.items.entrenamiento.answer, /no nombra las salidas/);
 
 // Simulador por lotes: cifras a mano, extremos y que ninguna tarifa se escriba fuera de las fichas.
 const { textCost, audioCost, imageCost, withRetries } = await import("../lib/batch-cost.ts");
