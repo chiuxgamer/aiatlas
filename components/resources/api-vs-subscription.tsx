@@ -53,7 +53,7 @@ export function ApiVsSubscription() {
         </tbody>
       </table>
       <p role="status" className="mt-4 text-ink">
-        {result.breakEvenPerDay === null ? "Con estos datos no hay consumo que comparar: indica tokens y días de uso." : <>Con este uso, {result.cheaper === "api" ? "la API cuesta menos" : result.cheaper === "suscripcion" ? "la suscripción cuesta menos" : "cuestan lo mismo"}. Se igualan en unos <strong>{count.format(result.breakEvenPerDay)} mensajes al día</strong>.</>}
+        {result.breakEvenPerDay === null || result.requests === 0 ? "Con estos datos no hay consumo que comparar: indica mensajes, tokens y días de uso." : <>Con este uso, {result.cheaper === "api" ? "la API cuesta menos" : result.cheaper === "suscripcion" ? "la suscripción cuesta menos" : "cuestan lo mismo"}. Se igualan en unos <strong>{count.format(result.breakEvenPerDay)} mensajes al día</strong>.</>}
       </p>
     </div>
   );
