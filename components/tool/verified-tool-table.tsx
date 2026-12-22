@@ -27,7 +27,7 @@ export function VerifiedToolTable({ guide, caption }: { guide: TaskGuide; captio
     <section aria-labelledby="datos-verificados" className="mt-10">
       <h2 id="datos-verificados" className="text-2xl font-semibold">Comparación con datos verificados</h2>
       <p className="mt-2 text-secondary">Mismos criterios para todas: lo que da el plan gratuito, el plan de pago más barato publicado, quién tiene los derechos sobre el resultado y si usan tus datos para entrenar. «No consta» significa que la página oficial leída no lo indica.</p>
-      <div className="mt-4 overflow-x-auto" role="region" aria-label={caption} tabIndex={0}>
+      <div className="relative mt-4 overflow-x-auto" role="region" aria-label={caption} tabIndex={0}>
         <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead>
