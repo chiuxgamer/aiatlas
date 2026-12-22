@@ -346,6 +346,11 @@ assert.ok(!catalog.find(({ slug }) => slug === "hailuo").useCases.some((useCase)
 assert.match(decisionSheets.luma.items.comercial.answer, /suscripción activa/);
 assert.ok(!/wikipedia/i.test(JSON.stringify(toolFacts.luma)), "Luma vuelve a depender de Wikipedia");
 
+// Identificadores antiguos que sí se publicaron (Search Console, 404).
+assert.equal(urlAliases.find(({ source }) => source === "/herramienta/kling-ai")?.destination, "/herramienta/kling");
+assert.equal(urlAliases.find(({ source }) => source === "/herramienta/leonardo-ai")?.destination, "/herramienta/leonardo");
+assert.ok(goneWithoutEquivalent.includes("/herramienta/notion-ai") && !slugs.has("notion-ai"));
+
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
 assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));
