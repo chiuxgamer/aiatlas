@@ -71,6 +71,15 @@ check("llms.txt", () => assert.ok(!/posicion(ar|amiento)|ranking garantizado/i.t
 const titles = new Map(), descriptions = new Map(), headings = new Map();
 const remember = (map, key, path) => map.set(key, [...(map.get(key) ?? []), path]);
 const linked = new Map();
+const feed = await get("/noticias/rss.xml", "manual");
+check("rss", () => assert.equal(feed.status, 200));
+check("rss", () => assert.ok(headerNoindex(feed.headers.get("x-robots-tag")), "el canal RSS debe pedir noindex"));
+for (const path of ["/favicon.ico", "/ads.txt"]) {
+  const res = await get(path, "manual");
+  check(path, () => assert.equal(res.status, 200));
+  check(path, () => assert.ok(!headerNoindex(res.headers.get("x-robots-tag")), "no debe llevar noindex"));
+  check(path, () => assert.ok(!sitemapPaths.has(path), "no debe estar en el sitemap"));
+}
 
 // Páginas sin contenido propio: accesibles, con noindex y fuera del sitemap. El orden invertido lleva a la publicada.
 for (const path of ["/comparativas/chatgpt-vs-udio", "/noticias/temas/microsoft"]) {

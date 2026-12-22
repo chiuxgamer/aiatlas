@@ -351,6 +351,18 @@ assert.equal(urlAliases.find(({ source }) => source === "/herramienta/kling-ai")
 assert.equal(urlAliases.find(({ source }) => source === "/herramienta/leonardo-ai")?.destination, "/herramienta/leonardo");
 assert.ok(goneWithoutEquivalent.includes("/herramienta/notion-ai") && !slugs.has("notion-ai"));
 
+// Comparación de categoría: cubre exactamente las herramientas de la categoría, con ficha.
+const { categoryCompare } = await import("../data/category-compare.ts");
+assert.deepEqual(categoryCompare.programacion.rows.map((row) => row.slug).sort(), catalog.filter((tool) => tool.category === "Programación").map((tool) => tool.slug).sort(), "la comparación de programación no cubre la categoría");
+assert.ok(categoryCompare.programacion.rows.every((row) => toolProfiles[row.slug]));
+assert.equal(Math.round((10 + 20) * 1.21 * 100) / 100, 36.3, "el resultado esperado de la prueba está mal calculado");
+// ads.txt: una línea válida y coherente con la etiqueta de cuenta de AdSense.
+const adsTxt = readFileSync(new URL("../public/ads.txt", import.meta.url), "utf8").trim().split("\n");
+assert.equal(adsTxt.length, 1);
+assert.match(adsTxt[0], /^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0$/);
+const publisher = adsTxt[0].split(", ")[1];
+assert.ok(["../app/layout.tsx", "../components/adsense-consent.tsx", "../lib/seo.ts"].some((file) => existsSync(new URL(file, import.meta.url)) && readFileSync(new URL(file, import.meta.url), "utf8").includes(publisher)), "el editor de ads.txt no aparece en el código del sitio");
+
 // Utilidades de check:routes.
 const { metaNoindex, headerNoindex, researchArticleIssues } = await import("../lib/seo-checks.ts");
 assert.ok(metaNoindex('<meta content="NOINDEX, follow" name="Robots">') && metaNoindex("<meta name='googlebot' content='none'>"));

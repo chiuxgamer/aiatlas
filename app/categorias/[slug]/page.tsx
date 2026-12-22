@@ -1,3 +1,5 @@
+import { categoryCompare } from "@/data/category-compare";
+import { CategoryComparison } from "@/components/category-comparison";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,6 +60,7 @@ export default async function CategoriaPage({ params }: Props) {
           {guide.related && <p className="flex flex-wrap gap-x-5 gap-y-2 text-sm">{guide.related.map(({ href, label }) => <Link key={href} className="text-link" href={href}>{label}</Link>)}</p>}
         </div>
       )}
+      {categoryCompare[category.slug] && <CategoryComparison compare={categoryCompare[category.slug]} />}
       <h2 className="mt-10 text-2xl font-semibold">Herramientas de {category.name}</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((tool) => (

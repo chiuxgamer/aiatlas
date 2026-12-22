@@ -12,6 +12,7 @@ import { siteUrl } from "@/lib/seo";
 import { comparisonGuides, guideModified } from "@/data/comparison-guides";
 import { planPresets } from "@/data/subscription-plans";
 import { rateDate } from "@/data/token-rates";
+import { categoryCompare } from "@/data/category-compare";
 import { batchRows } from "@/data/batch-rates";
 import { decisionSheets } from "@/data/decision-sheets";
 import { workflows } from "@/data/workflows";
@@ -45,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const dated = (path: string) => {
     if (path === "/app/mejor-ia-para-estudiar" || (path.startsWith("/rankings/") && path.split("/")[2] in taskGuides && path !== "/rankings/estudiar")) return taskGuidesUpdated;
+    if (path.startsWith("/categorias/") && categoryCompare[path.split("/")[2]]) return categoryCompare[path.split("/")[2]].updated;
     if (path.startsWith("/categorias/") || path.startsWith("/rankings/")) return editorialUpdate;
     if (path.startsWith("/comparativas/")) { const guide = comparisonGuides[path.split("/")[2]]; return guide && guideModified(guide); }
     if (path === "/recursos/calculadora-coste-tokens") return rateDate;
