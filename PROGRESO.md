@@ -143,3 +143,8 @@ Propuesta, sin aplicar:
 1. Mirar en Search Console (Páginas, filtro `/comparativas/`) si algún par no publicado tiene impresiones.
 2. Poner `noindex, follow` a los pares no publicados, manteniendo el 200 y sin redirecciones. Excluir de la regla los que tengan impresiones y completarlos o revisarlos uno a uno.
 3. Dejar los órdenes invertidos como están (canonical). Hoy muestran la versión «en preparación», no la guía: pintarla exigiría intercambiar columnas.
+
+## Decisión, privacidad y comparativas · 22 de diciembre de 2026 (misma rama, solo local)
+- Ocho hojas de decisión en fichas con demanda; tabla de privacidad y derechos (67 herramientas); API frente a suscripción; tres comparativas nuevas; tablas apiladas en móvil.
+- Indexación: pares de comparativa sin publicar y temas con menos de 3 noticias salen con `noindex, follow`; el orden invertido muestra la publicada. Sin redirecciones.
+- Sitemap: 152 URL. Lo no leído (403 o página vacía) se marca y no publica cifras.
