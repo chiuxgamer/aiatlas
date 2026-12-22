@@ -3,7 +3,7 @@ import { compareDocuments } from "@/data/guides/compare-documents";
 import { newsroom } from "@/data/editorial";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { canonicalComparisonSlug, getComparison, publishedComparisons } from "@/lib/comparisons";
+import { canonicalComparisonSlug, getComparison, isPublishedComparison, publishedComparisons } from "@/lib/comparisons";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/json-ld";
 import { comparisonGuides, guideModified } from "@/data/comparison-guides";
@@ -23,14 +23,19 @@ export async function generateMetadata({ params }: Props) {
   const comparison = getComparison(slug);
   if (!comparison) notFound();
   const canonical = canonicalComparisonSlug(slug, comparison.left.name, comparison.right.name);
-  return pageMetadata({ path: `/comparativas/${canonical}`, ...comparison });
+  // El orden invertido de una comparativa publicada muestra esa misma página y apunta a ella con canonical.
+  // Cualquier otro par es un marcador sin contenido propio: responde 200, con noindex, follow.
+  const shown = isPublishedComparison(canonical) ? getComparison(canonical)! : comparison;
+  return pageMetadata({ path: `/comparativas/${canonical}`, title: shown.title, description: shown.description, index: isPublishedComparison(canonical) });
 }
 
 export default async function ComparativaPage({ params }: Props) {
-  const { slug } = await params;
-  if (slug === compareDocuments.slug) return <EditorialPage post={compareDocuments} section={{ label: "Comparativas", href: "/comparativas" }} />;
-  const comparison = getComparison(slug);
-  if (!comparison) notFound();
+  const { slug: requested } = await params;
+  if (requested === compareDocuments.slug) return <EditorialPage post={compareDocuments} section={{ label: "Comparativas", href: "/comparativas" }} />;
+  const asked = getComparison(requested);
+  if (!asked) notFound();
+  const slug = canonicalComparisonSlug(requested, asked.left.name, asked.right.name);
+  const comparison = getComparison(slug)!;
   const { left, right, editorial, title, description } = comparison;
   const guide = comparisonGuides[slug];
 

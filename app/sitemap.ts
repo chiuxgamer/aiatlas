@@ -7,7 +7,7 @@ import { tools } from "@/data/tools";
 import { toolGuides } from "@/data/tool-guides";
 import { categories, rankings } from "@/lib/catalog";
 import { publishedComparisons } from "@/lib/comparisons";
-import { latestNews, newsPageCount, newsPagePath, postsForTopic } from "@/lib/news";
+import { latestNews, newsPageCount, newsPagePath, isIndexableTopic } from "@/lib/news";
 import { siteUrl } from "@/lib/seo";
 import { comparisonGuides, guideModified } from "@/data/comparison-guides";
 import { planPresets } from "@/data/subscription-plans";
@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...resources.map(({ href }) => href),
     "/investigaciones",
     ...researchPieces.map(({ slug }) => `/investigaciones/${slug}`),
-    ...newsTopics.filter((topic) => postsForTopic(topic).length).map((topic) => `/noticias/temas/${topic}`),
+    ...newsTopics.filter(isIndexableTopic).map((topic) => `/noticias/temas/${topic}`),
     ...Array.from({ length: newsPageCount - 1 }, (_, index) => newsPagePath(index + 2)),
   ];
   const dated = (path: string) => {
