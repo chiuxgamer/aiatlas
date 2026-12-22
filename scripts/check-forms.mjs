@@ -1,4 +1,5 @@
-// Regresión en navegador de las calculadoras: un campo inválido muestra el error y ningún resultado; el 0 es válido.
+// Regresión en navegador de las calculadoras (un campo inválido muestra el error y ningún resultado; el 0 es válido)
+// y de desbordamiento a 320 px en las páginas con tablas anchas.
 // Usa el mismo entorno que browser-check.mjs; no instala nada.
 // AIATLAS_QA_MODULES=/ruta/package.json AIATLAS_BROWSER=/ruta/navegador AIATLAS_BASE=http://localhost:3917 node scripts/check-forms.mjs
 import assert from "node:assert/strict";
@@ -56,6 +57,12 @@ try {
   ok(await results.count() === 1, "un campo oculto bloquea el cálculo");
   await page.getByRole("button", { name: "100 h de entrevistas" }).click();
   ok(await results.count() === 1 && await hours.inputValue() === "100", "el escenario no limpia el error");
+  // Las tablas anchas se desplazan dentro de su zona; la página nunca en horizontal.
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const path of ["/app/mejor-ia-para-estudiar", "/rankings/programar", "/rankings/escribir", "/recursos/simulador-coste-lote", "/recursos/calculadora-coste-tokens"]) {
+    await page.goto(base + path, { waitUntil: "networkidle" });
+    ok(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) <= 0, `${path} desborda a 320 px`);
+  }
   ok(errors.length === 0, errors.join(" "));
   console.log(`ok: ${checks} comprobaciones de formularios`);
 } finally {
